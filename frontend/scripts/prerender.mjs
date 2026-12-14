@@ -34,6 +34,12 @@ const SITE = 'https://naturabliss.pk';
 const BRAND = 'Natura Bliss';
 const LOGO = `${SITE}/logo.png`;
 
+// Review authors excluded from on-page reviews and from aggregateRating/Review schema.
+// Google's review-snippet policy forbids marking up reviews written by the business itself,
+// so anyone connected to Natura Bliss belongs here. Lowercase, trimmed.
+const REVIEW_AUTHOR_BLOCKLIST = (process.env.REVIEW_AUTHOR_BLOCKLIST || 'jawad haider')
+  .split(',').map(x => x.trim().toLowerCase()).filter(Boolean);
+
 // ---------------------------------------------------------------------------------------------
 // Env: Vite's .env files aren't loaded into process.env for plain node scripts, so read them.
 // ---------------------------------------------------------------------------------------------
@@ -555,6 +561,47 @@ for (const p of products) {
 
   const list = (items) => (items || []).filter(Boolean).map(x => `<li>${esc(plain(x))}</li>`).join('');
 
+  // Real customer reviews for this product. Rendered into the page body below AND used for
+  // aggregateRating, so the stars Google shows are backed by reviews a visitor can actually read.
+  const revs = comments
+    .filter(c => String(c.productId) === String(p._id) && (c.rating || 0) > 0 && c.content)
+    .filter(c => !REVIEW_AUTHOR_BLOCKLIST.includes(plain(c.author).trim().toLowerCase()))
+    .sort((a, b) => new Date(b.date) - new Date(a.date));
+  const revRating = revs.length
+    ? Math.round((revs.reduce((sum, r) => sum + (r.rating || 0), 0) / revs.length) * 10) / 10
+    : 0;
+  const revDay = (d) => (d && !isNaN(new Date(d)) ? new Date(d).toISOString().slice(0, 10) : null);
+
+  // Purchase-intent FAQs. Answers come from real catalogue data, never invented.
+  const faqs = [
+    {
+      q: `How much does ${p.name} cost in Pakistan?`,
+      a: (p.variants || []).filter(v => v.price > 0).length > 1
+        ? `${p.name} starts at ${pkr(price)}. Sizes: ${(p.variants || []).filter(v => v.price > 0).map(v => `${v.name} for ${pkr(v.discountprice && v.discountprice < v.price ? v.discountprice : v.price)}`).join(', ')}.`
+        : `${p.name} costs ${pkr(price)}, delivered anywhere in Pakistan.`,
+    },
+    {
+      q: `Is cash on delivery available for ${p.name}?`,
+      a: `Yes. We deliver ${p.name} across Pakistan with cash on delivery, so you pay the courier when the parcel reaches you. Delivery usually takes 2 to 4 working days.`,
+    },
+    {
+      q: `Is this ${p.name} original and pure?`,
+      a: `Yes. ${BRAND} makes ${p.name} in small batches in Talagang, Punjab, and sells it only through naturabliss.pk and our official WhatsApp number ${phone}. We do not supply resellers, so buying here is the only way to be sure what you receive is ours.`,
+    },
+    ...(p.ingredients?.length ? [{
+      q: `What is ${p.name} made of?`,
+      a: `${plain(p.ingredients.join(', ')).replace(/[.\s]+$/, '')}. No parabens, no sulfates and no mineral oil.`,
+    }] : []),
+    ...(p.howToUse ? [{
+      q: `How do I use ${p.name}?`,
+      a: plain(p.howToUse),
+    }] : []),
+    {
+      q: `Can I return ${p.name} if it arrives damaged?`,
+      a: `Yes. Contact us on WhatsApp at ${phone} within 7 days of delivery and we will replace a damaged or leaking parcel.`,
+    },
+  ];
+
   add(`product/${p.slug}.html`, {
     path: url,
     title: `${p.name} Price in Pakistan | ${BRAND}`,
@@ -563,12 +610,7 @@ for (const p of products) {
     ...(images[0] ? {
       preload: [{ href: p.localImage || productImageUrl(images[0]) }],
     } : {}),
-    hero: (() => {
-      // Same rating figures Product.jsx shows once reviews load
-      const revs = comments.filter(c => String(c.productId) === String(p._id));
-      const rating = revs.length ? revs.reduce((sum, r) => sum + (r.rating || 0), 0) / revs.length : 0;
-      return staticProductTop(p, { categoryName: cat, rating, reviewCount: revs.length });
-    })(),
+    hero: staticProductTop(p, { categoryName: cat, rating: revRating, reviewCount: revs.length }),
     data: { product: p },
     ogType: 'product',
     graph: [
@@ -584,7 +626,30 @@ for (const p of products) {
         brand: { '@type': 'Brand', name: BRAND },
         ...(cat ? { category: cat } : {}),
         offers,
-        // aggregateRating intentionally omitted: only add it from real, on-page reviews.
+        // Backed by the reviews rendered in the page body below.
+        ...(revs.length ? {
+          aggregateRating: {
+            '@type': 'AggregateRating',
+            ratingValue: String(revRating),
+            reviewCount: revs.length,
+            bestRating: '5',
+            worstRating: '1',
+          },
+          review: revs.slice(0, 10).map(r => ({
+            '@type': 'Review',
+            reviewRating: { '@type': 'Rating', ratingValue: String(r.rating), bestRating: '5', worstRating: '1' },
+            author: { '@type': 'Person', name: plain(r.author) },
+            ...(revDay(r.date) ? { datePublished: revDay(r.date) } : {}),
+            reviewBody: clip(plain(r.content), 500),
+          })),
+        } : {}),
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${SITE}${url}#faq`,
+        mainEntity: faqs.map(f => ({
+          '@type': 'Question', name: plain(f.q), acceptedAnswer: { '@type': 'Answer', text: plain(f.a) },
+        })),
       },
     ],
     // Title, photos, price and description are in the replica top section (hero) above
@@ -594,6 +659,14 @@ for (const p of products) {
   ${p.benefits?.length ? `<h2>Benefits</h2><ul>${list(p.benefits)}</ul>` : ''}
   ${p.ingredients?.length ? `<h2>Ingredients</h2><ul>${list(p.ingredients)}</ul>` : ''}
   ${p.howToUse ? `<h2>How to use</h2><p>${esc(plain(p.howToUse))}</p>` : ''}
+  <h2>Frequently asked questions</h2>
+  ${faqs.map(f => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('\n  ')}
+  ${revs.length ? `<h2>Customer reviews for ${esc(p.name)}</h2>
+  <p>${revRating} out of 5, based on ${revs.length} customer review${revs.length === 1 ? '' : 's'}.</p>
+  ${revs.slice(0, 10).map(r => `<blockquote>
+    <p>${esc(clip(plain(r.content), 500))}</p>
+    <footer>${esc(plain(r.author))} — ${r.rating} out of 5${revDay(r.date) ? ` — <time datetime="${revDay(r.date)}">${revDay(r.date)}</time>` : ''}</footer>
+  </blockquote>`).join('\n  ')}` : ''}
   ${relatedBlogs.length ? `<h2>Guides</h2><ul>${relatedBlogs.map(b => `<li><a href="/blog/${esc(b.slug)}">${esc(b.title)}</a></li>`).join('')}</ul>` : ''}
   ${related.length ? `<h2>You may also like</h2><ul class="pr-grid">${related.map(productCard).join('')}</ul>` : ''}
 </article>`,
@@ -713,7 +786,8 @@ add('contact.html', {
 }, { loc: '/contact', lastmod: null });
 
 // SPA shell for app-only routes (cart, login, orders, checkout, deals). noindex is sent as an
-// X-Robots-Tag header from vercel.json for the private ones; deals stay indexable.
+// X-Robots-Tag header from vercel.json, deals included: an invalid or expired deal id renders
+// "Deal not found" on an HTTP 200, which Google reports as a soft 404.
 pages.push({
   file: '_app.html',
   html: renderPage({

@@ -53,7 +53,7 @@ const About = () => {
     <div className="border-t pt-4">
       <SEO
         title="About Us - Pakistan's Trusted Organic Skincare Brand"
-        description="Learn about Natura Bliss, our heritage in Chakwal, Pakistan, and our commitment to pure, extra-virgin cold-pressed oils and chemical-free skincare."
+        description="Learn about Natura Bliss, our workshop in Talagang, Chakwal District, Pakistan, and how we cold-press oils and handmake herbal skincare without parabens, sulfates or mineral oil."
         canonical="https://naturabliss.pk/about"
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -65,7 +65,7 @@ const About = () => {
         <img
           className="w-full h-[70vh] object-cover"
           src={assets.about_img}
-          alt="Natura Bliss - Pakistan's First All-Natural Personal Care Brand"
+          alt="Natura Bliss cold-pressed oils and handmade herbal skincare from Talagang, Pakistan"
         />
         <div className="absolute inset-0 z-20 flex flex-col items-center justify-center text-center text-white px-4">
           <h1 className="text-oswald  lg:text-8xl text-7xl font-serif font-bold mb-6 tracking-tight">
@@ -127,7 +127,7 @@ const About = () => {
                 <em className="text-[#587a3b]">"Logo ko harmful chemicals se bachana aur unhe wapas kudrat ke qarib lana."</em>
               </p>
               <p className="text-gray-700 leading-relaxed">
-                Today, <strong>Natura Bliss</strong> stands proudly as <strong>Pakistan's first all-natural personal care brand</strong>, creating <strong>pure, handcrafted, and chemical-free</strong> products designed to nourish, protect, and enhance your skin, hair, and overall well-being.
+                Today, <strong>Natura Bliss</strong> handcrafts <strong>cold-pressed oils, herbal haircare and natural skincare</strong> in small batches, formulated <strong>without parabens, sulfates or mineral oil</strong>, to nourish and protect your skin and hair.
               </p>
             </div>
             <div className="bg-gray-100 p-8 border border-[#587a3b]/30">
@@ -212,7 +212,7 @@ const About = () => {
               <div className="w-16 h-16 bg-[#587a3b]/10 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-[#587a3b]/20 transition-colors">
                 <FaShieldAlt className="text-[#587a3b] text-2xl" />
               </div>
-              <h3 className="text-xl font-serif font-bold text-gray-900 mb-4 group-hover:text-[#587a3b] transition-colors">Chemical-Free by Design</h3>
+              <h3 className="text-xl font-serif font-bold text-gray-900 mb-4 group-hover:text-[#587a3b] transition-colors">No Parabens, Sulfates or Mineral Oil</h3>
               <p className="text-gray-600 text-sm leading-relaxed">
                 No parabens, sulfates, silicones, or artificial colors.
               </p>
@@ -280,9 +280,9 @@ const About = () => {
               <div className="w-16 h-16 bg-[#587a3b]/10 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-[#587a3b]/20 transition-colors">
                 <FaLeaf className="text-[#587a3b] text-2xl" />
               </div>
-              <h3 className="text-xl font-serif font-bold text-gray-900 mb-4 group-hover:text-[#587a3b] transition-colors">100% Natural Ingredients</h3>
+              <h3 className="text-xl font-serif font-bold text-gray-900 mb-4 group-hover:text-[#587a3b] transition-colors">Plant-Based Ingredients</h3>
               <p className="text-gray-600 text-sm leading-relaxed">
-                Pure, organic ingredients free from harsh chemicals and artificial additives.
+                Plant-derived ingredients, with no synthetic dyes or artificial additives.
               </p>
             </div>
 

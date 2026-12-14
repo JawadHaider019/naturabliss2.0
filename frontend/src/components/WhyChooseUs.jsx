@@ -9,7 +9,7 @@ const WhyChooseUs = () => {
     'Certified 0% Chemical Formulation — strictly free from parabens, sulfates (SLS), mineral oils, and phthalates',
     'Complete Ingredient Transparency — honest labeling with zero hidden fragrances or diluted fillers',
     'Proudly Handcrafted in Pakistan — ethically sourced botanical oils crafted in Chakwal, Punjab',
-    'Hypoallergenic & Dermatologically Safe — formulated for all skin types, including sensitive and acne-prone skin'
+    'Gentle formulations — suited to most skin types, including sensitive and acne-prone skin. Patch test before first use.'
   ];
 
   return (

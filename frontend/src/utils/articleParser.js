@@ -43,7 +43,7 @@ export const BLOG_SNIPPETS = [
     {
         id: 'faq',
         label: 'FAQ Accordion',
-        template: ':::faq\nF: How often should I apply natural hair oil?\nA: For optimal scalp health, applying 2 to 3 times weekly before washing provides deep nourishment without buildup.\n\nF: Are Natura Bliss products 100% natural and cruelty-free?\nA: Yes, all products are crafted with organic, cold-pressed ingredients free from parabens, sulfates, and artificial fragrances.\n:::'
+        template: ':::faq\nF: How often should I apply natural hair oil?\nA: For optimal scalp health, applying 2 to 3 times weekly before washing provides deep nourishment without buildup.\n\nF: What is not in Natura Bliss products?\nA: Our products are made with cold-pressed, plant-based ingredients and contain no parabens, sulfates or artificial fragrances.\n:::'
     },
     {
         id: 'cta',

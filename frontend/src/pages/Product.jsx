@@ -24,76 +24,76 @@ import {
 } from 'react-icons/fa';
 import { toast } from 'react-toastify';
 
-// Contextual Internal Linking: Product -> Clinical Research & Dermatological Guides
+// Contextual internal linking: product -> related hair and skin care guides
 const CLINICAL_GUIDES_MAP = [
   {
     keywords: ['rosemary'],
     slug: 'rosemary-oil-hair-growth-pakistan-guide',
-    title: 'Clinical Study: 6-Month Rosemary Oil vs Minoxidil Protocol in Pakistan',
-    tag: 'Trichology Research',
-    description: 'Explore the 6-month clinical trial comparison vs 2% Minoxidil and safe carrier oil dilution ratios for Pakistani hair textures.'
+    title: 'Rosemary Oil for Hair Growth in Pakistan: What the Research Shows',
+    tag: 'Hair Growth Guide',
+    description: 'What published research comparing rosemary oil with 2% minoxidil found, plus safe carrier oil dilution ratios for Pakistani hair.'
   },
   {
     keywords: ['neem', 'charcoal'],
     slug: 'neem-soap-benefits-cystic-acne-pakistan-monsoon',
-    title: 'Clinical Protocol: Azadirachtin vs Hormonal Acne in Monsoon Pakistan',
+    title: 'Neem Soap for Acne and Monsoon Breakouts in Pakistan',
     tag: 'Acne Care',
     description: 'Explore antimicrobial botanical actives, sebum balancing, and non-comedogenic acne healing for Pakistani climate conditions.'
   },
   {
     keywords: ['rice'],
     slug: 'rice-soap-benefits-skin-whitening-pakistan-glass-skin',
-    title: 'Dermatology Review: Fermented Inositol for Sunspot Correction & Glass Skin',
-    tag: 'Pigmentation Study',
-    description: 'Explore fermented rice peptides, melanin tyrosinase inhibition, and barrier-safe brightening protocols for Pakistani skin.'
+    title: 'Rice Soap for Dark Spots and Glass Skin in Pakistan',
+    tag: 'Brightening Guide',
+    description: 'How fermented rice water, ferulic acid and phytic acid are traditionally used to even out dark spots and dullness.'
   },
   {
     keywords: ['shampoo', 'coconut'],
     slug: 'hard-water-hair-fall-solution-pakistan-karachi-lahore',
-    title: 'Water Quality Protocol: Reversing Hard Bore-Water Damage in Karachi & Lahore',
-    tag: 'Hair Barrier Restoration',
-    description: 'Explore mineral chelation protocols, chlorine barrier repair, and anti-hairfall botanical remedies for Pakistani municipal water.'
+    title: 'Hard Water Hair Fall in Karachi and Lahore: What Helps',
+    tag: 'Hair Fall Guide',
+    description: 'Why high-TDS tanker and bore water causes breakage, and a practical washing routine for Karachi and Lahore.'
   },
   {
     keywords: ['kre-bio', 'sesame'],
     slug: 'fixing-rebonded-bleached-frizzy-hair-pakistan-keratin-biotin',
     title: 'Fixing Rebonded, Bleached & Frizzy Hair with Keratin, Biotin & Natural Oils',
     tag: 'Keratin Repair',
-    description: 'Explore lipid-replenishing protocols, cuticle sealing, and porosity correction for chemically treated hair in Pakistan.'
+    description: 'How to rebuild rebonded, bleached and frizzy hair with oils, keratin and biotin, and what to expect week by week.'
   },
   {
     keywords: ['almond'],
     slug: 'almond-oil-dark-circles-pakistan-under-eye-treatment',
-    title: 'Dermatological Guide: Periorbital Hyperpigmentation & Sweet Almond Oil',
-    tag: 'Under-Eye Protocol',
+    title: 'Almond Oil for Dark Circles: Does It Actually Work?',
+    tag: 'Under-Eye Care',
     description: 'Explore cold-pressed Vitamin E absorption, under-eye vascular tone improvement, and darkness reduction guidelines.'
   },
   {
     keywords: ['castor'],
     slug: 'castor-oil-eyelashes-eyebrows-hairline-pakistan',
-    title: 'Trichology Guide: Ricinoleic Acid for Eyebrow, Eyelash & Hairline Density',
-    tag: 'Follicular Research',
+    title: 'Castor Oil for Eyebrows, Eyelashes and Hairline in Pakistan',
+    tag: 'Hair Growth Guide',
     description: 'Explore prostaglandin D2 modulation, natural eyelash follicle stimulation, and overnight density application techniques.'
   },
   {
     keywords: ['pumpkin', 'onion', '804', 'serum', 'blackseed'],
     slug: 'pcos-hormonal-hair-thinning-pakistan-natural-dht-blocker',
-    title: 'Medical Protocol: PCOS Androgenetic Alopecia & Natural DHT Blockers',
-    tag: 'Hormonal Hair Health',
-    description: 'Explore delta-7-sterols, 5-alpha reductase enzyme inhibition, and hormonal hair thinning regrowth protocols.'
+    title: 'PCOS and Hormonal Hair Thinning in Pakistan: Natural Options',
+    tag: 'Hormonal Hair Care',
+    description: 'How pumpkin seed oil and kalonji are traditionally used for hormonal thinning, and when to see a doctor instead.'
   },
   {
     keywords: ['gluta fair', 'gluta shine', 'gluta wash', 'no frac'],
     slug: 'melasma-chhaiyan-treatment-pakistan-without-steroids',
-    title: 'Clinical Guide: Melasma (Chhaiyan) & Hyperpigmentation Treatment Without Steroids',
-    tag: 'Melasma Protocol',
-    description: 'Explore medical protocols for stubborn facial pigmentation and post-inflammatory erythema without harmful bleaching agents.'
+    title: 'Melasma (Chhaiyan) in Pakistan: Evening Out Skin Without Steroids',
+    tag: 'Melasma Care',
+    description: 'A gentle routine for stubborn facial pigmentation that avoids steroids, mercury and harsh bleaching agents.'
   },
   {
     keywords: ['lotion', 'gluta care', 'olive'],
     slug: 'dark-knuckles-hands-feet-whitening-pakistan-safe-routine',
-    title: 'Safe Routine: Dark Knuckles, Hands & Feet Whitening Without Chemical Peels',
-    tag: 'Barrier Whitening',
+    title: 'Dark Knuckles, Hands and Feet: A Safe Brightening Routine',
+    tag: 'Brightening Guide',
     description: 'Explore deep stratum corneum exfoliation and occlusive botanical hydration for heavily tanned hands and feet.'
   }
 ];
@@ -948,7 +948,7 @@ const Product = () => {
       {productData && (
         <SEO
           title={`${productData.name} Price in Pakistan (100% Pure Organic) | Natura Bliss`}
-          description={`Buy authentic ${productData.name} online in Pakistan at Rs. ${(productData.discountprice && productData.discountprice < productData.price) ? productData.discountprice : productData.price}. 100% Pure, chemical-free with nationwide Cash on Delivery.`}
+          description={`Buy ${productData.name} online in Pakistan at Rs. ${(productData.discountprice && productData.discountprice < productData.price) ? productData.discountprice : productData.price}. No parabens, sulfates or mineral oil. Nationwide cash on delivery.`}
           canonical={`https://naturabliss.pk/product/${productData.slug || slug}`}
           ogType="product"
           ogImage={productData.image?.[0]}
@@ -1104,11 +1104,13 @@ const Product = () => {
 
         <div className="flex-1">
           <h1 className="mt-2 text-2xl sm:text-3xl font-medium text-gray-900">{productData.name}</h1>
-          <div className="mt-2 flex items-center gap-1">
-            {renderRating(averageRating)}
-            <p className="pl-2 text-sm font-semibold">{averageRating.toFixed(1)}</p>
-            <span className="text-sm text-gray-500">({reviews.length} reviews)</span>
-          </div>
+          {reviews.length > 0 && (
+            <div className="mt-2 flex items-center gap-1">
+              {renderRating(averageRating)}
+              <p className="pl-2 text-sm font-semibold">{averageRating.toFixed(1)}</p>
+              <span className="text-sm text-gray-500">({reviews.length} review{reviews.length === 1 ? '' : 's'})</span>
+            </div>
+          )}
 
           {/* PRICE DISPLAY */}
           <div className="mt-5 flex items-center gap-4">
@@ -1401,14 +1403,14 @@ const Product = () => {
             )}
           </ul>
 
-          {/* RELATED CLINICAL RESEARCH & PROTOCOL (Contextual Internal Link & E-E-A-T) */}
+          {/* Related guide (contextual internal link) */}
           {matchedClinicalGuide && (
             <div className="mt-6 border border-[#587a3b]/30 bg-[#f7faf4] p-4 text-xs sm:text-sm text-gray-800 rounded-none w-full max-w-sm sm:max-w-md shadow-xs">
               <div className="flex items-center justify-between gap-2 mb-2">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-[#587a3b] bg-white px-2 py-0.5 border border-[#587a3b]/20">
                   {matchedClinicalGuide.tag}
                 </span>
-                <span className="text-[11px] text-gray-500 font-mono font-medium">Verified Protocol</span>
+                <span className="text-[11px] text-gray-500 font-mono font-medium">Related guide</span>
               </div>
               <h4 className="font-semibold text-gray-900 mt-1 text-xs sm:text-sm leading-snug">
                 {matchedClinicalGuide.title}
@@ -1420,7 +1422,7 @@ const Product = () => {
                 to={`/blog/${matchedClinicalGuide.slug}`}
                 className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-bold text-[#587a3b] hover:text-[#486530] hover:underline"
               >
-                <span>Read Full Clinical Guide</span>
+                <span>Read the full guide</span>
                 <span>&rarr;</span>
               </Link>
             </div>
@@ -1530,7 +1532,7 @@ const Product = () => {
                     </div>
                     <div>
                       <p className="font-medium text-gray-900 text-sm">{ingredient}</p>
-                      <p className="text-xs text-gray-500 mt-0.5">100% natural ingredient</p>
+                      <p className="text-xs text-gray-500 mt-0.5">Plant-based ingredient</p>
                     </div>
                   </div>
                 ))}

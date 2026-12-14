@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
 const DEFAULT_TITLE = "Natura Bliss | 100% Pure Skincare & Cold-Pressed Oils in Pakistan";
-const DEFAULT_DESC = "Shop 100% pure cold-pressed oils, herbal haircare & organic skincare in Pakistan. Chemical-free, cruelty-free. Cash on delivery available nationwide.";
+const DEFAULT_DESC = "Shop cold-pressed oils, herbal haircare and natural skincare in Pakistan. No parabens, sulfates or mineral oil. Cash on delivery nationwide.";
 const DEFAULT_IMAGE = "https://naturabliss.pk/logo.png";
 const BASE_URL = "https://naturabliss.pk";
 

@@ -152,7 +152,7 @@ ${staticBreadcrumbs(crumbs)}
 </div>
 <div class="flex-1">
 <h1 class="mt-2 text-2xl sm:text-3xl font-medium text-gray-900">${esc(p.name)}</h1>
-<div class="mt-2 flex items-center gap-1">${stars(rating)}<p class="pl-2 text-sm font-semibold">${rating.toFixed(1)}</p><span class="text-sm text-gray-500">(${reviewCount} reviews)</span></div>
+${reviewCount > 0 ? `<div class="mt-2 flex items-center gap-1">${stars(rating)}<p class="pl-2 text-sm font-semibold">${rating.toFixed(1)}</p><span class="text-sm text-gray-500">(${reviewCount} review${reviewCount === 1 ? '' : 's'})</span></div>` : ''}
 <div class="mt-5 flex items-center gap-4"><p class="text-3xl font-medium text-gray-900">Rs.  ${actual.toFixed(2)}</p>${original && original !== actual ? `<p class="text-base text-gray-400 line-through">Rs.  ${original.toFixed(2)}</p>` : ''}</div>
 <p class="mt-4 text-gray-600 leading-relaxed md:w-4/5">${esc(p.description)}</p>
 ${staticVariants(p)}

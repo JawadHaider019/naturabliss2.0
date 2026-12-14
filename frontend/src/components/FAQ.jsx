@@ -9,11 +9,11 @@ const FAQ_ITEMS = [
   },
   {
     question: "How are Natura Bliss cold-pressed oils extracted, and why are they superior?",
-    answer: "All Natura Bliss oils (Coconut, Almond, Castor, Sesame, Blackseed, Pumpkin Seed, Rosemary, Olive) are extracted using traditional cold-pressing methods without heat, hexane, mineral oil, or chemical solvents. This preserves 100% of active antioxidants, essential fatty acids, and natural vitamins for maximum skin and hair benefits."
+    answer: "All Natura Bliss oils (Coconut, Almond, Castor, Sesame, Blackseed, Pumpkin Seed, Rosemary, Olive) are extracted using traditional cold-pressing methods without heat, hexane, mineral oil, or chemical solvents. Pressing without heat helps retain the antioxidants, fatty acids and vitamins that refining and solvent extraction can strip out."
   },
   {
-    question: "Are your products 100% natural, safe, and chemical-free?",
-    answer: "Yes. Our philosophy is pure, transparent skincare. Every formulation is 100% free from parabens, sulfates (SLS/SLES), silicones, synthetic dyes, and artificial fragrances. They are gentle, hypoallergenic, and suitable for all skin types, including sensitive skin."
+    question: "What is not in Natura Bliss products?",
+    answer: "Every formulation is free from parabens, sulfates (SLS/SLES), silicones, synthetic dyes and artificial fragrances. Our oils are single-ingredient and cold-pressed. If you have sensitive or reactive skin, patch test on your inner arm for 24 hours before first use."
   },
   {
     question: "How long does delivery take across Pakistan?",
