@@ -1,14 +1,17 @@
 import { useContext, useState, useEffect, useMemo, useCallback } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 import { ShopContext } from "../context/ShopContext";
 import { assets } from "../assets/assets";
 import Title from '../components/Title';
 import ProductItem from "../components/ProductItem";
 import SEO from "../components/SEO";
 import Breadcrumbs from "../components/Breadcrumbs";
+import { COLLECTIONS, collectionBySlug, fillTokens } from "../utils/collections";
 
 const Collection = () => {
   const [searchParams] = useSearchParams();
+  const { collectionSlug } = useParams();
+  const collection = collectionBySlug(collectionSlug);
   const { products, search, showSearch } = useContext(ShopContext);
   const [showFilter, setShowFilter] = useState(false);
   const [filterProducts, setFilterProducts] = useState([]);
@@ -206,6 +209,14 @@ const Collection = () => {
     setSortType('default');
   }, []);
 
+  // A /collection/<slug> page that mirrors a DB category preselects it, so the sidebar filters
+  // stay in sync with the page the visitor landed on. Concern-led collections list products by
+  // slug instead and are applied in the filter effect below.
+  useEffect(() => {
+    if (collection?.categories?.length) setSelectedCategories(collection.categories);
+    else if (collection) setSelectedCategories([]);
+  }, [collection]);
+
   // Sync URL search parameters to category & bestseller filters
   useEffect(() => {
     const categoryParam = searchParams.get('category');
@@ -251,6 +262,13 @@ const Collection = () => {
   // Apply filters and sorting
   useEffect(() => {
     let productsCopy = [...products];
+
+    // Concern-led collection page: restrict to its listed products, in the order listed
+    if (collection?.productSlugs) {
+      productsCopy = collection.productSlugs
+        .map(slug => productsCopy.find(p => p.slug === slug))
+        .filter(Boolean);
+    }
 
     // Search filter
     if (showSearch && search) {
@@ -320,13 +338,18 @@ const Collection = () => {
         productsCopy.sort((a, b) => (b.rating || 0) - (a.rating || 0));
         break;
       default:
-        productsCopy.sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
+        // A concern-led collection keeps the curated order from collections.js, which is also the
+        // order the prerendered HTML shows, so React's first render doesn't reshuffle the grid.
+        if (!collection?.productSlugs) {
+          productsCopy.sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
+        }
         break;
     }
 
     setFilterProducts(productsCopy);
   }, [
     products,
+    collection,
     search,
     showSearch,
     selectedCategories,
@@ -371,6 +394,43 @@ const Collection = () => {
   // Check if any filters are active
   const hasActiveFilters = selectedCategories.length > 0 || selectedSubCategories.length > 0 || sortType !== 'default';
 
+  // Collection-page copy: same text and tokens the prerendered HTML uses, so React's swap-in
+  // doesn't change the words on screen.
+  const pageCopy = useMemo(() => {
+    if (!collection) return null;
+    const prices = filterProducts.map(p => (p.discountprice && p.discountprice < p.price ? p.discountprice : p.price)).filter(n => n > 0);
+    const money = (n) => `Rs. ${Number(n).toLocaleString('en-PK')}`;
+    const vars = {
+      count: filterProducts.length,
+      priceRange: prices.length
+        ? (Math.min(...prices) === Math.max(...prices)
+          ? money(prices[0])
+          : `${money(Math.min(...prices))} to ${money(Math.max(...prices))}`)
+        : '',
+      phone: '+92 324 1572294',
+    };
+    return {
+      url: `https://naturabliss.pk/collection/${collection.slug}`,
+      intro: fillTokens(collection.intro, vars),
+      faqs: collection.faqs.map(f => ({ q: fillTokens(f.q, vars), a: fillTokens(f.a, vars) })),
+    };
+  }, [collection, filterProducts]);
+
+  // An unknown /collection/<slug>: the build writes no page for it, so Vercel already serves a
+  // real 404 to crawlers. Keep the app honest about it too instead of showing all products.
+  if (collectionSlug && !collection) {
+    return (
+      <div className="flex flex-col items-center justify-center gap-4 py-20 text-center">
+        <SEO title="Collection not found | Natura Bliss" noindex />
+        <h1 className="text-2xl">Collection not found</h1>
+        <p className="text-gray-600">That range doesn’t exist. Browse the full catalogue instead.</p>
+        <Link to="/collection" className="bg-[#587a3b] px-6 py-2 text-white transition-colors hover:bg-[#486530]">
+          All products
+        </Link>
+      </div>
+    );
+  }
+
   // Available subcategories
   const availableSubcategories = getAvailableSubcategories();
 
@@ -400,18 +460,58 @@ const Collection = () => {
 
   return (
     <div className="flex flex-col gap-1 border-t pt-10 sm:flex-row sm:gap-10">
-      <SEO
-        title="100% Pure Organic Skincare & Cold-Pressed Oils in Pakistan | Collection"
-        description="Shop pure extra-virgin cold-pressed oils, botanical shampoos, artisan handmade soaps, and Gluta beauty products in Pakistan. Nationwide Cash on Delivery."
-        canonical="https://naturabliss.pk/collection"
-        schema={{
-          "@context": "https://schema.org",
-          "@type": "CollectionPage",
-          "name": "Natura Bliss Product Collection",
-          "url": "https://naturabliss.pk/collection",
-          "description": "Authentic organic skincare, cold-pressed oils, and herbal haircare with nationwide delivery in Pakistan."
-        }}
-      />
+      {collection ? (
+        <SEO
+          title={collection.title}
+          description={collection.description}
+          canonical={pageCopy.url}
+          schema={{
+            "@context": "https://schema.org",
+            "@graph": [
+              {
+                "@type": "CollectionPage",
+                "@id": `${pageCopy.url}#collection`,
+                "name": collection.h1,
+                "url": pageCopy.url,
+                "description": collection.description,
+                "mainEntity": {
+                  "@type": "ItemList",
+                  "name": collection.h1,
+                  "numberOfItems": filterProducts.length,
+                  "itemListElement": filterProducts.map((p, i) => ({
+                    "@type": "ListItem",
+                    "position": i + 1,
+                    "url": `https://naturabliss.pk/product/${p.slug}`,
+                    "name": p.name
+                  }))
+                }
+              },
+              {
+                "@type": "FAQPage",
+                "@id": `${pageCopy.url}#faq`,
+                "mainEntity": pageCopy.faqs.map(f => ({
+                  "@type": "Question",
+                  "name": f.q,
+                  "acceptedAnswer": { "@type": "Answer", "text": f.a }
+                }))
+              }
+            ]
+          }}
+        />
+      ) : (
+        <SEO
+          title="100% Pure Organic Skincare & Cold-Pressed Oils in Pakistan | Collection"
+          description="Shop pure extra-virgin cold-pressed oils, botanical shampoos, artisan handmade soaps, and Gluta beauty products in Pakistan. Nationwide Cash on Delivery."
+          canonical="https://naturabliss.pk/collection"
+          schema={{
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            "name": "Natura Bliss Product Collection",
+            "url": "https://naturabliss.pk/collection",
+            "description": "Authentic organic skincare, cold-pressed oils, and herbal haircare with nationwide delivery in Pakistan."
+          }}
+        />
+      )}
       {/* Filters Sidebar */}
       <div className="min-w-60">
         <p
@@ -506,11 +606,49 @@ const Collection = () => {
         <Breadcrumbs
           items={[
             { label: 'Collection', path: '/collection' },
-            selectedCategories.length === 1 ? { label: selectedCategories[0] } : null
+            collection
+              ? { label: collection.name }
+              : (selectedCategories.length === 1 ? { label: selectedCategories[0] } : null)
           ].filter(Boolean)}
         />
+
+        {collection && (
+          <header className="mb-6">
+            <h1 className="font-display text-2xl sm:text-3xl text-[#17220e] mb-3">{collection.h1}</h1>
+            <p className="text-gray-700 leading-relaxed max-w-3xl">{pageCopy.intro}</p>
+            <p className="mt-3 text-sm font-medium text-[#587a3b]">
+              Cold-pressed without heat or hexane · No parabens, sulfates or mineral oil · Small batches
+              from Talagang, Punjab · Cash on delivery nationwide · 7-day replacement on damaged parcels
+            </p>
+
+            <h2 className="mt-8 mb-3 text-xl text-[#17220e]">{collection.choose.title}</h2>
+            <div className="overflow-x-auto">
+              <table className="w-full border-collapse text-sm">
+                <thead>
+                  <tr>
+                    {collection.choose.head.map((h, i) => (
+                      <th key={i} className="border border-gray-200 bg-[#F4F2EC] p-2.5 text-left font-semibold text-[#17220e]">{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {collection.choose.rows.map((row, i) => (
+                    <tr key={i}>
+                      {row.map((cell, j) => (
+                        <td key={j} className="border border-gray-200 p-2.5 align-top text-gray-700">{cell}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </header>
+        )}
+
         <div className="mb-4 text-2xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-          <Title text1={'ALL'} text2={'COLLECTIONS'} />
+          {collection
+            ? <Title text1={'OUR'} text2={'RANGE'} />
+            : <Title text1={'ALL'} text2={'COLLECTIONS'} />}
 
           {/* Results count and active filters */}
           <div className="flex flex-col gap-2">
@@ -599,6 +737,37 @@ const Collection = () => {
               </button>
             )}
           </div>
+        )}
+
+        {/* Collection page: safety note, FAQs and links across to the other ranges */}
+        {collection && (
+          <section className="mt-12">
+            {collection.note && (
+              <p className="border-l-4 border-[#587a3b] bg-gray-50 p-4 text-sm italic leading-relaxed text-gray-700">
+                {collection.note}
+              </p>
+            )}
+
+            <h2 className="mb-4 mt-10 text-xl text-[#17220e]">Frequently asked questions</h2>
+            <dl className="max-w-3xl">
+              {pageCopy.faqs.map((f, i) => (
+                <div key={i} className="mb-5">
+                  <dt className="mb-1 font-semibold text-[#17220e]">{f.q}</dt>
+                  <dd className="leading-relaxed text-gray-700">{f.a}</dd>
+                </div>
+              ))}
+            </dl>
+
+            <h2 className="mb-3 mt-10 text-xl text-[#17220e]">Other ranges</h2>
+            <ul className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+              {COLLECTIONS.filter(x => x.slug !== collection.slug).map(x => (
+                <li key={x.slug}>
+                  <Link to={`/collection/${x.slug}`} className="text-[#587a3b] hover:underline">{x.h1}</Link>
+                </li>
+              ))}
+              <li><Link to="/collection" className="text-[#587a3b] hover:underline">All products</Link></li>
+            </ul>
+          </section>
         )}
 
         {/* Pakistan Regional Shopping Guide & Trust */}

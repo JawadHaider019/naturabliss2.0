@@ -11,6 +11,7 @@
  *
  * Output (served by Vercel with cleanUrls: /product/rice-soap -> product/rice-soap.html):
  *   index.html, collection.html, about.html, contact.html, blog.html,
+ *   collection/<slug>.html (keyword-targeted category pages, see src/utils/collections.js),
  *   product/<slug>.html, blog/<slug>.html, _app.html (SPA shell), 404.html, sitemap.xml
  *
  * The build FAILS if the API can't be reached, so Vercel keeps serving the previous deployment
@@ -23,6 +24,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArticleMarkdown, stripMarkdown } from '../src/utils/articleParser.js';
 import { getOptimizedImageUrl } from '../src/utils/imageOptimizer.js';
+import {
+  COLLECTIONS, collectionProducts, categoryPath, fillTokens,
+} from '../src/utils/collections.js';
 import {
   staticNavbar, staticHomeHero, heroBannerUrls, staticCategories, staticWhatsApp,
   staticProductTop, productMainImageUrl as productImageUrl, staticBlogHero,
@@ -178,6 +182,9 @@ const ORG = {
     'Natura Bliss makes cold-pressed oils, handmade soaps and herbal hair and skin care in Talagang, Punjab, Pakistan.',
   ...(business.company?.foundedYear ? { foundingDate: String(business.company.foundedYear) } : {}),
   address: { '@type': 'PostalAddress', addressLocality: 'Talagang', addressRegion: 'Punjab', addressCountry: 'PK' },
+  // Ties the entity to Talagang for local results and for AI engines resolving "where is Natura Bliss".
+  geo: { '@type': 'GeoCoordinates', latitude: 32.9328, longitude: 72.8550 },
+  hasOfferCatalog: { '@id': `${SITE}/collection#catalog` },
   contactPoint: {
     '@type': 'ContactPoint',
     telephone: phone,
@@ -329,6 +336,10 @@ const STYLE = `<style>
 .pr h2{font-size:22px;color:#17220e;margin:1.6em 0 .5em}.pr img{max-width:100%;height:auto}
 .pr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;padding:0;list-style:none}
 .pr-card{border:1px solid #e5e7eb;padding:12px;background:#fff}.pr-card a{text-decoration:none}
+.pr table{border-collapse:collapse;width:100%;margin:.5em 0 1.2em;font-size:15px}
+.pr th,.pr td{border:1px solid #e5e7eb;padding:8px 10px;text-align:left;vertical-align:top}
+.pr th{background:#f4f2ec;color:#17220e;font-weight:600}
+.pr h3{font-size:17px;color:#17220e;margin:1.2em 0 .3em}
 .pr-price{font-size:22px;font-weight:600;color:#17220e}.pr-price s{color:#9ca3af;font-weight:400;font-size:16px;margin-left:8px}
 .pr-foot{border-top:2px solid #e5e7eb;margin-top:48px;padding-top:24px;font-size:14px;color:#6b7280;display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 .pr-foot ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}.pr-foot a{text-decoration:none;color:#374151}.pr-foot h2{font-size:15px;margin:0 0 8px}.pr-crumbs{font-size:14px;color:#6b7280}
@@ -338,7 +349,6 @@ const STYLE = `<style>
 </style>`;
 
 function footer() {
-  const cats = [...new Set(products.map(categoryOf).filter(Boolean))];
   const topGuides = blogs.slice(0, 6);
   return `<footer class="pr-foot">
   <section><h2>${BRAND}</h2>
@@ -347,7 +357,7 @@ function footer() {
   </section>
   <section><h2>Shop</h2><ul>
     <li><a href="/collection">All products</a></li>
-    ${cats.map(c => `<li><a href="/collection">${esc(c)}</a></li>`).join('')}
+    ${COLLECTIONS.map(c => `<li><a href="/collection/${esc(c.slug)}">${esc(c.name)}</a></li>`).join('')}
   </ul></section>
   <section><h2>Guides</h2><ul>
     ${topGuides.map(b => `<li><a href="/blog/${esc(b.slug)}">${esc(b.title)}</a></li>`).join('')}
@@ -483,17 +493,123 @@ add('index.html', {
     graph: [
       breadcrumbs([['Home', '/'], ['Shop', '/collection']]),
       {
-        '@type': 'CollectionPage', name: 'All products', url: `${SITE}/collection`,
+        '@type': 'CollectionPage',
+        '@id': `${SITE}/collection#collection`,
+        name: 'All products',
+        url: `${SITE}/collection`,
+        isPartOf: { '@id': `${SITE}/#website` },
         mainEntity: {
           '@type': 'ItemList',
-          itemListElement: products.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/product/${p.slug}` })),
+          numberOfItems: products.length,
+          itemListElement: products.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/product/${p.slug}`, name: p.name })),
         },
+      },
+      // The catalogue the Organization node points at with hasOfferCatalog: the ranges we sell,
+      // each a real URL, so an answer engine can see the shape of the catalogue from one page.
+      {
+        '@type': 'OfferCatalog',
+        '@id': `${SITE}/collection#catalog`,
+        name: `${BRAND} product ranges`,
+        url: `${SITE}/collection`,
+        itemListElement: COLLECTIONS.map((c, i) => ({
+          '@type': 'OfferCatalog',
+          position: i + 1,
+          name: c.h1,
+          url: `${SITE}/collection/${c.slug}`,
+        })),
       },
     ],
     body: `${crumbsHtml([['Home', '/'], ['Shop', '/collection']])}
 <h1>All Products</h1>
-${[...byCat].map(([c, list]) => `<h2>${esc(c)}</h2><ul class="pr-grid">${list.map(productCard).join('')}</ul>`).join('\n')}`,
+<p>Every ${BRAND} product, ${products.length} in all, pressed and made in small batches in Talagang, Punjab. Prices in PKR, cash on delivery to every city in Pakistan. To narrow it down, start with a range:</p>
+<ul>${COLLECTIONS.map(c => `<li><a href="/collection/${esc(c.slug)}">${esc(c.h1)}</a></li>`).join('')}</ul>
+${[...byCat].map(([c, list]) => {
+      const to = categoryPath(c);
+      const head = to === '/collection' ? esc(c) : `<a href="${to}">${esc(c)}</a>`;
+      return `<h2>${head}</h2><ul class="pr-grid">${list.map(productCard).join('')}</ul>`;
+    }).join('\n')}`,
   }, { loc: '/collection', lastmod: latestProduct });
+}
+
+// Category / concern collections -----------------------------------------------------------
+// One keyword-targeted page per entry in src/utils/collections.js, so the catalogue competes for
+// commercial terms ("cold pressed oil price in Pakistan") instead of funnelling everything into
+// /collection, whose H1 is "All Products" and targets nothing.
+for (const c of COLLECTIONS) {
+  const list = collectionProducts(c, products, categoryOf);
+  if (list.length === 0) {
+    console.warn(`[prerender] collection "${c.slug}" matched 0 products, skipping`);
+    continue;
+  }
+  const url = `/collection/${c.slug}`;
+  const prices = list.map(salePrice).filter(n => n > 0);
+  const vars = {
+    count: list.length,
+    priceRange: prices.length
+      ? (Math.min(...prices) === Math.max(...prices)
+        ? pkr(prices[0])
+        : `${pkr(Math.min(...prices))} to ${pkr(Math.max(...prices))}`)
+      : '',
+    phone,
+  };
+  const faqs = c.faqs.map(f => ({ q: fillTokens(f.q, vars), a: fillTokens(f.a, vars) }));
+  const crumbs = [['Home', '/'], ['Shop', '/collection'], [c.name, url]];
+  const lastmod = newest(list.map(p => p.date)) || latestProduct;
+
+  add(`collection/${c.slug}.html`, {
+    path: url,
+    title: c.title,
+    description: c.description,
+    image: list[0]?.image?.[0],
+    data: { collection: c.slug },
+    graph: [
+      breadcrumbs(crumbs),
+      {
+        '@type': 'CollectionPage',
+        '@id': `${SITE}${url}#collection`,
+        name: c.h1,
+        url: `${SITE}${url}`,
+        description: c.description,
+        isPartOf: { '@id': `${SITE}/#website` },
+        about: { '@id': `${SITE}/#organization` },
+        mainEntity: {
+          '@type': 'ItemList',
+          name: c.h1,
+          numberOfItems: list.length,
+          itemListElement: list.map((p, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            url: `${SITE}/product/${p.slug}`,
+            name: p.name,
+          })),
+        },
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${SITE}${url}#faq`,
+        mainEntity: faqs.map(f => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
+      },
+    ],
+    body: `${crumbsHtml(crumbs)}
+<h1>${esc(c.h1)}</h1>
+<p>${esc(fillTokens(c.intro, vars))}</p>
+<p><strong>Cold-pressed without heat or hexane · No parabens, sulfates or mineral oil · Small batches from Talagang, Punjab · Cash on delivery nationwide · 7-day replacement on damaged parcels</strong></p>
+<h2>${esc(c.choose.title)}</h2>
+<table><thead><tr>${c.choose.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>
+<tbody>${c.choose.rows.map(r => `<tr>${r.map(cell => `<td>${esc(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table>
+<h2>${esc(c.h1)} — ${list.length} product${list.length === 1 ? '' : 's'}</h2>
+<ul class="pr-grid">${list.map(productCard).join('')}</ul>
+${c.note ? `<p><em>${esc(c.note)}</em></p>` : ''}
+<h2>Frequently asked questions</h2>
+${faqs.map(f => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('\n')}
+<h2>Other ranges</h2>
+<ul>${COLLECTIONS.filter(x => x.slug !== c.slug).map(x => `<li><a href="/collection/${esc(x.slug)}">${esc(x.h1)}</a></li>`).join('')}
+<li><a href="/collection">All ${products.length} products</a></li></ul>`,
+  }, { loc: url, lastmod });
 }
 
 // Products ------------------------------------------------------------------------------------
@@ -508,7 +624,9 @@ for (const p of products) {
     const name = p.name.toLowerCase().replace(/\s+(oil|soap|cream)$/, '');
     return (b.title + ' ' + (b.tags || []).join(' ')).toLowerCase().includes(name);
   }).slice(0, 3);
-  const crumbs = [['Home', '/'], ['Shop', '/collection'], ...(cat ? [[cat, '/collection']] : []), [p.name, url]];
+  // The category crumb points at that category's own page, not back at /collection: two different
+  // names on one URL made Google drop the trail.
+  const crumbs = [['Home', '/'], ['Shop', '/collection'], ...(cat ? [[cat, categoryPath(cat)]] : []), [p.name, url]];
 
   const variantOffers = (p.variants || []).filter(v => v.price > 0).map(v => ({
     '@type': 'Offer',
@@ -712,12 +830,23 @@ for (const b of blogs) {
       ...(b.imageUrl ? { image: [abs(b.imageUrl)] } : {}),
       ...(published ? { datePublished: published } : {}),
       ...(modified ? { dateModified: modified } : {}),
-      author: {
-        '@type': b.author && !/natura bliss|admin/i.test(b.author) ? 'Person' : 'Organization',
-        name: b.author && b.author !== 'Admin' ? b.author : BRAND,
-        ...(b.authorRole ? { jobTitle: b.authorRole } : {}),
-        ...(b.authorBio ? { description: b.authorBio } : {}),
-      },
+      // jobTitle is only valid on a Person. A post bylined to the brand itself is authored by the
+      // Organization node, so its role goes in the description instead of an invalid jobTitle.
+      author: (b.author && !/natura bliss|admin/i.test(b.author))
+        ? {
+          '@type': 'Person',
+          name: b.author,
+          ...(b.authorRole ? { jobTitle: b.authorRole } : {}),
+          ...(b.authorBio ? { description: b.authorBio } : {}),
+        }
+        : {
+          '@type': 'Organization',
+          '@id': `${SITE}/#organization`,
+          name: BRAND,
+          ...(b.authorBio || b.authorRole
+            ? { description: [b.authorRole, b.authorBio].filter(Boolean).join('. ') }
+            : {}),
+        },
       publisher: { '@id': `${SITE}/#organization` },
       mainEntityOfPage: `${SITE}${url}`,
       ...(cat ? { articleSection: cat } : {}),

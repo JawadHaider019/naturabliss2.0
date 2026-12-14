@@ -161,6 +161,10 @@ const App = () => {
           <Routes>
             <Route path='/' element={<Home />} />
             <Route path='/collection' element={withReady(<Collection />)} />
+            {/* Keyword-targeted category pages (src/utils/collections.js). Declared after
+                /collection/product/:slug below is irrelevant: React Router ranks the static
+                "product" segment above this dynamic one regardless of order. */}
+            <Route path='/collection/:collectionSlug' element={withReady(<Collection />)} />
             <Route path='/about' element={withReady(<About />)} />
             <Route path='/contact' element={withReady(<Contact />)} />
             <Route path='/product/:slug' element={<Product />} />

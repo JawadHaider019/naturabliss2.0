@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import Title from "./Title";
 import { getOptimizedImageUrl } from "../utils/imageOptimizer";
 import { getPreloadedData } from "../utils/preloadedData";
+import { categoryPath } from "../utils/collections";
 
 const DEFAULT_PLACEHOLDER = "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?q=80&w=600&auto=format&fit=crop";
 
@@ -94,7 +95,7 @@ const ShopByCategory = () => {
         {displayCategories.map((item, idx) => (
           <Link
             key={item.id || idx}
-            to={`/collection?category=${encodeURIComponent(item.name)}`}
+            to={categoryPath(item.name)}
             className="group flex flex-col items-center select-none w-[140px] sm:w-[170px] md:w-[190px] lg:w-[200px]"
           >
             {/* Edge-to-edge product category photo on warm beige background */}

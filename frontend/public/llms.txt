@@ -36,11 +36,17 @@ Natura Bliss is a Pakistani herbal skincare and wellness brand based in Talagang
 
 ## Product Categories & Offerings
 
-- [Cold-Pressed Oils](https://naturabliss.pk/collection?category=oils): 100% pure extra-virgin cold-pressed oils extracted without heat or chemical solvents. Products include Coconut Oil, Sweet Almond Oil, Castor Oil, Sesame Oil, Blackseed (Kalonji) Oil, Pumpkin Seed Oil, Onion Seed Oil, Rosemary Infused Oil, and Pure Olive Oil.
-- [Herbal Haircare](https://naturabliss.pk/collection?category=haircare): Sulfate-free and paraben-free hair restoration products including Herbal Shampoo (with Shikakai, Amla & Reetha), Kre-Bio Shampoo & Conditioner, Onion Hair Growth Oil, and 804 Serum.
-- [Organic Handmade Soaps](https://naturabliss.pk/collection?category=soaps): Cold-process artisan bath bars including Neem Clarifying Soap for acne, Rice Complexion Brightening Soap, and Activated Bamboo Charcoal Deep Pore Soap.
-- [Gluta Radiance Skincare](https://naturabliss.pk/collection?category=skincare): Botanical brightening and restorative formulations: Gluta Fair Night Cream, Gluta Care Daily Body Lotion, Gluta Facial Cleanser, and No Frac Night Cream.
-- [Farm-Fresh Organic Nutrition](https://naturabliss.pk/collection?category=nutrition): Pure traditional grass-fed Pakistani Desi Ghee and 100% raw, unheated, unfiltered Wild Forest Honey.
+- [Cold-Pressed Oils](https://naturabliss.pk/collection/cold-pressed-oils): 100% pure extra-virgin cold-pressed oils extracted without heat or chemical solvents. Products include Coconut Oil, Sweet Almond Oil, Castor Oil, Sesame Oil, Blackseed (Kalonji) Oil, Pumpkin Seed Oil and Onion Seed Oil.
+- [Herbal Hair Oil](https://naturabliss.pk/collection/hair-oil): Blended hair oils including Rosemary Oil, Onion Hair Oil and the 804 Hairoil & Serum. No mineral oil.
+- [Sulfate-Free Herbal Shampoo](https://naturabliss.pk/collection/herbal-shampoo): Herbal Shampoo with Shikakai, Amla and Reetha, and the Kre-Bio Shampoo & Conditioner set for rebonded or bleached hair.
+- [Organic Handmade Soaps](https://naturabliss.pk/collection/organic-soap): Cold-process artisan bath bars including Neem Soap for spot-prone skin, Rice Soap for uneven tone, and Activated Charcoal Soap for congested pores.
+- [Gluta Brightening Skincare](https://naturabliss.pk/collection/glutathione-skincare): Brightening and restorative formulations with no steroids, hydroquinone or mercury: Gluta Fair Night Cream, Gluta Shine Cream, Gluta Care Lotion, Gluta Wash and No Frac Night Cream.
+- [Honey, Ghee & Olive Oil](https://naturabliss.pk/collection/honey-desi-ghee): Pure traditional Pakistani Desi Ghee, raw unfiltered Wild Honey, and extra virgin Olive Oil.
+
+### Concern-Led Collections (products grouped by the problem shoppers search for):
+- [Oils for Hair Fall in Pakistan](https://naturabliss.pk/collection/hair-fall-oils): Rosemary, onion, kalonji, pumpkin seed and castor oils, with an honest note on what the published evidence does and does not support for each. Educational only, not medical advice.
+- [Melasma & Dark Patch (Chhaiyan) Care](https://naturabliss.pk/collection/melasma-pigmentation): A steroid-free and mercury-free routine for melasma and post-acne marks, built around daily sunscreen.
+- [Acne-Prone Skin Care](https://naturabliss.pk/collection/acne-skincare): Neem soap, charcoal soap and a gentle facial wash for oily, congested and spot-prone skin.
 
 ## AI & Machine-Readable Catalogs
 

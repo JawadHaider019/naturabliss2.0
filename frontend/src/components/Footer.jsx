@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom"
 import { assets } from "../assets/assets"
+import { COLLECTIONS } from "../utils/collections"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 import {
     faFacebookF,
@@ -139,6 +140,13 @@ const Footer = () => {
                         <ul className="space-y-2 text-gray-600">
                             <li><Link to="/about" className="hover:text-[#587a3b] transition-colors">ABOUT</Link></li>
                             <li><Link to="/collection" className="hover:text-[#587a3b] transition-colors">PRODUCTS</Link></li>
+                            {COLLECTIONS.map(c => (
+                                <li key={c.slug}>
+                                    <Link to={`/collection/${c.slug}`} className="hover:text-[#587a3b] transition-colors">
+                                        {c.name.toUpperCase()}
+                                    </Link>
+                                </li>
+                            ))}
                             <li><Link to="/blog" className="hover:text-[#587a3b] transition-colors">BLOGS</Link></li>
                             <li><Link to="/contact" className="hover:text-[#587a3b] transition-colors">CONTACT</Link></li>
                         </ul>

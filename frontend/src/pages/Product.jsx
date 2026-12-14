@@ -8,6 +8,7 @@ import Breadcrumbs from '../components/Breadcrumbs';
 import { getOptimizedImageUrl } from '../utils/imageOptimizer';
 import { getPreloadedData } from '../utils/preloadedData';
 import { markAppReady } from '../utils/appReady';
+import { categoryPath } from '../utils/collections';
 import {
   FaStar,
   FaStarHalf,
@@ -1046,7 +1047,7 @@ const Product = () => {
           items={[
             { label: 'Collection', path: '/collection' },
             resolvedCategoryName
-              ? { label: resolvedCategoryName, path: `/collection?category=${encodeURIComponent(resolvedCategoryName)}` }
+              ? { label: resolvedCategoryName, path: categoryPath(resolvedCategoryName) }
               : null,
             { label: productData.name }
           ].filter(Boolean)}

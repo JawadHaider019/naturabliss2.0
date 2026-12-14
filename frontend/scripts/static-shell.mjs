@@ -22,6 +22,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { FaHome, FaChevronRight, FaWhatsapp, FaStar, FaStarHalf, FaRegStar } from 'react-icons/fa';
 import { ArrowLeft } from 'lucide-react';
 import { getOptimizedImageUrl } from '../src/utils/imageOptimizer.js';
+import { categoryPath } from '../src/utils/collections.js';
 
 const esc = (s = '') => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -81,7 +82,7 @@ export function staticCategories(categories) {
   if (!items.length) return '';
   return `<section class="my-10 md:my-16 px-4 sm:px-6 lg:px-8 max-w-8xl mx-auto">
 <div class="py-2 text-center text-2xl md:text-3xl mb-6 sm:mb-10">${staticTitle('SHOP BY', 'CATEGORY')}</div>
-<div class="flex flex-wrap justify-center items-center gap-4 sm:gap-6 md:gap-8">${items.map(c => `<a href="/collection?category=${encodeURIComponent(c.name)}" class="group flex flex-col items-center select-none w-[140px] sm:w-[170px] md:w-[190px] lg:w-[200px]"><div class="w-full aspect-[4/5] bg-[#F4F2EC] overflow-hidden relative rounded-sm shadow-sm transition-all duration-300 group-hover:shadow-md"><img src="${esc(getOptimizedImageUrl(c.image, { width: 280, quality: 'auto' }))}" alt="${esc(c.name)}" width="180" height="225" loading="lazy" decoding="async" class="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"></div><p class="mt-3.5 text-[11px] sm:text-xs md:text-[13px] font-medium tracking-widest text-neutral-800 uppercase text-center group-hover:text-[#587a3b] transition-colors">${esc(c.name.toUpperCase())}</p></a>`).join('')}</div>
+<div class="flex flex-wrap justify-center items-center gap-4 sm:gap-6 md:gap-8">${items.map(c => `<a href="${categoryPath(c.name)}" class="group flex flex-col items-center select-none w-[140px] sm:w-[170px] md:w-[190px] lg:w-[200px]"><div class="w-full aspect-[4/5] bg-[#F4F2EC] overflow-hidden relative rounded-sm shadow-sm transition-all duration-300 group-hover:shadow-md"><img src="${esc(getOptimizedImageUrl(c.image, { width: 280, quality: 'auto' }))}" alt="${esc(c.name)}" width="180" height="225" loading="lazy" decoding="async" class="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"></div><p class="mt-3.5 text-[11px] sm:text-xs md:text-[13px] font-medium tracking-widest text-neutral-800 uppercase text-center group-hover:text-[#587a3b] transition-colors">${esc(c.name.toUpperCase())}</p></a>`).join('')}</div>
 </section>`;
 }
 
@@ -142,7 +143,7 @@ ${vPrice !== undefined ? `<div class="flex items-center gap-2 flex-shrink-0 ml-3
 export function staticProductTop(p, { categoryName, rating = 0, reviewCount = 0 }) {
   const images = (p.image || []).filter(Boolean);
   const { actual, original, discountPercentage } = productPrices(p);
-  const crumbs = [{ label: 'Collection', path: '/collection' }, ...(categoryName ? [{ label: categoryName, path: `/collection?category=${encodeURIComponent(categoryName)}` }] : []), { label: p.name }];
+  const crumbs = [{ label: 'Collection', path: '/collection' }, ...(categoryName ? [{ label: categoryName, path: categoryPath(categoryName) }] : []), { label: p.name }];
   return `<div class="container mx-auto px-4 border-t-2 pt-10">
 ${staticBreadcrumbs(crumbs)}
 <div class="flex flex-col gap-12 sm:flex-row sm:gap-12">
