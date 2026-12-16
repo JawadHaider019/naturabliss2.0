@@ -271,178 +271,182 @@ const Login = () => {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="m-auto mt-14 flex w-[90%] max-w-96 flex-col items-center gap-4 text-gray-800">
-      <div className="mb-2 mt-10 flex items-center gap-2">
-        <h1 className="prata-regular text-3xl">{getDisplayText()}</h1>
-        <hr className="h-[1.5px] w-8 border-none bg-gray-800" />
-      </div>
-
-      {/* Name field for signup */}
-      {isSignUp && (
-        <input
-          value={formData.name}
-          onChange={(e) => handleInputChange('name', e.target.value)}
-          type="text"
-          className="w-full border border-gray-800 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gray-800 focus:border-transparent"
-          placeholder="Name"
-          required
-          disabled={isLoading}
-        />
-      )}
-
-      {/* Email field for all modes */}
-      <input
-        value={formData.email}
-        onChange={(e) => handleInputChange('email', e.target.value)}
-        type="email"
-        className="w-full border border-gray-800 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gray-800 focus:border-transparent"
-        placeholder="Email"
-        required
-        disabled={isLoading || isResetPassword}
-      />
-
-      {/* Password fields for login and signup */}
-      {(isLogin || isSignUp) && (
-        <div className="relative w-full">
-          <input
-            value={formData.password}
-            onChange={(e) => handleInputChange('password', e.target.value)}
-            type={showPassword ? "text" : "password"}
-            className="w-full border border-gray-800 px-3 py-2 pr-10 focus:outline-none focus:ring-2 focus:ring-gray-800 focus:border-transparent"
-            placeholder="Password"
-            required
-            disabled={isLoading}
-            minLength={8}
-          />
-          <button
-            type="button"
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-gray-600 hover:text-gray-800 disabled:opacity-50"
-            onClick={() => setShowPassword(!showPassword)}
-            disabled={isLoading}
-          >
-            {showPassword ? 'Hide' : 'Show'}
-          </button>
+    <div className="w-full bg-white border-t border-gray-100 py-14 sm:py-20 px-4">
+      <form onSubmit={handleSubmit} className="m-auto flex w-full max-w-md flex-col items-center gap-4 rounded-2xl border border-[#E8EFE2] bg-[#F5F8F2]/60 p-7 sm:p-9 text-[#17220E]">
+        <div className="mb-2 text-center">
+          <span className="inline-block rounded-full bg-white border border-[#D2DEC5] px-3 py-0.5 text-[11px] font-semibold uppercase tracking-widest text-[#3b5327] mb-3">
+            Natura Bliss Account
+          </span>
+          <h1 className="prata-regular text-3xl text-[#17220E]">{getDisplayText()}</h1>
         </div>
-      )}
 
-      {/* Confirm password for signup */}
-      {isSignUp && (
-        <div className="relative w-full">
+        {/* Name field for signup */}
+        {isSignUp && (
           <input
-            value={formData.confirmPassword}
-            onChange={(e) => handleInputChange('confirmPassword', e.target.value)}
-            type={showConfirmPassword ? "text" : "password"}
-            className="w-full border border-gray-800 px-3 py-2 pr-10 focus:outline-none focus:ring-2 focus:ring-gray-800 focus:border-transparent"
-            placeholder="Confirm Password"
-            required
-            disabled={isLoading}
-            minLength={8}
-          />
-          <button
-            type="button"
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-gray-600 hover:text-gray-800 disabled:opacity-50"
-            onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-            disabled={isLoading}
-          >
-            {showConfirmPassword ? 'Hide' : 'Show'}
-          </button>
-        </div>
-      )}
-
-      {/* OTP field for reset password */}
-      {isResetPassword && (
-        <div className="w-full">
-          <input
-            value={formData.otp}
-            onChange={(e) => handleInputChange('otp', e.target.value.replace(/\D/g, '').slice(0, 6))}
+            value={formData.name}
+            onChange={(e) => handleInputChange('name', e.target.value)}
             type="text"
-            className="w-full border border-gray-800 px-3 py-2 text-center text-lg tracking-widest focus:outline-none focus:ring-2 focus:ring-gray-800 focus:border-transparent"
-            placeholder="Enter 6-digit OTP"
+            className="w-full rounded-xl border border-[#E8EFE2] bg-white px-4 py-3 text-sm focus:outline-none focus:border-[#587a3b]"
+            placeholder="Name"
             required
             disabled={isLoading}
-            maxLength={6}
-            pattern="\d{6}"
           />
-          <div className="mt-2 text-center">
-            <button 
-              type="button" 
-              onClick={handleResendOtp}
-              className={`text-sm ${canResendOtp ? 'text-gray-600 hover:text-gray-800' : 'text-gray-400'} disabled:opacity-50`}
-              disabled={!canResendOtp || isLoading}
+        )}
+
+        {/* Email field for all modes */}
+        <input
+          value={formData.email}
+          onChange={(e) => handleInputChange('email', e.target.value)}
+          type="email"
+          className="w-full rounded-xl border border-[#E8EFE2] bg-white px-4 py-3 text-sm focus:outline-none focus:border-[#587a3b]"
+          placeholder="Email"
+          required
+          disabled={isLoading || isResetPassword}
+        />
+
+        {/* Password fields for login and signup */}
+        {(isLogin || isSignUp) && (
+          <div className="relative w-full">
+            <input
+              value={formData.password}
+              onChange={(e) => handleInputChange('password', e.target.value)}
+              type={showPassword ? "text" : "password"}
+              className="w-full rounded-xl border border-[#E8EFE2] bg-white px-4 py-3 pr-14 text-sm focus:outline-none focus:border-[#587a3b]"
+              placeholder="Password"
+              required
+              disabled={isLoading}
+              minLength={8}
+            />
+            <button
+              type="button"
+              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-[#3b5327] hover:text-[#17220E] disabled:opacity-50 cursor-pointer"
+              onClick={() => setShowPassword(!showPassword)}
+              disabled={isLoading}
             >
-              {canResendOtp ? "Didn't receive OTP? Resend" : `Resend OTP in ${resendTimer}s`}
+              {showPassword ? 'Hide' : 'Show'}
             </button>
           </div>
-        </div>
-      )}
-
-      {/* New password field for reset password */}
-      {isResetPassword && (
-        <div className="relative w-full">
-          <input
-            value={formData.newPassword}
-            onChange={(e) => handleInputChange('newPassword', e.target.value)}
-            type={showNewPassword ? "text" : "password"}
-            className="w-full border border-gray-800 px-3 py-2 pr-10 focus:outline-none focus:ring-2 focus:ring-gray-800 focus:border-transparent"
-            placeholder="New Password"
-            required
-            disabled={isLoading}
-            minLength={8}
-          />
-          <button
-            type="button"
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-gray-600 hover:text-gray-800 disabled:opacity-50"
-            onClick={() => setShowNewPassword(!showNewPassword)}
-            disabled={isLoading}
-          >
-            {showNewPassword ? 'Hide' : 'Show'}
-          </button>
-        </div>
-      )}
-
-      {/* Action buttons */}
-      <div className="mt-[-8px] flex w-full justify-between text-sm">
-        {isLogin ? (
-          <button 
-            type="button" 
-            onClick={handleForgotPassword}
-            className="text-gray-600 hover:text-gray-800 disabled:opacity-50"
-            disabled={isLoading}
-          >
-            Forgot your password?
-          </button>
-        ) : (isForgotPassword || isResetPassword) && (
-          <button 
-            type="button" 
-            onClick={handleBackToLogin}
-            className="text-gray-600 hover:text-gray-800 disabled:opacity-50"
-            disabled={isLoading}
-          >
-            Back to Login
-          </button>
         )}
-        
-        {(isLogin || isSignUp) && (
-          <button 
-            type="button" 
-            onClick={toggleMode}
-            className="text-gray-600 hover:text-gray-800 disabled:opacity-50"
-            disabled={isLoading}
-          >
-            {isSignUp ? 'Login Here' : 'Create account'}
-          </button>
-        )}
-      </div>
 
-      {/* Submit button */}
-      <button 
-        type="submit" 
-        className="btn w-full disabled:opacity-50 disabled:cursor-not-allowed"
-        disabled={isLoading}
-      >
-        {getSubmitButtonText()}
-      </button>
-    </form>
+        {/* Confirm password for signup */}
+        {isSignUp && (
+          <div className="relative w-full">
+            <input
+              value={formData.confirmPassword}
+              onChange={(e) => handleInputChange('confirmPassword', e.target.value)}
+              type={showConfirmPassword ? "text" : "password"}
+              className="w-full rounded-xl border border-[#E8EFE2] bg-white px-4 py-3 pr-14 text-sm focus:outline-none focus:border-[#587a3b]"
+              placeholder="Confirm Password"
+              required
+              disabled={isLoading}
+              minLength={8}
+            />
+            <button
+              type="button"
+              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-[#3b5327] hover:text-[#17220E] disabled:opacity-50 cursor-pointer"
+              onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+              disabled={isLoading}
+            >
+              {showConfirmPassword ? 'Hide' : 'Show'}
+            </button>
+          </div>
+        )}
+
+        {/* OTP field for reset password */}
+        {isResetPassword && (
+          <div className="w-full">
+            <input
+              value={formData.otp}
+              onChange={(e) => handleInputChange('otp', e.target.value.replace(/\D/g, '').slice(0, 6))}
+              type="text"
+              className="w-full rounded-xl border border-[#E8EFE2] bg-white px-4 py-3 text-center text-lg tracking-widest focus:outline-none focus:border-[#587a3b]"
+              placeholder="Enter 6-digit OTP"
+              required
+              disabled={isLoading}
+              maxLength={6}
+              pattern="\d{6}"
+            />
+            <div className="mt-2 text-center">
+              <button 
+                type="button" 
+                onClick={handleResendOtp}
+                className={`text-xs font-medium ${canResendOtp ? 'text-[#3b5327] hover:underline' : 'text-gray-400'} disabled:opacity-50 cursor-pointer`}
+                disabled={!canResendOtp || isLoading}
+              >
+                {canResendOtp ? "Didn't receive OTP? Resend" : `Resend OTP in ${resendTimer}s`}
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* New password field for reset password */}
+        {isResetPassword && (
+          <div className="relative w-full">
+            <input
+              value={formData.newPassword}
+              onChange={(e) => handleInputChange('newPassword', e.target.value)}
+              type={showNewPassword ? "text" : "password"}
+              className="w-full rounded-xl border border-[#E8EFE2] bg-white px-4 py-3 pr-14 text-sm focus:outline-none focus:border-[#587a3b]"
+              placeholder="New Password"
+              required
+              disabled={isLoading}
+              minLength={8}
+            />
+            <button
+              type="button"
+              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-[#3b5327] hover:text-[#17220E] disabled:opacity-50 cursor-pointer"
+              onClick={() => setShowNewPassword(!showNewPassword)}
+              disabled={isLoading}
+            >
+              {showNewPassword ? 'Hide' : 'Show'}
+            </button>
+          </div>
+        )}
+
+        {/* Action buttons */}
+        <div className="flex w-full justify-between text-xs sm:text-sm">
+          {isLogin ? (
+            <button 
+              type="button" 
+              onClick={handleForgotPassword}
+              className="text-gray-600 hover:text-[#3b5327] disabled:opacity-50 cursor-pointer"
+              disabled={isLoading}
+            >
+              Forgot your password?
+            </button>
+          ) : (isForgotPassword || isResetPassword) && (
+            <button 
+              type="button" 
+              onClick={handleBackToLogin}
+              className="text-gray-600 hover:text-[#3b5327] disabled:opacity-50 cursor-pointer"
+              disabled={isLoading}
+            >
+              Back to Login
+            </button>
+          )}
+          
+          {(isLogin || isSignUp) && (
+            <button 
+              type="button" 
+              onClick={toggleMode}
+              className="font-semibold text-[#3b5327] hover:underline disabled:opacity-50 cursor-pointer"
+              disabled={isLoading}
+            >
+              {isSignUp ? 'Login Here' : 'Create account'}
+            </button>
+          )}
+        </div>
+
+        {/* Submit button */}
+        <button 
+          type="submit" 
+          className="mt-2 w-full rounded-xl bg-[#587a3b] hover:bg-[#486530] py-3.5 text-sm font-semibold uppercase tracking-wider text-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer shadow-sm"
+          disabled={isLoading}
+        >
+          {getSubmitButtonText()}
+        </button>
+      </form>
+    </div>
   )
 }
 

@@ -1200,9 +1200,10 @@ const PlaceOrder = () => {
   );
 
   return (
-    <form onSubmit={onSubmitHandler} className="flex min-h-[80vh] flex-col justify-between gap-8 border-t border-gray-300 pt-8 sm:flex-row sm:pt-14">
-      <div className="flex w-full flex-col gap-6 sm:max-w-[480px]">
-        <div className="my-3 text-xl sm:text-2xl">
+    <div className="w-full bg-white border-t border-gray-100">
+    <form onSubmit={onSubmitHandler} className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex min-h-[80vh] flex-col justify-between gap-8 py-8 sm:flex-row sm:py-12">
+      <div className="flex w-full flex-col gap-5 sm:max-w-[520px] rounded-2xl border border-[#E8EFE2] bg-white p-6 sm:p-8 h-fit">
+        <div className="mb-1 text-xl sm:text-2xl">
           <Title text1={'DELIVERY'} text2={'INFORMATION'}/>
         </div> 
         
@@ -1223,8 +1224,8 @@ const PlaceOrder = () => {
 
       </div>
 
-      <div className='mt-8'>
-        <div className='mt-8 min-w-80'>
+      <div className='w-full sm:flex-1 sm:max-w-[560px]'>
+        <div className='rounded-2xl border border-[#E8EFE2] bg-[#F5F8F2]/60 p-6'>
           <CartTotal/>
         </div>
     
@@ -1420,11 +1421,11 @@ const PlaceOrder = () => {
           <div className='mt-8 w-full text-end'>
             <button 
               type='submit' 
-              className={`relative px-8 py-4 font-semibold w-full md:w-auto text-base ${
+              className={`relative px-8 py-4 font-semibold w-full md:w-auto text-sm uppercase tracking-wider ${
                 loading || !isDataReady || isValidatingAddress || !isFormComplete
                   ? 'bg-gray-300 text-gray-500 cursor-not-allowed shadow-none' 
-                  : 'bg-[#587a3b] text-white hover:bg-[#486530] active:bg-[#3b5327] hover:shadow-lg transform hover:-translate-y-0.5'
-              } transition-all duration-200 rounded-md`}
+                  : 'bg-[#587a3b] text-white hover:bg-[#486530] active:bg-[#3b5327] shadow-sm cursor-pointer'
+              } transition-all duration-200 rounded-xl`}
               disabled={loading || !isDataReady || isValidatingAddress || !isFormComplete}
             >
               {isValidatingAddress ? (
@@ -1471,6 +1472,7 @@ const PlaceOrder = () => {
         </div>
       </div>
     </form>
+    </div>
   );
 };
 

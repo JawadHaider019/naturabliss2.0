@@ -93,30 +93,35 @@ const ContentManagement = () => {
   };
 
   return (
-    <div className="bg-white rounded-lg md:rounded-xl lg:rounded-2xl p-3 sm:p-4 md:p-6 shadow-sm md:shadow-md lg:shadow-lg border border-gray-100 mt-4 md:mt-6">
-      <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-gray-900 mb-4 md:mb-6">
-        Content Management
-      </h2>
+    <div className="bg-white rounded-2xl p-4 sm:p-6 shadow-xs border border-[#E8EFE2]">
+      <div className="mb-5">
+        <h2 className="prata-regular text-2xl text-[#17220E]">
+          Content Management
+        </h2>
+        <p className="text-xs sm:text-sm text-gray-500 mt-1">
+          Manage categories, blog articles, hero banners, testimonials, and store sections
+        </p>
+      </div>
 
-      {/* Tabs - Mobile responsive with horizontal scroll */}
+      {/* Tabs */}
       <div className="relative">
-        <div className="flex overflow-x-auto scrollbar-hide border-b border-gray-200 mb-4 md:mb-6 pb-2">
-          <div className="flex space-x-1 md:space-x-0 min-w-max">
-            {[
+        <div className="flex overflow-x-auto border-b border-[#E8EFE2] mb-6 pb-3 gap-2">
+          {
+            [
               { id: "categories", name: "Categories", icon: faFolder },
               { id: "blogs", name: "Blogs", icon: faBookOpen },
               { id: "banner", name: "Banner", icon: faImages },
               { id: "testimonials", name: "Testimonials", icon: faComment },
               { id: "comments", name: "Comments", icon: faReply },
-              { id: "teams", name: "Teams", icon: faUsers }, // New tab
+              { id: "teams", name: "Teams", icon: faUsers },
               { id: "other", name: "Other", icon: faCog },
             ].map((tab) => (
               <button
                 key={tab.id}
-                className={`flex-shrink-0 px-3 py-2 text-sm md:text-base font-medium flex items-center whitespace-nowrap rounded-lg transition-colors ${
+                className={`flex-shrink-0 px-4 py-2 text-xs sm:text-sm font-semibold flex items-center whitespace-nowrap rounded-xl transition-colors cursor-pointer ${
                   activeTab === tab.id
-                    ? "text-black bg-gray-100 md:bg-transparent md:border-b-2 md:border-black"
-                    : "text-gray-600 hover:text-gray-900 hover:bg-gray-50"
+                    ? "bg-[#587a3b] text-white shadow-xs"
+                    : "bg-[#F5F8F2] text-[#3b5327] border border-[#E8EFE2] hover:border-[#587a3b]"
                 }`}
                 onClick={() => setActiveTab(tab.id)}
               >
@@ -132,7 +137,6 @@ const ContentManagement = () => {
                 </span>
               </button>
             ))}
-          </div>
         </div>
       </div>
 

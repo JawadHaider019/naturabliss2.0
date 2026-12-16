@@ -266,29 +266,29 @@ const OrderCard = memo(({ order, currency, backendUrl, isGuest = false }) => {
   }, [order.items, backendUrl]);
 
   return (
-    <div className="mb-6 border-2 border-gray-200 bg-white shadow-lg overflow-hidden">
-      <div className="bg-gray-100 px-4 py-3 border-b-2 border-gray-200">
-        <div className="flex justify-between items-center">
+    <div className="mb-6 rounded-2xl border border-[#E8EFE2] bg-white shadow-sm overflow-hidden">
+      <div className="bg-[#F5F8F2] px-5 py-4 border-b border-[#E8EFE2]">
+        <div className="flex flex-wrap justify-between items-center gap-3">
           <div className="min-w-0">
             <div className="flex items-center gap-2 mb-1">
-              <p className="font-semibold text-black text-lg">Order #{order._id?.substring(order._id.length - 6).toUpperCase()}</p>
+              <p className="prata-regular text-[#17220E] text-lg">Order #{order._id?.substring(order._id.length - 6).toUpperCase()}</p>
               {isGuest && (
-                <span className="inline-flex items-center px-2 py-1 text-xs font-medium bg-gray-700 text-white rounded">
+                <span className="inline-flex items-center px-2.5 py-0.5 text-xs font-medium bg-[#3b5327] text-white rounded-full">
                   <FontAwesomeIcon icon={faUser} className="mr-1" />
                   Guest
                 </span>
               )}
             </div>
-            <p className="text-sm text-gray-600 font-medium">{formattedDate}</p>
+            <p className="text-xs sm:text-sm text-gray-500 font-medium">{formattedDate}</p>
           </div>
-          <div className={`inline-flex items-center px-3 py-2 border-2 font-semibold text-sm ${statusColor}`}>
-            <FontAwesomeIcon icon={statusIcon} className="mr-2 text-base" />
+          <div className={`inline-flex items-center px-3.5 py-1.5 rounded-full border font-semibold text-xs sm:text-sm ${statusColor}`}>
+            <FontAwesomeIcon icon={statusIcon} className="mr-2 text-sm" />
             <span className="font-semibold">{displayStatus}</span>
           </div>
         </div>
       </div>
 
-      <div className="divide-y divide-gray-200">
+      <div className="divide-y divide-[#E8EFE2]">
         {order.items && order.items.map((item, index) => (
           <OrderItem 
             key={`${order._id}-${item.id || index}`}
@@ -299,7 +299,7 @@ const OrderCard = memo(({ order, currency, backendUrl, isGuest = false }) => {
         ))}
       </div>
 
-      <div className="px-4 py-3 bg-gray-100 border-t-2 border-gray-200">
+      <div className="px-5 py-4 bg-[#F5F8F2]/60 border-t border-[#E8EFE2]">
         <div className="flex flex-col gap-3 sm:flex-row sm:justify-between">
           <div className="space-y-2 flex-1 min-w-0">
             {order.address && (
@@ -361,8 +361,8 @@ const OrderCard = memo(({ order, currency, backendUrl, isGuest = false }) => {
             )}
           </div>
 
-          <div className="min-w-[170px]">
-            <div className="bg-white border-2 border-gray-200 p-3 text-sm">
+          <div className="min-w-[190px]">
+            <div className="bg-white rounded-xl border border-[#E8EFE2] p-3.5 text-sm">
               <div className="flex justify-between mb-1">
                 <span className="text-gray-600 font-medium">Subtotal:</span>
                 <span className="font-semibold text-base">{currency}{subtotal.toFixed(2)}</span>
@@ -607,20 +607,23 @@ const Orders = () => {
 
   if (loading) {
     return (
-      <div className="border-t border-gray-200 pt-16">
-        <div className="text-3xl mb-8">
-          <Title text1={"MY"} text2={"ORDERS"} />
-        </div>
-        <div className="flex justify-center py-12">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-black"></div>
+      <div className="w-full bg-white border-t border-gray-100">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div className="text-3xl mb-8">
+            <Title text1={"MY"} text2={"ORDERS"} />
+          </div>
+          <div className="flex justify-center py-12">
+            <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-[#587a3b]"></div>
+          </div>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="border-t border-gray-200 pt-16">
-      <div className="text-3xl mb-8 flex justify-between items-center">
+    <div className="w-full bg-white border-t border-gray-100">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+      <div className="text-3xl mb-8 flex flex-wrap justify-between items-center gap-4">
         <Title text1={"MY"} text2={"ORDERS"} />
         
         <div className="flex items-center gap-3">
@@ -632,15 +635,15 @@ const Orders = () => {
           <button
             onClick={handleRefresh}
             disabled={refreshing}
-            className={`px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 transition-colors ${
+            className={`px-4 py-2 rounded-xl border border-[#E8EFE2] text-xs sm:text-sm font-semibold flex items-center gap-2 transition-colors cursor-pointer ${
               refreshing 
                 ? 'bg-gray-100 text-gray-400 cursor-not-allowed' 
-                : 'bg-gray-100 hover:bg-gray-200 text-gray-700'
+                : 'bg-[#F5F8F2] hover:bg-[#E8EFE2] text-[#3b5327]'
             }`}
           >
             <FontAwesomeIcon 
               icon={faSyncAlt} 
-              className={`w-4 h-4 ${refreshing ? 'animate-spin' : ''}`} 
+              className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin' : ''}`} 
             />
             {refreshing ? 'Refreshing...' : 'Refresh'}
           </button>
@@ -649,12 +652,12 @@ const Orders = () => {
 
       <div>
         {orders.length === 0 ? (
-          <div className="text-center py-12 border-2 border-gray-400 bg-gray-100 rounded-lg">
-            <div className="mx-auto h-16 w-16 text-gray-500 mb-4">
-              <FontAwesomeIcon icon={faShoppingBag} className="text-4xl opacity-60" />
+          <div className="text-center py-14 rounded-2xl border border-[#E8EFE2] bg-[#F5F8F2] max-w-2xl mx-auto px-6">
+            <div className="mx-auto h-14 w-14 rounded-full bg-white border border-[#E8EFE2] flex items-center justify-center text-[#587a3b] mb-4">
+              <FontAwesomeIcon icon={faShoppingBag} className="text-2xl" />
             </div>
-            <p className="text-gray-600 text-lg font-semibold">No orders found</p>
-            <p className="text-gray-500 text-base mt-2">
+            <p className="prata-regular text-[#17220E] text-xl">No orders found</p>
+            <p className="text-gray-600 text-sm mt-2">
               {token 
                 ? "Your orders will appear here once placed" 
                 : guestInfo 
@@ -662,10 +665,10 @@ const Orders = () => {
                   : "Place an order to see it here"}
             </p>
             {!token && (
-              <div className="mt-4">
+              <div className="mt-5">
                 <button
                   onClick={() => window.location.href = '/place-order'}
-                  className="px-6 py-3 bg-[#587a3b] text-white font-semibold rounded-lg hover:bg-[#486530] transition-colors shadow-sm"
+                  className="px-6 py-3 bg-[#587a3b] text-white text-sm font-semibold rounded-xl hover:bg-[#486530] transition-colors shadow-sm cursor-pointer"
                 >
                   Place Your First Order
                 </button>
@@ -685,6 +688,7 @@ const Orders = () => {
             ))}
           </>
         )}
+      </div>
       </div>
     </div>
   );

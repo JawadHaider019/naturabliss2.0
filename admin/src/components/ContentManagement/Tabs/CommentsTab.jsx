@@ -578,7 +578,7 @@ const dislikeComment = async (id) => {
       <div className="flex border-b border-gray-200 mb-4 sm:mb-6 overflow-x-auto">
         <button
           className={`flex-shrink-0 px-3 sm:px-4 py-2 sm:py-3 font-medium transition-colors whitespace-nowrap text-sm sm:text-base ${
-            filter === 'all' ? 'border-b-2 border-black text-black' : 'text-gray-500 hover:text-gray-700'
+            filter === 'all' ? 'border-b-2 border-[#587a3b] text-black' : 'text-gray-500 hover:text-gray-700'
           }`}
           onClick={() => setFilter('all')}
         >
@@ -586,7 +586,7 @@ const dislikeComment = async (id) => {
         </button>
         <button
           className={`flex-shrink-0 px-3 sm:px-4 py-2 sm:py-3 font-medium transition-colors whitespace-nowrap text-sm sm:text-base ${
-            filter === 'unread' ? 'border-b-2 border-black text-black' : 'text-gray-500 hover:text-gray-700'
+            filter === 'unread' ? 'border-b-2 border-[#587a3b] text-black' : 'text-gray-500 hover:text-gray-700'
           }`}
           onClick={() => setFilter('unread')}
         >
@@ -594,7 +594,7 @@ const dislikeComment = async (id) => {
         </button>
         <button
           className={`flex-shrink-0 px-3 sm:px-4 py-2 sm:py-3 font-medium transition-colors whitespace-nowrap text-sm sm:text-base ${
-            filter === 'replied' ? 'border-b-2 border-black text-black' : 'text-gray-500 hover:text-gray-700'
+            filter === 'replied' ? 'border-b-2 border-[#587a3b] text-black' : 'text-gray-500 hover:text-gray-700'
           }`}
           onClick={() => setFilter('replied')}
         >
@@ -603,7 +603,7 @@ const dislikeComment = async (id) => {
       </div>
 
       {/* Comments List - Mobile Cards / Desktop Table */}
-      <div className="bg-white rounded-lg shadow overflow-hidden">
+      <div className="bg-white rounded-2xl shadow overflow-hidden">
         {/* Desktop Table View */}
         <div className="hidden lg:block overflow-x-auto">
           <table className="min-w-full divide-y divide-gray-200">
@@ -847,7 +847,7 @@ const dislikeComment = async (id) => {
                                 <textarea
                                   placeholder="Type your professional reply here..."
                                   rows="4"
-                                  className="w-full px-3 sm:px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-black resize-none shadow-sm text-sm sm:text-base"
+                                  className="w-full px-3 sm:px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#587a3b] focus:border-[#587a3b] resize-none shadow-sm text-sm sm:text-base"
                                   value={replyContent}
                                   onChange={(e) => setReplyContent(e.target.value)}
                                   autoFocus
@@ -863,7 +863,7 @@ const dislikeComment = async (id) => {
                                     Cancel
                                   </button>
                                   <button
-                                    className="px-4 sm:px-6 py-2 bg-black text-white font-medium text-sm"
+                                    className="px-4 sm:px-6 py-2 bg-[#587a3b] text-white font-medium text-sm"
                                     onClick={() => replyToComment(comment._id)}
                                     disabled={!replyContent.trim()}
                                   >
@@ -1068,7 +1068,7 @@ const dislikeComment = async (id) => {
                         <textarea
                           placeholder="Type your reply here..."
                           rows="3"
-                          className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-black resize-none text-sm"
+                          className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#587a3b] focus:border-[#587a3b] resize-none text-sm"
                           value={replyContent}
                           onChange={(e) => setReplyContent(e.target.value)}
                           autoFocus
@@ -1084,7 +1084,7 @@ const dislikeComment = async (id) => {
                             Cancel
                           </button>
                           <button
-                            className="px-3 py-1 bg-black text-white rounded text-xs hover:bg-blue-700 transition-colors disabled:bg-blue-300"
+                            className="px-3 py-1 bg-[#587a3b] text-white rounded text-xs hover:bg-blue-700 transition-colors disabled:bg-blue-300"
                             onClick={() => replyToComment(comment._id)}
                             disabled={!replyContent.trim()}
                           >
@@ -1172,7 +1172,7 @@ const dislikeComment = async (id) => {
       {/* Delete Confirmation Modal - Responsive */}
       {isDeleteModalOpen && commentToDelete && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-3 sm:p-4">
-          <div className="bg-white rounded-lg max-w-sm sm:max-w-md w-full mx-3 sm:mx-4 p-4 sm:p-6">
+          <div className="bg-white rounded-2xl max-w-sm sm:max-w-md w-full mx-3 sm:mx-4 p-4 sm:p-6">
             <div className="flex items-center space-x-3 mb-4">
               <div className="p-2 bg-red-100 rounded-full">
                 <FontAwesomeIcon icon={faExclamationTriangle} className="text-red-600 text-lg sm:text-xl" />

@@ -45,7 +45,7 @@ const BlogCard = memo(function BlogCard({ post }) {
 
     return (
         <div
-            className="group bg-white border border-gray-200 hover:border-[#587a3b]/50 shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden select-none h-full"
+            className="group bg-white rounded-2xl border border-[#E8EFE2] hover:border-[#587a3b] hover:shadow-md transition-all duration-300 flex flex-col overflow-hidden select-none h-full"
         >
             <Link to={`/blog/${postSlug}`} className="flex flex-col flex-1">
                 {/* Cover Image with 16:10 aspect ratio */}
@@ -64,7 +64,7 @@ const BlogCard = memo(function BlogCard({ post }) {
 
                     {category && (
                         <div className="absolute top-3 left-3">
-                            <span className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider bg-white/95 text-[#3b5327] shadow-xs border border-gray-200">
+                            <span className="px-3 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-white/95 text-[#3b5327] shadow-xs border border-[#E8EFE2]">
                                 {category}
                             </span>
                         </div>
@@ -86,7 +86,7 @@ const BlogCard = memo(function BlogCard({ post }) {
                             </span>
                         </div>
 
-                        <h3 className="font-display font-bold text-gray-900 text-lg group-hover:text-[#587a3b] transition-colors duration-200 line-clamp-2 leading-snug">
+                        <h3 className="prata-regular text-[#17220E] text-lg group-hover:text-[#587a3b] transition-colors duration-200 line-clamp-2 leading-snug">
                             {post.title}
                         </h3>
 
@@ -98,9 +98,9 @@ const BlogCard = memo(function BlogCard({ post }) {
                     </div>
 
                     {/* Card Footer */}
-                    <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
-                        <span className="text-[11px] font-bold text-gray-700 flex items-center gap-1.5">
-                            <span className="w-2 h-2 bg-[#587a3b] inline-block" />
+                    <div className="pt-4 border-t border-[#E8EFE2] flex items-center justify-between">
+                        <span className="text-[11px] font-semibold text-[#17220E] flex items-center gap-1.5">
+                            <span className="w-2 h-2 rounded-full bg-[#587a3b] inline-block" />
                             {post.author || 'Natura Bliss'}
                         </span>
 
@@ -221,30 +221,30 @@ export default function Blog() {
             />
 
             {/* Header Section */}
-            <div className="border-b border-gray-200 bg-white">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 text-center">
+            <div className="border-b border-[#E8EFE2] bg-[#F5F8F2]/60">
+                <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 text-center">
                     <span className="text-xs uppercase font-bold tracking-[0.25em] text-[#587a3b] block mb-2">
-                        Holistic Beauty & Botanical Wisdom
+                        Holistic Beauty &amp; Botanical Wisdom
                     </span>
                     <div className="text-3xl sm:text-4xl">
                         <Title text1={"SKINCARE"} text2={"JOURNAL"} />
                     </div>
-                    <p className="mt-3 text-sm sm:text-base text-gray-600 max-w-2xl mx-auto font-light leading-relaxed">
+                    <p className="mt-2 text-sm sm:text-base text-gray-600 max-w-2xl mx-auto leading-relaxed">
                         Expert guides, botanical formulation science, and holistic beauty rituals for radiant skin and hair.
                     </p>
                 </div>
             </div>
 
-            <main className="max-w-8xl mx-auto px-4 sm:px-6  py-10 space-y-10">
+            <main className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
                 <div className="space-y-10">
                     {/* Featured Hero Showcase Card (if available) */}
                     {heroFeatured && !searchQuery && activeCategory === 'All' && (
-                        <section className="relative overflow-hidden bg-[#17220e] text-white border border-[#587a3b]/30 shadow-xl group">
+                        <section className="relative overflow-hidden rounded-2xl bg-[#17220e] text-white border border-[#587a3b]/30 shadow-lg group">
                             <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
                                 <div className="lg:col-span-7 p-8 sm:p-12 flex flex-col justify-between space-y-6 z-10">
                                     <div className="space-y-4">
-                                        <div className="flex items-center gap-2">
-                                            <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-wider bg-[#587a3b] text-white">
+                                        <div className="flex items-center gap-3">
+                                            <span className="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#587a3b] text-white">
                                                 Featured Guide
                                             </span>
                                             <span className="text-xs font-mono text-gray-300">
@@ -252,7 +252,7 @@ export default function Blog() {
                                             </span>
                                         </div>
 
-                                        <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-extrabold text-white leading-tight">
+                                        <h2 className="prata-regular text-2xl sm:text-3xl md:text-4xl text-white leading-tight">
                                             {heroFeatured.title}
                                         </h2>
 
@@ -261,7 +261,7 @@ export default function Blog() {
                                         </p>
                                     </div>
 
-                                    <div className="pt-4 flex items-center justify-between border-t border-white/10">
+                                    <div className="pt-4 flex flex-wrap items-center justify-between gap-4 border-t border-white/10">
                                         <div className="flex items-center gap-2 text-xs text-gray-300">
                                             <Clock className="w-4 h-4 text-[#c5a880]" />
                                             <span>{heroFeatured.readTime || 4} Min Read</span>
@@ -271,7 +271,7 @@ export default function Blog() {
 
                                         <Link
                                             to={`/blog/${heroFeatured.slug || heroFeatured._id}`}
-                                            className="inline-flex items-center gap-2 px-6 py-3 bg-[#587a3b] hover:bg-[#486530] text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-md"
+                                            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#587a3b] hover:bg-[#486530] text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-md"
                                         >
                                             <span>Read Article</span>
                                             <ArrowRight className="w-4 h-4" />
@@ -292,17 +292,17 @@ export default function Blog() {
                     )}
 
                     {/* Search & Category Filter Toolbar */}
-                    <div className="flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between pb-2 border-b border-gray-100">
+                    <div className="flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between pb-4 border-b border-[#E8EFE2]">
                         {/* Category Filter Pills */}
-                        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 flex-1 scrollbar-none">
+                        <div className="flex items-center gap-2 overflow-x-auto pb-1 flex-1 scrollbar-none">
                             {availableCategories.map(cat => (
                                 <button
                                     key={cat}
                                     type="button"
                                     onClick={() => setActiveCategory(cat)}
-                                    className={`px-3.5 py-1.5 text-xs font-bold whitespace-nowrap transition-colors ${activeCategory === cat
+                                    className={`px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${activeCategory === cat
                                         ? 'bg-[#587a3b] text-white shadow-xs'
-                                        : 'bg-[#f5f8f2] text-gray-700 hover:bg-[#e8efe2]'
+                                        : 'bg-[#F5F8F2] border border-[#E8EFE2] text-[#3b5327] hover:border-[#587a3b]'
                                         }`}
                                 >
                                     {cat}
@@ -312,13 +312,13 @@ export default function Blog() {
 
                         {/* Search Input */}
                         <div className="relative min-w-[260px]">
-                            <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                            <Search className="w-4 h-4 text-[#587a3b] absolute left-3.5 top-1/2 -translate-y-1/2" />
                             <input
                                 type="text"
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
                                 placeholder="Search articles (e.g. rosemary, castor)..."
-                                className="w-full bg-white border border-gray-300 pl-9 pr-8 py-2 text-xs text-gray-800 placeholder:text-gray-400 focus:outline-none focus:border-[#587a3b]"
+                                className="w-full bg-[#F5F8F2]/50 border border-[#E8EFE2] rounded-xl pl-9 pr-8 py-2.5 text-xs text-[#17220E] placeholder:text-gray-400 focus:outline-none focus:border-[#587a3b]"
                             />
                             {searchQuery && (
                                 <button
@@ -351,16 +351,16 @@ export default function Blog() {
 
                     {/* Article Grid */}
                     {filteredBlogs.length === 0 ? (
-                        <div className="text-center py-20 bg-gray-50 border border-gray-200 p-8 space-y-4">
-                            <BookOpen className="w-12 h-12 text-gray-300 mx-auto" />
-                            <h3 className="font-display font-bold text-gray-800 text-lg">No Articles Found</h3>
+                        <div className="text-center py-20 rounded-2xl bg-[#F5F8F2] border border-[#E8EFE2] p-8 space-y-4">
+                            <BookOpen className="w-12 h-12 text-[#587a3b]/50 mx-auto" />
+                            <h3 className="prata-regular text-[#17220E] text-xl">No Articles Found</h3>
                             <p className="text-xs text-gray-500 max-w-md mx-auto">
                                 No guides match your current filter or search criteria.
                             </p>
                             <button
                                 type="button"
                                 onClick={() => { setActiveCategory('All'); setSearchQuery(''); }}
-                                className="px-5 py-2.5 bg-[#587a3b] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#486530] transition-colors"
+                                className="px-6 py-2.5 rounded-xl bg-[#587a3b] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#486530] transition-colors cursor-pointer"
                             >
                                 Show All Guides
                             </button>

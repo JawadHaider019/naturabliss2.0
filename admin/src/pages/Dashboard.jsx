@@ -41,29 +41,29 @@ const PROFIT_GROWTH_TYPES = ['monthly', 'yoy', 'detailed'];
 
 // Reusable Components
 const StatCard = React.memo(({ title, value, icon, color, change, subtitle, trend }) => (
-  <div className="bg-white rounded-lg sm:rounded-xl p-3 sm:p-4 lg:p-6 shadow-sm sm:shadow-lg border border-gray-100 hover:shadow-md sm:hover:shadow-xl transition-all duration-300">
-    <div className="flex items-center justify-between">
+  <div className="bg-white rounded-2xl p-4 sm:p-5 border border-[#E8EFE2] hover:border-[#587a3b]/50 shadow-xs transition-all duration-200">
+    <div className="flex items-start justify-between gap-3">
       <div className="flex-1 min-w-0">
-        <p className="text-gray-600 text-xs sm:text-sm font-medium mb-0.5 sm:mb-1 lg:mb-2 truncate">{title}</p>
-        <p className="text-base sm:text-lg lg:text-2xl font-bold text-gray-900 truncate">
+        <p className="text-gray-500 text-xs font-semibold uppercase tracking-wider mb-1 truncate">{title}</p>
+        <p className="text-lg sm:text-2xl font-bold text-[#17220E] truncate">
           {typeof value === 'number' && value >= 1000 ? `Rs. ${value.toLocaleString()}` : value}
         </p>
-        {subtitle && <p className="text-[10px] sm:text-xs text-gray-500 mt-0.5 sm:mt-1 truncate">{subtitle}</p>}
+        {subtitle && <p className="text-[11px] text-gray-500 mt-1 truncate">{subtitle}</p>}
         {change && (
-          <div className="flex items-center mt-0.5 sm:mt-1 lg:mt-2">
+          <div className="flex items-center mt-1.5">
             <FontAwesomeIcon 
               icon={change > 0 ? faArrowTrendUp : faArrowTrendDown} 
-              className={`text-[10px] sm:text-xs mr-0.5 sm:mr-1 ${change > 0 ? 'text-green-600' : 'text-red-600'}`} 
+              className={`text-xs mr-1 ${change > 0 ? 'text-[#587a3b]' : 'text-red-600'}`} 
             />
-            <p className={`text-[10px] sm:text-xs ${change > 0 ? 'text-green-600' : 'text-red-600'}`}>
+            <p className={`text-xs font-semibold ${change > 0 ? 'text-[#587a3b]' : 'text-red-600'}`}>
               {change > 0 ? '+' : ''}{change}%
             </p>
           </div>
         )}
-        {trend && <div className="flex items-center mt-0.5"><span className="text-[10px] sm:text-xs text-gray-500">{trend}</span></div>}
+        {trend && <div className="flex items-center mt-1"><span className="text-xs text-gray-500">{trend}</span></div>}
       </div>
-      <div className={`w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 rounded-lg sm:rounded-xl flex items-center justify-center ${color} shadow-sm sm:shadow-md flex-shrink-0 ml-1 sm:ml-2`}>
-        <FontAwesomeIcon icon={icon} className="text-xs sm:text-sm lg:text-base text-white" />
+      <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${color} shadow-xs flex-shrink-0`}>
+        <FontAwesomeIcon icon={icon} className="text-sm text-white" />
       </div>
     </div>
   </div>
@@ -71,37 +71,37 @@ const StatCard = React.memo(({ title, value, icon, color, change, subtitle, tren
 
 const StatusBadge = React.memo(({ status }) => {
   const colors = { 
-    Delivered: 'bg-green-100 text-green-800', 
-    Processing: 'bg-blue-100 text-blue-800', 
-    Shipped: 'bg-yellow-100 text-yellow-800',
-    'Order Placed': 'bg-purple-100 text-purple-800',
-    Packing: 'bg-orange-100 text-orange-800'
+    Delivered: 'bg-[#F5F8F2] text-[#3b5327] border border-[#D2DEC5]', 
+    Processing: 'bg-blue-50 text-blue-800 border border-blue-200', 
+    Shipped: 'bg-amber-50 text-amber-800 border border-amber-200',
+    'Order Placed': 'bg-purple-50 text-purple-800 border border-purple-200',
+    Packing: 'bg-orange-50 text-orange-800 border border-orange-200'
   };
   return (
-    <span className={`px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-xs font-medium ${colors[status] || 'bg-gray-100 text-gray-800'}`}>
+    <span className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${colors[status] || 'bg-gray-100 text-gray-800'}`}>
       {status}
     </span>
   );
 });
 
 const StockBadge = React.memo(({ stock }) => (
-  <span className={`px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-xs font-medium whitespace-nowrap ${
+  <span className={`px-2 py-0.5 rounded-full text-[11px] font-semibold whitespace-nowrap ${
     stock <= 2 ? 'bg-red-100 text-red-800' : 
-    stock <= 5 ? 'bg-yellow-100 text-yellow-800' : 
-    'bg-green-100 text-green-800'
+    stock <= 5 ? 'bg-amber-100 text-amber-800' : 
+    'bg-[#F5F8F2] text-[#3b5327]'
   }`}>
     {stock} left
   </span>
 ));
 
 const ChartToggle = React.memo(({ chartKey, currentView, onToggle, options = CHART_TYPES }) => (
-  <div className="flex gap-1 bg-gray-100 rounded-lg p-0.5 sm:p-1">
+  <div className="flex gap-1 bg-[#F5F8F2] border border-[#E8EFE2] rounded-xl p-1">
     {options.map(type => (
       <button
         key={type}
         onClick={() => onToggle(type)}
-        className={`px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-md text-[10px] sm:text-xs font-medium transition-colors ${
-          currentView === type ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-600'
+        className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+          currentView === type ? 'bg-[#587a3b] text-white shadow-xs' : 'text-gray-600 hover:text-[#17220E]'
         }`}
       >
         {type.charAt(0).toUpperCase() + type.slice(1)}
@@ -111,13 +111,13 @@ const ChartToggle = React.memo(({ chartKey, currentView, onToggle, options = CHA
 ));
 
 const TimeRangeSelector = ({ currentRange, onRangeChange, options }) => (
-  <div className="flex gap-1 flex-wrap">
+  <div className="flex gap-1 bg-white border border-[#E8EFE2] rounded-xl p-1">
     {options.map(range => (
       <button 
         key={range} 
         onClick={() => onRangeChange(range)} 
-        className={`px-1.5 sm:px-2 py-1 sm:py-1.5 rounded-lg text-[10px] sm:text-xs font-medium ${
-          currentRange === range ? 'bg-blue-100 text-blue-800' : 'bg-gray-100 text-gray-800'
+        className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+          currentRange === range ? 'bg-[#587a3b] text-white shadow-xs' : 'text-gray-600 hover:text-[#17220E]'
         }`}
       >
         {range.charAt(0).toUpperCase() + range.slice(1)}
@@ -127,10 +127,10 @@ const TimeRangeSelector = ({ currentRange, onRangeChange, options }) => (
 );
 
 const LoadingSpinner = () => (
-  <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
+  <div className="min-h-[60vh] flex items-center justify-center p-4">
     <div className="text-center">
-      <div className="animate-spin rounded-full h-6 w-6 sm:h-8 sm:w-8 lg:h-10 lg:w-10 border-b-2 border-blue-600 mx-auto"></div>
-      <p className="mt-3 sm:mt-4 text-xs sm:text-sm text-gray-600">Loading dashboard data...</p>
+      <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-[#587a3b] mx-auto"></div>
+      <p className="mt-3 text-sm text-[#3b5327] font-medium">Loading dashboard analytics...</p>
     </div>
   </div>
 );
@@ -178,9 +178,8 @@ const Dashboard = () => {
   const [chartViews, setChartViews] = useState({
     revenue: 'pie',
     customers: 'pie',
-    products: 'pie',
-    deals: 'pie',
-    profitGrowth: 'bar'
+    products: 'bar',
+    profitTrend: 'line'
   });
   const [profitTimeRange, setProfitTimeRange] = useState('6months');
   const [profitGrowthType, setProfitGrowthType] = useState('monthly');
@@ -326,21 +325,7 @@ const Dashboard = () => {
 
   // Chart data preparation using actual backend data
   const chartConfigs = useMemo(() => {
-    const { customerInsights, topProducts, dealData } = dashboardData;
-
-    const getDealNames = () => {
-      if (dealData.topDeals?.length > 0) {
-        return dealData.topDeals.map(deal => deal.dealName || deal.name || `Deal ${deal._id}`);
-      }
-      return ['No Deal Data'];
-    };
-
-    const getDealSalesData = () => {
-      if (dealData.topDeals?.length > 0) {
-        return dealData.topDeals.map(deal => deal.totalSales || 0);
-      }
-      return [0];
-    };
+    const { customerInsights, topProducts } = dashboardData;
 
     const getProductNames = () => {
       if (topProducts?.length > 0) {
@@ -356,17 +341,38 @@ const Dashboard = () => {
       return [0];
     };
 
-    // Profit Growth Chart Configurations
-    const profitGrowthData = {
-      monthly: {
+    const sharedTooltip = {
+      backgroundColor: '#17220E',
+      titleColor: '#F5F8F2',
+      bodyColor: '#E8EFE2',
+      padding: 12,
+      cornerRadius: 10,
+      displayColors: true,
+      boxPadding: 5,
+    };
+
+    const sharedGrid = {
+      color: 'rgba(23, 34, 14, 0.06)',
+      drawBorder: false,
+    };
+
+    const profitTrendConfigs = {
+      line: {
         data: {
           labels: profitTrend.map(item => item.period),
           datasets: [{
-            label: 'Profit (Rs.)',
+            label: 'Net Profit (Rs.)',
             data: profitTrend.map(item => item.profit),
-            backgroundColor: 'rgba(16, 185, 129, 0.8)',
-            borderColor: 'rgb(16, 185, 129)',
-            borderWidth: 1,
+            borderColor: '#587a3b',
+            backgroundColor: 'rgba(88, 122, 59, 0.14)',
+            pointBackgroundColor: '#3b5327',
+            pointBorderColor: '#ffffff',
+            pointBorderWidth: 2,
+            pointRadius: 4,
+            pointHoverRadius: 6,
+            borderWidth: 2.5,
+            tension: 0.4,
+            fill: true,
           }]
         },
         options: {
@@ -374,168 +380,62 @@ const Dashboard = () => {
           maintainAspectRatio: false,
           plugins: {
             legend: { display: false },
-            title: { 
-              display: true, 
-              text: `Monthly Profit Trend (${profitTimeRange === '3months' ? '3 Months' : profitTimeRange === '6months' ? '6 Months' : profitTimeRange === '12months' ? '12 Months' : '24 Months'})`,
-              font: { size: window.innerWidth < 640 ? 10 : 12 }
-            }
+            tooltip: sharedTooltip,
           },
           scales: {
             y: {
               beginAtZero: true,
+              grid: sharedGrid,
+              border: { display: false },
               ticks: {
-                callback: function(value) {
-                  return 'Rs. ' + value.toLocaleString();
-                },
-                font: { size: window.innerWidth < 640 ? 8 : 10 }
+                color: '#6b7280',
+                font: { size: 11 },
+                callback: (value) => 'Rs. ' + value.toLocaleString(),
               }
             },
             x: {
-              ticks: { font: { size: window.innerWidth < 640 ? 8 : 10 } }
+              grid: { display: false },
+              border: { display: false },
+              ticks: { color: '#6b7280', font: { size: 11 } }
             }
           }
         }
       },
-      detailed: {
+      bar: {
         data: {
-          labels: profitGrowth.map(item => item.period),
-          datasets: [
-            {
-              label: 'Profit (₹)',
-              data: profitGrowth.map(item => item.profit),
-              backgroundColor: 'rgba(16, 185, 129, 0.8)',
-              borderColor: 'rgb(16, 185, 129)',
-              borderWidth: 2,
-              type: 'bar',
-              yAxisID: 'y'
-            },
-            {
-              label: 'Growth %',
-              data: profitGrowth.map(item => item.growthPercentage),
-              backgroundColor: 'rgba(59, 130, 246, 0.6)',
-              borderColor: 'rgb(59, 130, 246)',
-              borderWidth: 2,
-              type: 'line',
-              yAxisID: 'y1'
-            }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          interaction: {
-            mode: 'index',
-            intersect: false,
-          },
-          plugins: {
-            legend: { 
-              display: true,
-              position: window.innerWidth < 640 ? 'bottom' : 'top',
-              labels: { font: { size: window.innerWidth < 640 ? 8 : 10 } }
-            },
-            title: { 
-              display: true, 
-              text: `Profit Growth Analysis (${profitTimeRange})`,
-              font: { size: window.innerWidth < 640 ? 10 : 12 }
-            }
-          },
-          scales: {
-            y: {
-              type: 'linear',
-              display: true,
-              position: 'left',
-              title: {
-                display: true,
-                text: 'Profit (₹)',
-                font: { size: window.innerWidth < 640 ? 8 : 10 }
-              },
-              ticks: {
-                callback: function(value) {
-                  return '₹' + value.toLocaleString();
-                },
-                font: { size: window.innerWidth < 640 ? 8 : 10 }
-              }
-            },
-            y1: {
-              type: 'linear',
-              display: true,
-              position: 'right',
-              title: {
-                display: true,
-                text: 'Growth %',
-                font: { size: window.innerWidth < 640 ? 8 : 10 }
-              },
-              grid: {
-                drawOnChartArea: false,
-              },
-              ticks: {
-                callback: function(value) {
-                  return value + '%';
-                },
-                font: { size: window.innerWidth < 640 ? 8 : 10 }
-              }
-            },
-            x: {
-              ticks: { 
-                font: { size: window.innerWidth < 640 ? 8 : 10 },
-                maxRotation: 45,
-                minRotation: 45
-              }
-            }
-          }
-        }
-      },
-      yoy: {
-        data: {
-          labels: yearOverYearProfit.comparison?.map(item => item.month) || [],
-          datasets: [
-            {
-              label: 'Current Year Profit',
-              data: yearOverYearProfit.comparison?.map(item => item.currentYearProfit) || [],
-              backgroundColor: 'rgba(16, 185, 129, 0.8)',
-              borderColor: 'rgb(16, 185, 129)',
-              borderWidth: 2,
-            },
-            {
-              label: 'Previous Year Profit',
-              data: yearOverYearProfit.comparison?.map(item => item.previousYearProfit) || [],
-              backgroundColor: 'rgba(156, 163, 175, 0.8)',
-              borderColor: 'rgb(156, 163, 175)',
-              borderWidth: 2,
-            }
-          ]
+          labels: profitTrend.map(item => item.period),
+          datasets: [{
+            label: 'Net Profit (Rs.)',
+            data: profitTrend.map(item => item.profit),
+            backgroundColor: '#587a3b',
+            hoverBackgroundColor: '#3b5327',
+            borderRadius: 8,
+            borderSkipped: false,
+            maxBarThickness: 38,
+          }]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
           plugins: {
-            legend: { 
-              display: true,
-              position: window.innerWidth < 640 ? 'bottom' : 'top',
-              labels: { font: { size: window.innerWidth < 640 ? 8 : 10 } }
-            },
-            title: { 
-              display: true, 
-              text: 'Year-over-Year Profit Comparison',
-              font: { size: window.innerWidth < 640 ? 10 : 12 }
-            }
+            legend: { display: false },
+            tooltip: sharedTooltip,
           },
           scales: {
             y: {
               beginAtZero: true,
+              grid: sharedGrid,
+              border: { display: false },
               ticks: {
-                callback: function(value) {
-                  return 'Rs. ' + value.toLocaleString();
-                },
-                font: { size: window.innerWidth < 640 ? 8 : 10 }
+                color: '#6b7280',
+                font: { size: 11 },
+                callback: (value) => 'Rs. ' + value.toLocaleString(),
               }
             },
             x: {
-              ticks: { 
-                font: { size: window.innerWidth < 640 ? 8 : 10 },
-                maxRotation: 45,
-                minRotation: 45
-              }
+              grid: { display: false },
+              border: { display: false },
+              ticks: { color: '#6b7280', font: { size: 11 } }
             }
           }
         }
@@ -543,42 +443,42 @@ const Dashboard = () => {
     };
 
     return {
+      profitTrend: profitTrendConfigs,
       revenue: {
         pie: {
           data: {
-            labels: ['Product Revenue', 'Deal Revenue', 'Total Profit'],
+            labels: ['Product Revenue', 'Total Cost', 'Net Profit'],
             datasets: [{
-              data: [combinedMetrics.productRevenue, combinedMetrics.dealRevenue, combinedMetrics.totalProfit],
-              backgroundColor: ['rgba(59, 130, 246, 0.8)', 'rgba(139, 92, 246, 0.8)', 'rgba(16, 185, 129, 0.8)'],
-              borderColor: ['rgb(59, 130, 246)', 'rgb(139, 92, 246)', 'rgb(16, 185, 129)'],
-              borderWidth: 2,
+              data: [combinedMetrics.productRevenue, combinedMetrics.productCost, combinedMetrics.productProfit],
+              backgroundColor: ['#587a3b', '#D97757', '#17220E'],
+              borderColor: '#ffffff',
+              borderWidth: 3,
+              hoverOffset: 6,
             }]
           },
           options: {
             responsive: true,
             maintainAspectRatio: false,
+            cutout: '66%',
             plugins: {
-              legend: { 
-                position: window.innerWidth < 640 ? 'bottom' : 'top',
-                labels: { font: { size: window.innerWidth < 640 ? 8 : 10 } }
+              legend: {
+                position: 'bottom',
+                labels: { usePointStyle: true, padding: 16, font: { size: 11 }, color: '#17220E' }
               },
-              title: { 
-                display: true, 
-                text: 'Revenue & Profit Breakdown',
-                font: { size: window.innerWidth < 640 ? 10 : 12 }
-              }
+              tooltip: sharedTooltip,
             }
           }
         },
         bar: {
           data: {
-            labels: ['Product Revenue', 'Deal Revenue', 'Total Cost', 'Total Profit'],
+            labels: ['Product Revenue', 'Total Cost', 'Net Profit'],
             datasets: [{
               label: 'Amount (Rs.)',
-              data: [combinedMetrics.productRevenue, combinedMetrics.dealRevenue, combinedMetrics.totalCost, combinedMetrics.totalProfit],
-              backgroundColor: ['rgba(59, 130, 246, 0.8)', 'rgba(139, 92, 246, 0.8)', 'rgba(239, 68, 68, 0.8)', 'rgba(16, 185, 129, 0.8)'],
-              borderColor: ['rgb(59, 130, 246)', 'rgb(139, 92, 246)', 'rgb(239, 68, 68)', 'rgb(16, 185, 129)'],
-              borderWidth: 1,
+              data: [combinedMetrics.productRevenue, combinedMetrics.productCost, combinedMetrics.productProfit],
+              backgroundColor: ['#587a3b', '#D97757', '#17220E'],
+              borderRadius: 8,
+              borderSkipped: false,
+              maxBarThickness: 48,
             }]
           },
           options: {
@@ -586,27 +486,23 @@ const Dashboard = () => {
             maintainAspectRatio: false,
             plugins: {
               legend: { display: false },
-              title: { 
-                display: true, 
-                text: 'Revenue & Cost Analysis',
-                font: { size: window.innerWidth < 640 ? 10 : 12 }
-              }
+              tooltip: sharedTooltip,
             },
             scales: {
               y: {
+                beginAtZero: true,
+                grid: sharedGrid,
+                border: { display: false },
                 ticks: {
-                  callback: function(value) {
-                    return 'Rs. ' + value.toLocaleString();
-                  },
-                  font: { size: window.innerWidth < 640 ? 8 : 10 }
+                  color: '#6b7280',
+                  font: { size: 11 },
+                  callback: (value) => 'Rs. ' + value.toLocaleString(),
                 }
               },
               x: {
-                ticks: { 
-                  font: { size: window.innerWidth < 640 ? 8 : 10 },
-                  maxRotation: 45,
-                  minRotation: 45
-                }
+                grid: { display: false },
+                border: { display: false },
+                ticks: { color: '#6b7280', font: { size: 11 } }
               }
             }
           }
@@ -618,24 +514,22 @@ const Dashboard = () => {
             labels: ['New Customers', 'Returning Customers'],
             datasets: [{
               data: [customerInsights.newCustomers || 0, customerInsights.repeatBuyers || 0],
-              backgroundColor: ['rgba(59, 130, 246, 0.8)', 'rgba(16, 185, 129, 0.8)'],
-              borderColor: ['rgb(59, 130, 246)', 'rgb(16, 185, 129)'],
-              borderWidth: 2,
+              backgroundColor: ['#9BB783', '#3b5327'],
+              borderColor: '#ffffff',
+              borderWidth: 3,
+              hoverOffset: 6,
             }]
           },
           options: {
             responsive: true,
             maintainAspectRatio: false,
+            cutout: '66%',
             plugins: {
-              legend: { 
-                position: window.innerWidth < 640 ? 'bottom' : 'top',
-                labels: { font: { size: window.innerWidth < 640 ? 8 : 10 } }
+              legend: {
+                position: 'bottom',
+                labels: { usePointStyle: true, padding: 16, font: { size: 11 }, color: '#17220E' }
               },
-              title: { 
-                display: true, 
-                text: 'Customer Distribution',
-                font: { size: window.innerWidth < 640 ? 10 : 12 }
-              }
+              tooltip: sharedTooltip,
             }
           }
         },
@@ -643,11 +537,12 @@ const Dashboard = () => {
           data: {
             labels: ['New Customers', 'Returning Customers'],
             datasets: [{
-              label: 'Count',
+              label: 'Customers',
               data: [customerInsights.newCustomers || 0, customerInsights.repeatBuyers || 0],
-              backgroundColor: ['rgba(59, 130, 246, 0.8)', 'rgba(16, 185, 129, 0.8)'],
-              borderColor: ['rgb(59, 130, 246)', 'rgb(16, 185, 129)'],
-              borderWidth: 1,
+              backgroundColor: ['#9BB783', '#3b5327'],
+              borderRadius: 8,
+              borderSkipped: false,
+              maxBarThickness: 56,
             }]
           },
           options: {
@@ -655,18 +550,19 @@ const Dashboard = () => {
             maintainAspectRatio: false,
             plugins: {
               legend: { display: false },
-              title: { 
-                display: true, 
-                text: 'Customer Distribution',
-                font: { size: window.innerWidth < 640 ? 10 : 12 }
-              }
+              tooltip: sharedTooltip,
             },
             scales: {
               y: {
-                ticks: { font: { size: window.innerWidth < 640 ? 8 : 10 } }
+                beginAtZero: true,
+                grid: sharedGrid,
+                border: { display: false },
+                ticks: { color: '#6b7280', font: { size: 11 } }
               },
               x: {
-                ticks: { font: { size: window.innerWidth < 640 ? 8 : 10 } }
+                grid: { display: false },
+                border: { display: false },
+                ticks: { color: '#6b7280', font: { size: 11 } }
               }
             }
           }
@@ -678,30 +574,22 @@ const Dashboard = () => {
             labels: getProductNames(),
             datasets: [{
               data: getProductSalesData(),
-              backgroundColor: [
-                'rgba(59, 130, 246, 0.8)', 
-                'rgba(16, 185, 129, 0.8)', 
-                'rgba(139, 92, 246, 0.8)', 
-                'rgba(245, 158, 11, 0.8)',
-                'rgba(239, 68, 68, 0.8)',
-                'rgba(156, 163, 175, 0.8)'
-              ],
-              borderWidth: 2,
+              backgroundColor: ['#17220E', '#3b5327', '#587a3b', '#83a364', '#b2c79e', '#d2dec5'],
+              borderColor: '#ffffff',
+              borderWidth: 3,
+              hoverOffset: 6,
             }]
           },
           options: {
             responsive: true,
             maintainAspectRatio: false,
+            cutout: '62%',
             plugins: {
-              legend: { 
-                position: window.innerWidth < 640 ? 'bottom' : 'top',
-                labels: { font: { size: window.innerWidth < 640 ? 8 : 10 } }
+              legend: {
+                position: 'bottom',
+                labels: { usePointStyle: true, padding: 12, font: { size: 11 }, color: '#17220E' }
               },
-              title: { 
-                display: true, 
-                text: 'Top Selling Products',
-                font: { size: window.innerWidth < 640 ? 10 : 12 }
-              }
+              tooltip: sharedTooltip,
             }
           }
         },
@@ -711,9 +599,11 @@ const Dashboard = () => {
             datasets: [{
               label: 'Units Sold',
               data: getProductSalesData(),
-              backgroundColor: 'rgba(59, 130, 246, 0.8)',
-              borderColor: 'rgb(59, 130, 246)',
-              borderWidth: 1,
+              backgroundColor: '#587a3b',
+              hoverBackgroundColor: '#3b5327',
+              borderRadius: 8,
+              borderSkipped: false,
+              maxBarThickness: 40,
             }]
           },
           options: {
@@ -721,106 +611,38 @@ const Dashboard = () => {
             maintainAspectRatio: false,
             plugins: {
               legend: { display: false },
-              title: { 
-                display: true, 
-                text: 'Top Selling Products',
-                font: { size: window.innerWidth < 640 ? 10 : 12 }
-              }
+              tooltip: sharedTooltip,
             },
             scales: {
               y: {
-                ticks: { font: { size: window.innerWidth < 640 ? 8 : 10 } }
+                beginAtZero: true,
+                grid: sharedGrid,
+                border: { display: false },
+                ticks: { color: '#6b7280', font: { size: 11 } }
               },
               x: {
-                ticks: { 
-                  font: { size: window.innerWidth < 640 ? 8 : 10 },
-                  maxRotation: 45,
-                  minRotation: 45
+                grid: { display: false },
+                border: { display: false },
+                ticks: {
+                  color: '#6b7280',
+                  font: { size: 10 },
+                  maxRotation: 25,
+                  minRotation: 0
                 }
               }
             }
           }
         }
-      },
-      deals: {
-        pie: {
-          data: {
-            labels: getDealNames(),
-            datasets: [{
-              data: getDealSalesData(),
-              backgroundColor: [
-                'rgba(139, 92, 246, 0.8)',
-                'rgba(59, 130, 246, 0.8)',
-                'rgba(16, 185, 129, 0.8)',
-                'rgba(245, 158, 11, 0.8)',
-                'rgba(239, 68, 68, 0.8)'
-              ],
-              borderWidth: 2,
-            }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-              legend: { 
-                position: window.innerWidth < 640 ? 'bottom' : 'top',
-                labels: { font: { size: window.innerWidth < 640 ? 8 : 10 } }
-              },
-              title: { 
-                display: true, 
-                text: 'Top Performing Deals',
-                font: { size: window.innerWidth < 640 ? 10 : 12 }
-              }
-            }
-          }
-        },
-        bar: {
-          data: {
-            labels: getDealNames(),
-            datasets: [{
-              label: 'Units Sold',
-              data: getDealSalesData(),
-              backgroundColor: 'rgba(139, 92, 246, 0.8)',
-              borderColor: 'rgb(139, 92, 246)',
-              borderWidth: 1,
-            }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-              legend: { display: false },
-              title: { 
-                display: true, 
-                text: 'Top Performing Deals',
-                font: { size: window.innerWidth < 640 ? 10 : 12 }
-              }
-            },
-            scales: {
-              y: {
-                ticks: { font: { size: window.innerWidth < 640 ? 8 : 10 } }
-              },
-              x: {
-                ticks: { 
-                  font: { size: window.innerWidth < 640 ? 8 : 10 },
-                  maxRotation: 45,
-                  minRotation: 45
-                }
-              }
-            }
-          }
-        }
-      },
-      profitGrowth: profitGrowthData[profitGrowthType] || profitGrowthData.monthly
+      }
     };
-  }, [dashboardData, combinedMetrics, profitTrend, profitGrowth, yearOverYearProfit, profitTimeRange, profitGrowthType]);
+  }, [dashboardData, combinedMetrics, profitTrend]);
 
   // Quick actions configuration
   const quickActions = useMemo(() => [
-    { to: "/add", icon: faPlus, text: "Add Product", color: "bg-blue-500" },
-    { to: "/list", icon: faBoxes, text: "Manage Products", color: "bg-green-500" },
-    { to: "/orders", icon: faShoppingCart, text: "View Orders", color: "bg-red-500" },
-    { to: "/content-management", icon: faRocket, text: "Content", color: "bg-purple-500" },
+    { to: "/add", icon: faPlus, text: "Add Product", color: "bg-[#587a3b]" },
+    { to: "/list", icon: faBoxes, text: "Manage Products", color: "bg-[#3b5327]" },
+    { to: "/orders", icon: faShoppingCart, text: "View Orders", color: "bg-[#17220E]" },
+    { to: "/content-management", icon: faRocket, text: "Content & CMS", color: "bg-[#587a3b]" },
   ], []);
 
   // Profit Growth Summary Cards
@@ -876,7 +698,7 @@ const Dashboard = () => {
   // Alerts Modal Component
   const AlertsModal = useCallback(() => (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-2 sm:p-4">
-      <div className="bg-white rounded-lg sm:rounded-xl shadow-xl sm:shadow-2xl max-w-2xl w-full max-h-[95vh] sm:max-h-[90vh] overflow-hidden">
+      <div className="bg-white rounded-2xl shadow-xl sm:shadow-2xl max-w-2xl w-full max-h-[95vh] sm:max-h-[90vh] overflow-hidden">
         <div className="flex items-center justify-between p-3 sm:p-4 border-b border-gray-200 bg-white sticky top-0">
           <div className="flex items-center gap-1.5 sm:gap-2 lg:gap-3">
             <FontAwesomeIcon icon={faBell} className="text-yellow-500 text-sm sm:text-base lg:text-lg" />
@@ -948,15 +770,15 @@ const Dashboard = () => {
   const { stats, recentOrders, topProducts, lowStockProducts, dealData, customerInsights } = dashboardData;
 
   return (
-    <div className="min-h-screen bg-gray-50 py-2 sm:py-3 lg:py-4 px-2 sm:px-3 lg:px-4">
-      <div className="max-w-8xl mx-auto">
+    <div className="space-y-6">
+      <div className="w-full">
         {/* Header */}
-        <div className="mb-3 sm:mb-4 lg:mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 sm:gap-3">
+        <div className="mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
           <div>
-            <h1 className="text-lg sm:text-xl lg:text-2xl font-bold text-gray-900">Dashboard Overview</h1>
-            <p className="text-gray-600 mt-0.5 text-[10px] sm:text-xs lg:text-sm">Welcome back! Here's what's happening with your store today.</p>
+            <h2 className="prata-regular text-2xl text-[#17220E]">Store Analytics</h2>
+            <p className="text-gray-500 mt-0.5 text-xs sm:text-sm">Welcome back! Here&apos;s what&apos;s happening with your store today.</p>
           </div>
-          <div className="flex items-center gap-1.5 sm:gap-2 w-full sm:w-auto">
+          <div className="flex items-center gap-2 w-full sm:w-auto flex-wrap">
             <TimeRangeSelector 
               currentRange={timeRange} 
               onRangeChange={handleTimeRangeChange}
@@ -965,22 +787,22 @@ const Dashboard = () => {
             <button 
               onClick={handleRefresh}
               disabled={refreshing}
-              className="p-1 sm:p-1.5 text-gray-600 hover:text-gray-900 transition-colors disabled:opacity-50"
+              className="p-2.5 rounded-xl bg-white border border-[#E8EFE2] text-[#3b5327] hover:border-[#587a3b] transition-colors disabled:opacity-50 cursor-pointer"
               title="Refresh data"
             >
               <FontAwesomeIcon 
                 icon={faSync} 
-                className={`text-xs sm:text-sm ${refreshing ? 'animate-spin' : ''}`} 
+                className={`text-sm ${refreshing ? 'animate-spin' : ''}`} 
               />
             </button>
             <button 
               onClick={() => setShowAlertsModal(true)} 
-              className="relative p-1 sm:p-1.5 text-gray-600 hover:text-gray-900 transition-colors"
+              className="relative p-2.5 rounded-xl bg-white border border-[#E8EFE2] text-[#3b5327] hover:border-[#587a3b] transition-colors cursor-pointer"
               title="View notifications"
             >
-              <FontAwesomeIcon icon={faBell} className="text-xs sm:text-sm" />
+              <FontAwesomeIcon icon={faBell} className="text-sm" />
               {totalNotificationsCount > 0 && (
-                <span className="absolute -top-1 -right-1 bg-red-500 text-white text-[8px] rounded-full h-3 w-3 sm:h-4 sm:w-4 flex items-center justify-center animate-pulse">
+                <span className="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] rounded-full h-4 w-4 flex items-center justify-center font-bold">
                   {totalNotificationsCount}
                 </span>
               )}
@@ -988,80 +810,63 @@ const Dashboard = () => {
           </div>
         </div>
 
-        {/* Main Stats Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-3 lg:gap-4 mb-3 sm:mb-4 lg:mb-6">
+        {/* Primary Financial & Order KPIs */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-4">
           <StatCard 
-            title="Total Revenue" 
-            value={`Rs. ${combinedMetrics.totalRevenue?.toLocaleString()}`} 
-            subtitle={`P: Rs. ${combinedMetrics.productRevenue?.toLocaleString()} | D: Rs. ${combinedMetrics.dealRevenue?.toLocaleString()}`}
+            title="Product Revenue" 
+            value={`Rs. ${combinedMetrics.productRevenue?.toLocaleString()}`} 
+            subtitle={`${timeRange.charAt(0).toUpperCase() + timeRange.slice(1)} sales`}
             icon={faDollarSign} 
-            color="bg-green-500" 
+            color="bg-[#587a3b]" 
           />
           <StatCard 
-            title="Total Cost" 
-            value={`Rs. ${combinedMetrics.totalCost?.toLocaleString()}`} 
-            subtitle={`P: Rs. ${combinedMetrics.productCost?.toLocaleString()} | D: Rs. ${combinedMetrics.dealCost?.toLocaleString()}`}
+            title="Product Cost" 
+            value={`Rs. ${combinedMetrics.productCost?.toLocaleString()}`} 
+            subtitle="Cost of goods sold"
             icon={faChartLine} 
-            color="bg-red-500" 
+            color="bg-[#D97757]" 
           />
           <StatCard 
-            title="Total Profit" 
-            value={`Rs. ${combinedMetrics.totalProfit?.toLocaleString()}`} 
-            subtitle={`P: Rs. ${combinedMetrics.productProfit?.toLocaleString()} | D: Rs. ${combinedMetrics.dealProfit?.toLocaleString()}`}
+            title="Net Profit" 
+            value={`Rs. ${combinedMetrics.productProfit?.toLocaleString()}`} 
+            subtitle={combinedMetrics.productRevenue > 0 ? `${((combinedMetrics.productProfit / combinedMetrics.productRevenue) * 100).toFixed(1)}% margin` : 'Margin'}
             icon={faChartPie} 
-            color="bg-blue-500" 
-          />
-        </div>
-
-        {/* Secondary Stats Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3 lg:gap-4 mb-3 sm:mb-4 lg:mb-6">
-          <StatCard 
-            title="Active Deals" 
-            value={stats.activeDeals || 0} 
-            icon={faRocket} 
-            color="bg-purple-500" 
-          />
-          <StatCard 
-            title="Deals Sold" 
-            value={stats.dealsSold || 0} 
-            icon={faFire} 
-            color="bg-orange-500" 
-          />
-          <StatCard 
-            title="Total Products" 
-            value={stats.totalProducts || 0} 
-            icon={faBoxes} 
-            color="bg-indigo-500" 
-          />
-          <StatCard 
-            title="Products Sold" 
-            value={combinedMetrics.totalProductSold || 0} 
-            icon={faShoppingCart} 
-            color="bg-blue-500" 
-          />
-        </div>
-
-        {/* Tertiary Stats Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-3 lg:gap-4 mb-3 sm:mb-4 lg:mb-6">
-          <StatCard 
-            title="Inventory Value" 
-            value={`Rs. ${combinedMetrics.totalInventoryValue?.toLocaleString()}`} 
-            subtitle={`P: Rs. ${stats.inventoryValue?.toLocaleString()} | D: Rs. ${stats.dealInventoryValue?.toLocaleString()}`}
-            icon={faWarehouse}
-            color="bg-green-500"
+            color="bg-[#17220E]" 
           />
           <StatCard 
             title="Total Orders" 
             value={stats.totalOrders || 0} 
             subtitle={`Pending: ${stats.pendingOrders || 0}`}
             icon={faClipboardList} 
-            color="bg-yellow-500" 
+            color="bg-[#3b5327]" 
+          />
+        </div>
+
+        {/* Operations & Inventory KPIs */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
+          <StatCard 
+            title="Total Products" 
+            value={stats.totalProducts || 0} 
+            icon={faBoxes} 
+            color="bg-[#587a3b]" 
+          />
+          <StatCard 
+            title="Products Sold" 
+            value={Math.max(0, combinedMetrics.totalProductSold || 0)} 
+            icon={faShoppingCart} 
+            color="bg-[#3b5327]" 
+          />
+          <StatCard 
+            title="Inventory Value" 
+            value={`Rs. ${(stats.inventoryValue || 0).toLocaleString()}`} 
+            icon={faWarehouse} 
+            color="bg-[#17220E]" 
           />
           <StatCard 
             title="Pending Orders" 
             value={stats.pendingOrders || 0} 
             icon={faClock} 
-            color="bg-yellow-500" 
+            color="bg-amber-600" 
           />
         </div>
 
@@ -1069,18 +874,59 @@ const Dashboard = () => {
         {ProfitSummaryCards}
 
         {/* Charts Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-4 lg:gap-6 mb-3 sm:mb-4 lg:mb-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 mb-6">
+          {/* Profit Trend Chart */}
+          <div className="bg-white rounded-2xl p-4 sm:p-5 shadow-xs border border-[#E8EFE2]">
+            <div className="flex flex-wrap items-center justify-between mb-4 gap-2">
+              <div>
+                <h3 className="prata-regular text-base sm:text-lg text-[#17220E]">Profit Trend</h3>
+                <p className="text-[11px] text-gray-500">Monthly net profit performance</p>
+              </div>
+              <div className="flex items-center gap-2">
+                <select
+                  value={profitTimeRange}
+                  onChange={(e) => setProfitTimeRange(e.target.value)}
+                  className="text-xs font-semibold bg-[#F5F8F2] border border-[#E8EFE2] text-[#3b5327] rounded-xl px-2.5 py-1.5 focus:outline-none focus:border-[#587a3b] cursor-pointer"
+                >
+                  <option value="3months">3 Months</option>
+                  <option value="6months">6 Months</option>
+                  <option value="12months">12 Months</option>
+                </select>
+                <ChartToggle 
+                  chartKey="profitTrend" 
+                  currentView={chartViews.profitTrend} 
+                  onToggle={(view) => handleChartToggle('profitTrend', view)}
+                  options={['line', 'bar']}
+                />
+              </div>
+            </div>
+            <div className="h-60 sm:h-64">
+              {profitTrend.length > 0 ? (
+                chartViews.profitTrend === 'line' ? (
+                  <Line {...chartConfigs.profitTrend.line} />
+                ) : (
+                  <Bar {...chartConfigs.profitTrend.bar} />
+                )
+              ) : (
+                <EmptyState icon={faChartLine} message="No profit trend data available" />
+              )}
+            </div>
+          </div>
+
           {/* Revenue & Profit Chart */}
-          <div className="bg-white rounded-lg sm:rounded-xl p-2 sm:p-3 lg:p-4 shadow-sm sm:shadow-lg border border-gray-100">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-2 sm:mb-3 gap-1 sm:gap-2">
-              <h3 className="text-xs sm:text-sm lg:text-base font-semibold text-gray-900">Revenue & Profit</h3>
+          <div className="bg-white rounded-2xl p-4 sm:p-5 shadow-xs border border-[#E8EFE2]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-4 gap-2">
+              <div>
+                <h3 className="prata-regular text-base sm:text-lg text-[#17220E]">Revenue, Cost &amp; Profit</h3>
+                <p className="text-[11px] text-gray-500">Financial breakdown</p>
+              </div>
               <ChartToggle 
                 chartKey="revenue" 
                 currentView={chartViews.revenue} 
                 onToggle={(view) => handleChartToggle('revenue', view)} 
               />
             </div>
-            <div className="h-40 sm:h-48 lg:h-64">
+            <div className="h-60 sm:h-64">
               {chartViews.revenue === 'pie' ? (
                 <Doughnut {...chartConfigs.revenue.pie} />
               ) : (
@@ -1089,43 +935,23 @@ const Dashboard = () => {
             </div>
           </div>
 
-          {/* Customer Distribution Chart */}
-          <div className="bg-white rounded-lg sm:rounded-xl p-2 sm:p-3 lg:p-4 shadow-sm sm:shadow-lg border border-gray-100">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-2 sm:mb-3 gap-1 sm:gap-2">
-              <h3 className="text-xs sm:text-sm lg:text-base font-semibold text-gray-900">Customer Analytics</h3>
-              <ChartToggle 
-                chartKey="customers" 
-                currentView={chartViews.customers} 
-                onToggle={(view) => handleChartToggle('customers', view)} 
-              />
-            </div>
-            <div className="h-40 sm:h-48 lg:h-64">
-              {customerInsights.newCustomers > 0 || customerInsights.repeatBuyers > 0 ? (
-                chartViews.customers === 'pie' ? (
-                  <Pie {...chartConfigs.customers.pie} />
-                ) : (
-                  <Bar {...chartConfigs.customers.bar} />
-                )
-              ) : (
-                <EmptyState icon={faUsers} message="No customer data available" />
-              )}
-            </div>
-          </div>
-
           {/* Product Sales Chart */}
-          <div className="bg-white rounded-lg sm:rounded-xl p-2 sm:p-3 lg:p-4 shadow-sm sm:shadow-lg border border-gray-100">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-2 sm:mb-3 gap-1 sm:gap-2">
-              <h3 className="text-xs sm:text-sm lg:text-base font-semibold text-gray-900">Top Selling Products</h3>
+          <div className="bg-white rounded-2xl p-4 sm:p-5 shadow-xs border border-[#E8EFE2]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-4 gap-2">
+              <div>
+                <h3 className="prata-regular text-base sm:text-lg text-[#17220E]">Top Selling Products</h3>
+                <p className="text-[11px] text-gray-500">Best performers by units sold</p>
+              </div>
               <ChartToggle 
                 chartKey="products" 
                 currentView={chartViews.products} 
                 onToggle={(view) => handleChartToggle('products', view)} 
               />
             </div>
-            <div className="h-40 sm:h-48 lg:h-64">
+            <div className="h-60 sm:h-64">
               {topProducts.length > 0 ? (
                 chartViews.products === 'pie' ? (
-                  <Pie {...chartConfigs.products.pie} />
+                  <Doughnut {...chartConfigs.products.pie} />
                 ) : (
                   <Bar {...chartConfigs.products.bar} />
                 )
@@ -1135,62 +961,65 @@ const Dashboard = () => {
             </div>
           </div>
 
-          {/* Deal Performance Chart */}
-          <div className="bg-white rounded-lg sm:rounded-xl p-2 sm:p-3 lg:p-4 shadow-sm sm:shadow-lg border border-gray-100">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-2 sm:mb-3 gap-1 sm:gap-2">
-              <h3 className="text-xs sm:text-sm lg:text-base font-semibold text-gray-900">Top Performing Deals</h3>
+          {/* Customer Distribution Chart */}
+          <div className="bg-white rounded-2xl p-4 sm:p-5 shadow-xs border border-[#E8EFE2]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-4 gap-2">
+              <div>
+                <h3 className="prata-regular text-base sm:text-lg text-[#17220E]">Customer Analytics</h3>
+                <p className="text-[11px] text-gray-500">New vs returning buyers</p>
+              </div>
               <ChartToggle 
-                chartKey="deals" 
-                currentView={chartViews.deals} 
-                onToggle={(view) => handleChartToggle('deals', view)} 
+                chartKey="customers" 
+                currentView={chartViews.customers} 
+                onToggle={(view) => handleChartToggle('customers', view)} 
               />
             </div>
-            <div className="h-40 sm:h-48 lg:h-64">
-              {dealData.topDeals && dealData.topDeals.length > 0 ? (
-                chartViews.deals === 'pie' ? (
-                  <Pie {...chartConfigs.deals.pie} />
+            <div className="h-60 sm:h-64">
+              {customerInsights.newCustomers > 0 || customerInsights.repeatBuyers > 0 ? (
+                chartViews.customers === 'pie' ? (
+                  <Doughnut {...chartConfigs.customers.pie} />
                 ) : (
-                  <Bar {...chartConfigs.deals.bar} />
+                  <Bar {...chartConfigs.customers.bar} />
                 )
               ) : (
-                <EmptyState icon={faRocket} message="No deal performance data" />
+                <EmptyState icon={faUsers} message="No customer data available" />
               )}
             </div>
           </div>
         </div>
 
         {/* Recent Orders & Low Stock */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-4 lg:gap-6 mb-3 sm:mb-4 lg:mb-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 mb-6">
           {/* Recent Orders */}
-          <div className="bg-white rounded-lg sm:rounded-xl p-2 sm:p-3 lg:p-4 shadow-sm sm:shadow-lg border border-gray-100">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-2 sm:mb-3 gap-1 sm:gap-2">
-              <h3 className="text-xs sm:text-sm lg:text-base font-semibold text-gray-900">Recent Orders</h3>
-              <NavLink to="/orders" className="text-blue-600 hover:text-blue-700 text-[10px] sm:text-xs font-medium">
+          <div className="bg-white rounded-2xl p-4 sm:p-5 shadow-xs border border-[#E8EFE2]">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="prata-regular text-base sm:text-lg text-[#17220E]">Recent Orders</h3>
+              <NavLink to="/orders" className="text-[#587a3b] hover:text-[#3b5327] text-xs font-semibold">
                 View all →
               </NavLink>
             </div>
-            <div className="space-y-1.5 sm:space-y-2">
+            <div className="space-y-2">
               {recentOrders.length > 0 ? (
                 recentOrders.map(order => (
-                  <div key={order._id} className="flex items-center justify-between p-1.5 sm:p-2 bg-gray-50 rounded hover:bg-blue-50 transition-colors">
+                  <div key={order._id} className="flex items-center justify-between p-2.5 bg-[#F5F8F2]/60 border border-[#E8EFE2] rounded-xl hover:border-[#587a3b]/40 transition-colors">
                     <div className="flex items-center min-w-0 flex-1">
-                      <div className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6 bg-blue-100 rounded-full flex items-center justify-center mr-1 sm:mr-2 flex-shrink-0">
-                        <FontAwesomeIcon icon={faUsers} className="text-blue-600 text-[8px] sm:text-xs" />
+                      <div className="w-8 h-8 bg-[#E8EFE2] rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                        <FontAwesomeIcon icon={faUsers} className="text-[#3b5327] text-xs" />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="font-medium text-gray-900 text-[10px] sm:text-xs truncate">#{order._id?.toString().slice(-6)}</p>
-                        <div className="flex items-center text-[8px] sm:text-xs text-gray-600">
-                          <FontAwesomeIcon icon={faMapMarkerAlt} className="text-[6px] sm:text-xs mr-0.5 flex-shrink-0" />
+                        <p className="font-semibold text-[#17220E] text-xs truncate">#{order._id?.toString().slice(-6).toUpperCase()}</p>
+                        <div className="flex items-center text-[11px] text-gray-500">
+                          <FontAwesomeIcon icon={faMapMarkerAlt} className="text-[10px] mr-1 flex-shrink-0 text-[#587a3b]" />
                           <span className="truncate">{order.user?.location || 'Unknown'}</span>
                         </div>
-                        <p className="text-[8px] sm:text-xs text-gray-500 truncate">
+                        <p className="text-[11px] text-gray-500 truncate">
                           {order.items?.slice(0, 1).map(item => `${item.quantity}x ${item.name}`).join(', ')}
                           {order.items?.length > 1 && ` +${order.items.length - 1}`}
                         </p>
                       </div>
                     </div>
-                    <div className="text-right ml-1 sm:ml-2 flex-shrink-0">
-                      <p className="font-semibold text-gray-900 text-[10px] sm:text-xs">Rs. {order.amount}</p>
+                    <div className="text-right ml-2 flex-shrink-0">
+                      <p className="font-bold text-[#17220E] text-xs mb-1">Rs. {order.amount}</p>
                       <StatusBadge status={order.status} />
                     </div>
                   </div>
@@ -1202,29 +1031,29 @@ const Dashboard = () => {
           </div>
 
           {/* Low Stock Section */}
-          <div className="bg-white rounded-lg sm:rounded-xl p-2 sm:p-3 lg:p-4 shadow-sm sm:shadow-lg border border-gray-100">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-2 sm:mb-3 gap-1 sm:gap-2">
-              <h3 className="text-xs sm:text-sm lg:text-base font-semibold text-gray-900">Low Stock Alert</h3>
-              <NavLink to="/list" className="text-blue-600 hover:text-blue-700 text-[10px] sm:text-xs font-medium">
+          <div className="bg-white rounded-2xl p-4 sm:p-5 shadow-xs border border-[#E8EFE2]">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="prata-regular text-base sm:text-lg text-[#17220E]">Low Stock Alert</h3>
+              <NavLink to="/list" className="text-[#587a3b] hover:text-[#3b5327] text-xs font-semibold">
                 Manage Inventory →
               </NavLink>
             </div>
-            <div className="space-y-1.5 sm:space-y-2">
+            <div className="space-y-2">
               {lowStockProducts.length > 0 ? (
                 lowStockProducts.map((product) => (
-                  <div key={product._id} className="flex items-center justify-between p-1.5 sm:p-2 bg-red-50 rounded hover:bg-red-100 transition-colors">
+                  <div key={product._id} className="flex items-center justify-between p-2.5 bg-red-50/70 border border-red-100 rounded-xl hover:bg-red-50 transition-colors">
                     <div className="flex items-center min-w-0 flex-1">
-                      <div className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6 bg-red-100 rounded-full flex items-center justify-center mr-1 sm:mr-2 flex-shrink-0">
-                        <FontAwesomeIcon icon={faExclamationCircle} className="text-red-600 text-[8px] sm:text-xs" />
+                      <div className="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                        <FontAwesomeIcon icon={faExclamationCircle} className="text-red-600 text-xs" />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="font-medium text-gray-900 text-[10px] sm:text-xs truncate">{product.name}</p>
-                        <p className="text-[8px] sm:text-xs text-gray-600 truncate">{product.category} • Ideal: {product.idealStock}</p>
+                        <p className="font-semibold text-[#17220E] text-xs truncate">{product.name}</p>
+                        <p className="text-[11px] text-gray-500 truncate">{product.category} • Ideal: {product.idealStock}</p>
                       </div>
                     </div>
-                    <div className="text-right ml-1 sm:ml-2 flex-shrink-0">
+                    <div className="text-right ml-2 flex-shrink-0">
                       <StockBadge stock={product.quantity} />
-                      <p className="text-[8px] sm:text-xs text-gray-600">Rs. {(product.quantity * product.cost).toLocaleString()}</p>
+                      <p className="text-[11px] text-gray-600 mt-1">Rs. {(product.quantity * product.cost).toLocaleString()}</p>
                     </div>
                   </div>
                 ))
@@ -1236,19 +1065,19 @@ const Dashboard = () => {
         </div>
 
         {/* Quick Actions */}
-        <div className="bg-white rounded-lg sm:rounded-xl p-2 sm:p-3 lg:p-4 shadow-sm sm:shadow-lg border border-gray-100">
-          <h2 className="text-sm sm:text-base lg:text-lg font-semibold text-gray-900 mb-2 sm:mb-3">Quick Actions</h2>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2 lg:gap-3">
+        <div className="bg-white rounded-2xl p-4 sm:p-5 shadow-xs border border-[#E8EFE2]">
+          <h2 className="prata-regular text-base sm:text-lg text-[#17220E] mb-3">Quick Actions</h2>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {quickActions.map((action, i) => (
               <NavLink 
                 key={i} 
                 to={action.to} 
-                className="flex items-center gap-1 sm:gap-2 p-1.5 sm:p-2 rounded-lg bg-gray-50 transition-all hover:bg-gray-100 hover:shadow-sm"
+                className="flex items-center gap-3 p-3 rounded-xl bg-[#F5F8F2] border border-[#E8EFE2] transition-all hover:border-[#587a3b] hover:shadow-xs"
               >
-                <div className={`w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6 rounded flex items-center justify-center flex-shrink-0 ${action.color}`}>
-                  <FontAwesomeIcon icon={action.icon} className="text-white text-[8px] sm:text-xs" />
+                <div className={`w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 ${action.color}`}>
+                  <FontAwesomeIcon icon={action.icon} className="text-white text-xs" />
                 </div>
-                <span className="font-medium text-gray-900 text-[8px] sm:text-xs truncate">{action.text}</span>
+                <span className="font-semibold text-[#17220E] text-xs truncate">{action.text}</span>
               </NavLink>
             ))}
           </div>

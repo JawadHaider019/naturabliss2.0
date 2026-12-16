@@ -23,6 +23,7 @@ import { blog17 } from './data/blog17_premature_greying.js';
 import { blog18 } from './data/blog18_sun_tan_two_tone.js';
 import { blog19 } from './data/blog19_split_ends_heat.js';
 import { blog20 } from './data/blog20_dry_skin_barrier.js';
+import { blog21 } from './data/blog21_best_hair_oil_comparison.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -86,7 +87,8 @@ export const SEO_BLOGS = [
     blog17,
     blog18,
     blog19,
-    blog20
+    blog20,
+    blog21
 ];
 
 async function seedBlogs() {
@@ -97,18 +99,48 @@ async function seedBlogs() {
 
         console.log(`🚀 Seeding ${SEO_BLOGS.length} Comprehensive, Long-Form Pakistan SEO/AEO/GEO Blogs for Natura Bliss...`);
 
+        // These seed files hold the ORIGINAL drafts. The live posts have since been edited by
+        // blog-fixes-2026-11.mjs (citations, claim wording, Quick answer and Related guides
+        // blocks) and blog-title-fixes-2026-12.mjs (SERP titles and descriptions), and those
+        // edits were never written back here. Overwriting an existing post therefore reverts it.
+        //
+        // So: insert new posts, skip existing ones. Pass --force to overwrite anyway, which you
+        // only want after deliberately updating the seed files to match the live content.
+        const FORCE = process.argv.includes('--force');
+        if (FORCE) {
+            console.log('⚠️  --force: existing posts will be OVERWRITTEN with seed-file content,');
+            console.log('⚠️  reverting any edits applied since they were seeded.\n');
+        }
+
+        let inserted = 0;
+        let skipped = 0;
         for (const blogData of SEO_BLOGS) {
+            const existing = await Blog.findOne({ slug: blogData.slug }).lean();
+
+            if (existing && !FORCE) {
+                console.log(`  – Skipped (already published): [${blogData.slug}]`);
+                skipped++;
+                continue;
+            }
+
             const updated = await Blog.findOneAndUpdate(
                 { slug: blogData.slug },
                 { $set: blogData },
                 { upsert: true, new: true, runValidators: true }
             );
             const wordCount = updated.content.split(/\s+/).length;
-            console.log(`  ✓ Synced: "${updated.title.substring(0, 48)}..." [${updated.slug}] (${wordCount} words)`);
+            console.log(`  ✓ ${existing ? 'Overwrote' : 'Inserted'}: "${updated.title.substring(0, 48)}..." [${updated.slug}] (${wordCount} words)`);
+            inserted++;
+        }
+
+        console.log(`\n${inserted} written, ${skipped} skipped.`);
+        if (skipped > 0) {
+            console.log('Skipped posts already exist; use scripts/run-blog-title-fixes.mjs or a');
+            console.log('similar targeted script (which backs up first) to change a live post.');
         }
 
         const totalBlogs = await Blog.countDocuments();
-        console.log(`\n🎉 All 10 Long-Form SEO/AEO/GEO blogs successfully updated in database! Total blogs in database: ${totalBlogs}`);
+        console.log(`\n🎉 All ${SEO_BLOGS.length} long-form SEO/AEO/GEO blogs successfully updated in database! Total blogs in database: ${totalBlogs}`);
         process.exit(0);
     } catch (err) {
         console.error('❌ Error seeding blogs:', err);
@@ -116,4 +148,8 @@ async function seedBlogs() {
     }
 }
 
-seedBlogs();
+// Only seed when this file is run directly. Other scripts (seed-one-blog.mjs) import SEO_BLOGS
+// from here, and before this guard that import alone would have run the whole seeder.
+if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
+    seedBlogs();
+}

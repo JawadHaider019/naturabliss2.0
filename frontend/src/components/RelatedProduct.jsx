@@ -21,21 +21,21 @@ const RelatedProduct = ({ category }) => {
     setRelated(filteredProducts);
   }, [filteredProducts]);
 
-  // Calculate grid columns based on number of products - Always 1 column on mobile
+  // Columns by product count. Same ladder as BestSeller and LatestCollection so a product card
+  // is the same size everywhere: 2 on phones, 3 on tablets, 4 from lg.
   const getGridColumns = () => {
     const count = related.length;
-    // Always start with 1 column on mobile, then responsive for larger screens
-    if (count === 1) return "grid-cols-1 sm:grid-cols-1 md:grid-cols-1 max-w-md mx-auto";
-    if (count === 2) return "grid-cols-1 sm:grid-cols-2 max-w-2xl mx-auto";
-    if (count === 3) return "grid-cols-1 sm:grid-cols-2 md:grid-cols-3 max-w-4xl mx-auto";
-    if (count === 4) return "grid-cols-1 sm:grid-cols-2 md:grid-cols-4 max-w-6xl mx-auto";
-    return "grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5";
+    if (count === 1) return "grid-cols-1 max-w-md mx-auto";
+    if (count === 2) return "grid-cols-2 max-w-2xl mx-auto";
+    if (count === 3) return "grid-cols-2 sm:grid-cols-3 max-w-4xl mx-auto";
+    if (count === 4) return "grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 max-w-6xl mx-auto";
+    return "grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5";
   };
 
   return (
-    <div className="my-24">
-      <div className="py-2 text-center text-3xl">
-        <Title text1={"RELATED"} text2={"PRODUCTS"} />
+    <div className="my-14 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="pb-3 mb-6">
+        <Title text1={"YOU MAY"} text2={"ALSO LIKE"} />
       </div>
 
       {related.length === 0 ? (
@@ -43,7 +43,7 @@ const RelatedProduct = ({ category }) => {
           No related products available.
         </div>
       ) : (
-        <div className={`grid ${getGridColumns()} gap-4 gap-y-6 px-4`}>
+        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-5">
           {related.map((item) => (
             <ProductItem
               key={item._id}

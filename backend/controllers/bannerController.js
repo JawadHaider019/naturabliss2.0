@@ -1,11 +1,89 @@
 import { Banner } from "../models/bannerModel.js";
 import { v2 as cloudinary } from "cloudinary";
 import fs from "fs";
+import mongoose from "mongoose";
+
+// Fields sent to the storefront for each featured product. Kept narrow on purpose: this payload
+// is inlined into the prerendered homepage HTML, so it is page weight on every first visit.
+const PROMO_PRODUCT_FIELDS = "name slug price discountprice image status";
+
+const MAX_PROMO_PRODUCTS = 4;
+
+/**
+ * Promo copy fields that arrive as plain strings on multipart form bodies.
+ */
+const PROMO_TEXT_FIELDS = ["badge", "subtitle", "headingPrimary", "headingSecondary", "ctaText"];
+
+/**
+ * Multipart bodies carry everything as strings, so `products` arrives either as a JSON array
+ * string, as repeated fields (which multer collapses into an array), or as one bare id.
+ * Returns clean, de-duplicated ObjectId strings, or null when the field was not sent at all.
+ */
+export const parseProductIds = (raw) => {
+  if (raw === undefined) return null;
+
+  let list = raw;
+  if (typeof raw === "string") {
+    const trimmed = raw.trim();
+    if (trimmed === "" || trimmed === "[]") return [];
+    try {
+      const parsed = JSON.parse(trimmed);
+      list = Array.isArray(parsed) ? parsed : [parsed];
+    } catch {
+      list = trimmed.split(",");           // "id1,id2" fallback
+    }
+  }
+  if (!Array.isArray(list)) list = [list];
+
+  const ids = [...new Set(list.map((v) => String(v).trim()).filter(Boolean))];
+  const invalid = ids.filter((id) => !mongoose.Types.ObjectId.isValid(id));
+  if (invalid.length) {
+    const err = new Error(`Not valid product ids: ${invalid.join(", ")}`);
+    err.statusCode = 400;
+    throw err;
+  }
+  if (ids.length > MAX_PROMO_PRODUCTS) {
+    const err = new Error(`A promo banner can feature at most ${MAX_PROMO_PRODUCTS} products (received ${ids.length}).`);
+    err.statusCode = 400;
+    throw err;
+  }
+  return ids;
+};
+
+/**
+ * Applies placement, promo copy and featured products from a request body onto a banner document.
+ * Used by both create and update so the two cannot drift apart.
+ */
+export const applyPromoFields = (banner, body) => {
+  if (body.placement !== undefined) {
+    const placement = String(body.placement).trim();
+    if (!["hero", "promo"].includes(placement)) {
+      const err = new Error(`placement must be "hero" or "promo" (received "${placement}").`);
+      err.statusCode = 400;
+      throw err;
+    }
+    banner.placement = placement;
+  }
+
+  for (const field of PROMO_TEXT_FIELDS) {
+    if (body[field] !== undefined) banner[field] = body[field];
+  }
+
+  const productIds = parseProductIds(body.products);
+  if (productIds !== null) banner.products = productIds;
+
+  // A hero banner has no product strip, so drop any that were left behind by a placement switch.
+  if (banner.placement === "hero" && banner.products?.length) banner.products = [];
+
+  return banner;
+};
 
 // 🟩 Get all banners (for admin)
 export const getAllBanners = async (req, res) => {
   try {
-    const banners = await Banner.find().sort({ order: 1, createdAt: -1 });
+    const banners = await Banner.find()
+      .populate("products", PROMO_PRODUCT_FIELDS)
+      .sort({ order: 1, createdAt: -1 });
     res.json({
       success: true,
       count: banners.length,
@@ -23,10 +101,26 @@ export const getAllBanners = async (req, res) => {
 // 🟩 Get active banners (for frontend)
 export const getActiveBanners = async (req, res) => {
   try {
-    const banners = await Banner.find({ isActive: true }).sort({ order: 1, createdAt: -1 });
+    // Products are populated server-side on purpose: this response is what prerender.mjs bakes
+    // into the static homepage, so fetching them in the browser would leave crawlers and AI bots
+    // looking at an empty product strip.
+    const query = { isActive: true };
+    if (req.query.placement) query.placement = req.query.placement;
+
+    const banners = await Banner.find(query)
+      .populate("products", PROMO_PRODUCT_FIELDS)
+      .sort({ order: 1, createdAt: -1 });
+
+    // Never advertise a product that has since been unpublished or deleted.
+    const data = banners.map((b) => {
+      const banner = b.toObject();
+      banner.products = (banner.products || []).filter((p) => p && p.status === "published");
+      return banner;
+    });
+
     res.json({
       success: true,
-      data: banners,
+      data,
     });
   } catch (error) {
     res.status(500).json({
@@ -40,7 +134,7 @@ export const getActiveBanners = async (req, res) => {
 // 🟩 Get banner by ID
 export const getBannerById = async (req, res) => {
   try {
-    const banner = await Banner.findById(req.params.id);
+    const banner = await Banner.findById(req.params.id).populate("products", PROMO_PRODUCT_FIELDS);
     if (!banner) {
       return res.status(404).json({
         success: false,
@@ -153,7 +247,10 @@ export const createBanner = async (req, res) => {
       order,
     });
 
+    applyPromoFields(banner, req.body);   // placement, promo copy, featured products
+
     await banner.save();
+    await banner.populate("products", PROMO_PRODUCT_FIELDS);
 
     res.status(201).json({
       success: true,
@@ -176,9 +273,10 @@ export const createBanner = async (req, res) => {
       });
     }
     
-    res.status(500).json({
+    // Bad product ids, more than 4 products or an unknown placement are the caller's mistake.
+    res.status(error.statusCode || 500).json({
       success: false,
-      message: "Error creating banner",
+      message: error.statusCode ? error.message : "Error creating banner",
       error: error.message,
     });
   }
@@ -208,6 +306,8 @@ export const updateBanner = async (req, res) => {
     if (openInNewTab !== undefined) banner.openInNewTab = openInNewTab;
     if (isActive !== undefined) banner.isActive = isActive;
     if (order !== undefined) banner.order = order;
+
+    applyPromoFields(banner, req.body);   // placement, promo copy, featured products
 
     // Update desktop image if provided
     if (req.files && req.files.desktopImage) {
@@ -256,6 +356,7 @@ export const updateBanner = async (req, res) => {
     }
 
     await banner.save();
+    await banner.populate("products", PROMO_PRODUCT_FIELDS);
 
     res.json({
       success: true,
@@ -278,9 +379,9 @@ export const updateBanner = async (req, res) => {
       });
     }
     
-    res.status(500).json({
+    res.status(error.statusCode || 500).json({
       success: false,
-      message: "Error updating banner",
+      message: error.statusCode ? error.message : "Error updating banner",
       error: error.message,
     });
   }

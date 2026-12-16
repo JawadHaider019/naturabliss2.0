@@ -365,13 +365,13 @@ const List = ({ token }) => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 py-4 px-3 sm:py-6 sm:px-4 lg:px-6">
-        <div className="max-w-7xl mx-auto">
+      <div className="w-full py-4">
+        <div className="w-full">
           <div className="animate-pulse">
             <div className="h-6 sm:h-8 bg-gray-200 rounded-lg w-48 sm:w-64 mb-6"></div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
               {[...Array(8)].map((_, i) => (
-                <div key={i} className="bg-white rounded-lg sm:rounded-xl shadow-sm p-4 sm:p-6 space-y-3 sm:space-y-4">
+                <div key={i} className="bg-white rounded-2xl shadow-sm p-4 sm:p-6 space-y-3 sm:space-y-4">
                   <div className="h-32 sm:h-40 bg-gray-200 rounded-lg"></div>
                   <div className="space-y-2">
                     <div className="h-4 bg-gray-200 rounded w-3/4"></div>
@@ -387,54 +387,54 @@ const List = ({ token }) => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 py-4 px-3 sm:py-6 sm:px-4 lg:px-6">
-      <div className="max-w-7xl mx-auto">
+    <div className="w-full">
+      <div className="w-full">
         {/* Header */}
-        <div className="mb-6 sm:mb-8">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
+        <div className="mb-6">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
-              <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-gray-900">Management Dashboard</h1>
-              <p className="text-gray-600 mt-1 text-xs sm:text-sm">Manage your products and deals efficiently</p>
+              <h2 className="prata-regular text-2xl text-[#17220E]">Catalog Inventory</h2>
+              <p className="text-gray-500 mt-1 text-xs sm:text-sm">Manage your products and bundle deals efficiently</p>
             </div>
-            <div className="flex items-center space-x-2">
-              <span className="text-xs sm:text-sm text-gray-500">
+            <div className="flex items-center">
+              <span className="px-3 py-1 rounded-full bg-white border border-[#E8EFE2] text-xs font-semibold text-[#3b5327]">
                 {activeTab === 'products' ? `${products.length} products` : `${deals.length} deals`}
               </span>
             </div>
           </div>
 
           {/* Tabs */}
-          <div className="mt-4 sm:mt-6">
-            <div className="border-b border-gray-200">
-              <nav className="-mb-px flex space-x-3 sm:space-x-6 lg:space-x-8 overflow-x-auto">
+          <div className="mt-5">
+            <div className="border-b border-[#E8EFE2]">
+              <nav className="-mb-px flex space-x-6 overflow-x-auto">
                 <button
                   onClick={() => setActiveTab('products')}
-                  className={`whitespace-nowrap py-2 px-1 border-b-2 font-medium text-xs sm:text-sm transition-colors duration-200 min-w-max ${
+                  className={`whitespace-nowrap py-2.5 px-1 border-b-2 font-semibold text-xs sm:text-sm transition-colors duration-200 min-w-max cursor-pointer ${
                     activeTab === 'products'
-                      ? 'border-black text-black'
-                      : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+                      ? 'border-[#587a3b] text-[#17220E]'
+                      : 'border-transparent text-gray-500 hover:text-[#17220E]'
                   }`}
                 >
-                  <div className="flex items-center space-x-1 sm:space-x-2">
-                    <FaBox className="w-3 h-3 sm:w-4 sm:h-4" />
+                  <div className="flex items-center space-x-2">
+                    <FaBox className="w-3.5 h-3.5" />
                     <span>Products</span>
-                    <span className="bg-gray-100 text-gray-600 px-1.5 py-0.5 rounded-full text-xs font-medium">
+                    <span className="bg-[#F5F8F2] border border-[#E8EFE2] text-[#3b5327] px-2 py-0.5 rounded-full text-xs font-semibold">
                       {products.length}
                     </span>
                   </div>
                 </button>
                 <button
                   onClick={() => setActiveTab('deals')}
-                  className={`whitespace-nowrap py-2 px-1 border-b-2 font-medium text-xs sm:text-sm transition-colors duration-200 min-w-max ${
+                  className={`whitespace-nowrap py-2.5 px-1 border-b-2 font-semibold text-xs sm:text-sm transition-colors duration-200 min-w-max cursor-pointer ${
                     activeTab === 'deals'
-                      ? 'border-black text-black'
-                      : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+                      ? 'border-[#587a3b] text-[#17220E]'
+                      : 'border-transparent text-gray-500 hover:text-[#17220E]'
                   }`}
                 >
-                  <div className="flex items-center space-x-1 sm:space-x-2">
-                    <FaTags className="w-3 h-3 sm:w-4 sm:h-4" />
+                  <div className="flex items-center space-x-2">
+                    <FaTags className="w-3.5 h-3.5" />
                     <span>Deals</span>
-                    <span className="bg-gray-100 text-gray-600 px-1.5 py-0.5 rounded-full text-xs font-medium">
+                    <span className="bg-[#F5F8F2] border border-[#E8EFE2] text-[#3b5327] px-2 py-0.5 rounded-full text-xs font-semibold">
                       {deals.length}
                     </span>
                   </div>
@@ -539,7 +539,7 @@ const ProductListView = ({ products, onView, onEdit, onDelete, onStatusChange, o
         ) : (
           <div className="grid grid-cols-1 gap-3">
             {products.map((item) => (
-              <div key={item._id} className="bg-white rounded-lg shadow-sm border border-gray-200">
+              <div key={item._id} className="bg-white rounded-2xl shadow-sm border border-gray-200">
                 <div className="p-3">
                   {/* Image and Basic Info */}
                   <div className="flex items-start space-x-3">
@@ -615,7 +615,7 @@ const ProductListView = ({ products, onView, onEdit, onDelete, onStatusChange, o
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {products.map((item) => (
-              <div key={item._id} className="bg-white rounded-lg shadow-sm border border-gray-200">
+              <div key={item._id} className="bg-white rounded-2xl shadow-sm border border-gray-200">
                 <div className="p-4">
                   <div className="flex items-start space-x-4">
                     <img 
@@ -673,7 +673,7 @@ const ProductListView = ({ products, onView, onEdit, onDelete, onStatusChange, o
       </div>
 
       {/* Desktop Table View */}
-      <div className="hidden xl:block bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+      <div className="hidden xl:block bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
@@ -862,7 +862,7 @@ const DealListView = ({ deals, onView, onEdit, onDelete, onStatusChange }) => {
                 const DateStatusIcon = dateInfo.icon;
                 
                 return (
-                  <div key={item._id} className="bg-white rounded-lg shadow-sm border border-gray-200">
+                  <div key={item._id} className="bg-white rounded-2xl shadow-sm border border-gray-200">
                     <div className="p-3">
                       <div className="flex items-start space-x-3">
                         <img 
@@ -965,7 +965,7 @@ const DealListView = ({ deals, onView, onEdit, onDelete, onStatusChange }) => {
                 const DateStatusIcon = dateInfo.icon;
                 
                 return (
-                  <div key={item._id} className="bg-white rounded-lg shadow-sm border border-gray-200">
+                  <div key={item._id} className="bg-white rounded-2xl shadow-sm border border-gray-200">
                     <div className="p-4">
                       <div className="flex items-start space-x-4">
                         <img 
@@ -1048,7 +1048,7 @@ const DealListView = ({ deals, onView, onEdit, onDelete, onStatusChange }) => {
           </div>
 
           {/* Desktop Table View */}
-          <div className="hidden xl:block bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+          <div className="hidden xl:block bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full">
                 <thead>
@@ -1217,7 +1217,7 @@ const DealStatusDropdown = ({ currentStatus, onStatusChange, deal }) => {
         value={currentStatus}
         onChange={handleStatusChange}
         disabled={expired || isUpdating}
-        className={`text-xs border border-gray-300 rounded px-2 py-1 focus:outline-none focus:ring-1 focus:ring-black focus:border-black transition-colors duration-200 ${
+        className={`text-xs border border-gray-300 rounded px-2 py-1 focus:outline-none focus:ring-1 focus:ring-[#587a3b] focus:border-[#587a3b] transition-colors duration-200 ${
           expired || isUpdating ? 'bg-gray-100 cursor-not-allowed' : ''
         }`}
       >
@@ -1265,7 +1265,7 @@ const StatusDropdown = ({ currentStatus, onStatusChange }) => {
     <select
       value={currentStatus}
       onChange={(e) => onStatusChange(e.target.value)}
-      className="text-xs border border-gray-300 rounded px-2 py-1 focus:outline-none focus:ring-1 focus:ring-black focus:border-black transition-colors duration-200"
+      className="text-xs border border-gray-300 rounded px-2 py-1 focus:outline-none focus:ring-1 focus:ring-[#587a3b] focus:border-[#587a3b] transition-colors duration-200"
     >
       {statusOptions.map((option) => (
         <option key={option.value} value={option.value} className={option.color}>
@@ -1281,8 +1281,8 @@ const MobileActionButton = ({ onClick, variant, icon, label }) => {
   const baseClasses = "inline-flex items-center justify-center font-medium rounded transition-all duration-200 focus:outline-none focus:ring-1 focus:ring-offset-1 flex-1"
   
   const variants = {
-    primary: "bg-black text-white hover:bg-gray-800 focus:ring-black text-xs",
-    secondary: "bg-green-500 text-white hover:bg-green-600 focus:ring-green-500 text-xs",
+    primary: "bg-[#17220E] text-white hover:bg-[#2a3c1a] focus:ring-[#587a3b] text-xs",
+    secondary: "bg-[#587a3b] text-white hover:bg-[#486530] focus:ring-[#587a3b] text-xs",
     danger: "bg-red-500 text-white hover:bg-red-600 focus:ring-red-500 text-xs",
   }
 
@@ -1308,10 +1308,10 @@ const ActionButton = ({ onClick, variant, icon, label, size = 'md', fullWidth = 
   const baseClasses = "inline-flex items-center justify-center font-medium rounded transition-all duration-200 focus:outline-none focus:ring-1 focus:ring-offset-1"
   
   const variants = {
-    primary: "bg-black text-white hover:bg-gray-800 focus:ring-black",
-    secondary: "bg-green-500 text-white hover:bg-green-600 focus:ring-green-500",
+    primary: "bg-[#17220E] text-white hover:bg-[#2a3c1a] focus:ring-[#587a3b]",
+    secondary: "bg-[#587a3b] text-white hover:bg-[#486530] focus:ring-[#587a3b]",
     danger: "bg-red-500 text-white hover:bg-red-600 focus:ring-red-500",
-    ghost: "bg-gray-100 text-gray-700 hover:bg-gray-200 focus:ring-gray-500"
+    ghost: "bg-[#F5F8F2] text-[#3b5327] hover:bg-[#E8EFE2] focus:ring-[#587a3b]"
   }
 
   const sizes = {
@@ -1353,7 +1353,7 @@ const EmptyState = ({ type }) => (
       </div>
       <h3 className="text-lg font-semibold text-gray-900 mb-2">No {type} found</h3>
       <p className="text-gray-500 mb-4 text-sm">Get started by creating your first {type.slice(0, -1)}</p>
-      <button className="bg-black text-white px-4 py-2 rounded-lg font-medium hover:bg-gray-800 transition-colors duration-200 text-sm">
+      <button className="bg-[#587a3b] text-white px-5 py-2.5 rounded-xl font-semibold hover:bg-[#486530] transition-colors duration-200 text-sm cursor-pointer">
         Create {type.slice(0, -1)}
       </button>
     </div>

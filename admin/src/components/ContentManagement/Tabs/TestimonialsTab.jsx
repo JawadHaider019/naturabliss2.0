@@ -302,14 +302,14 @@ const TestimonialsTab = () => {
       {loading && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
           <div className="bg-white p-6 rounded-lg shadow-lg">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-black mx-auto"></div>
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#587a3b] mx-auto"></div>
             <p className="mt-4 text-gray-600">Loading...</p>
           </div>
         </div>
       )}
 
       {/* Add New Testimonial Form */}
-      <div className="p-4 sm:p-6 bg-white border border-gray-200 rounded-xl shadow-sm">
+      <div className="p-4 sm:p-6 bg-white border border-[#E8EFE2] rounded-2xl shadow-sm">
         <h3 className="text-lg sm:text-xl font-semibold text-gray-900 mb-4">Add New Testimonial</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-4">
           <div className="md:col-span-2 lg:col-span-1">
@@ -317,7 +317,7 @@ const TestimonialsTab = () => {
             <input
               type="text"
               placeholder="Enter customer name"
-              className="w-full px-3 sm:px-4 py-2 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-black transition-all duration-200"
+              className="w-full px-3 sm:px-4 py-2 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#587a3b] focus:border-[#587a3b] transition-all duration-200"
               value={newTestimonial.name}
               onChange={(e) => setNewTestimonial({...newTestimonial, name: e.target.value})}
             />
@@ -325,7 +325,7 @@ const TestimonialsTab = () => {
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">Rating</label>
             <select
-              className="w-full px-3 sm:px-4 py-2 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-black transition-all duration-200"
+              className="w-full px-3 sm:px-4 py-2 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#587a3b] focus:border-[#587a3b] transition-all duration-200"
               value={newTestimonial.rating}
               onChange={(e) => setNewTestimonial({...newTestimonial, rating: parseInt(e.target.value)})}
             >
@@ -337,7 +337,7 @@ const TestimonialsTab = () => {
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">Platform/Source</label>
             <select
-              className="w-full px-3 sm:px-4 py-2 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-black transition-all duration-200"
+              className="w-full px-3 sm:px-4 py-2 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#587a3b] focus:border-[#587a3b] transition-all duration-200"
               value={newTestimonial.platform}
               onChange={(e) => setNewTestimonial({...newTestimonial, platform: e.target.value})}
             >
@@ -354,13 +354,13 @@ const TestimonialsTab = () => {
           <textarea
             placeholder="What did the customer say?"
             rows="3"
-            className="w-full px-3 sm:px-4 py-2 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-black transition-all duration-200"
+            className="w-full px-3 sm:px-4 py-2 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#587a3b] focus:border-[#587a3b] transition-all duration-200"
             value={newTestimonial.content}
             onChange={(e) => setNewTestimonial({...newTestimonial, content: e.target.value})}
           />
         </div>
         <button
-          className="w-full sm:w-auto px-4 sm:px-6 py-2 sm:py-3 bg-black text-white font-medium hover:bg-gray-800 focus:ring-2 focus:ring-black focus:ring-offset-2 transition-all duration-200 flex items-center justify-center shadow-md disabled:opacity-50 disabled:cursor-not-allowed"
+          className="w-full sm:w-auto px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl bg-[#587a3b] text-white font-semibold hover:bg-[#486530] focus:ring-2 focus:ring-[#587a3b] focus:ring-offset-2 transition-all duration-200 flex items-center justify-center shadow-sm disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
           onClick={addTestimonial}
           disabled={loading}
         >
@@ -370,7 +370,7 @@ const TestimonialsTab = () => {
       </div>
       
       {/* Testimonials Table - Responsive Cards for Mobile */}
-      <div className="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
+      <div className="bg-white border border-[#E8EFE2] rounded-2xl shadow-sm overflow-hidden">
         <div className="px-4 sm:px-6 py-4 border-b border-gray-200">
           <h3 className="text-lg sm:text-xl font-semibold text-gray-900">Manage Testimonials</h3>
         </div>
@@ -520,7 +520,7 @@ const TestimonialsTab = () => {
       </div>
 
       {/* Preview Section - Custom Slider */}
-      <div className="p-4 sm:p-6 bg-white border border-gray-200 rounded-xl shadow-sm">
+      <div className="p-4 sm:p-6 bg-white border border-[#E8EFE2] rounded-2xl shadow-sm">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-6">
           <div className="mb-4 sm:mb-0">
             <h3 className="text-lg sm:text-xl font-semibold text-gray-900">Website Preview</h3>
@@ -630,7 +630,7 @@ const TestimonialsTab = () => {
                 <label className="block text-sm font-medium text-gray-700 mb-2">Customer Name</label>
                 <input
                   type="text"
-                  className="w-full px-3 sm:px-4 py-2 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-black"
+                  className="w-full px-3 sm:px-4 py-2 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#587a3b] focus:border-[#587a3b]"
                   value={editForm.name}
                   onChange={(e) => setEditForm({...editForm, name: e.target.value})}
                 />
@@ -639,7 +639,7 @@ const TestimonialsTab = () => {
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">Rating</label>
                 <select
-                  className="w-full px-3 sm:px-4 py-2 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-black"
+                  className="w-full px-3 sm:px-4 py-2 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#587a3b] focus:border-[#587a3b]"
                   value={editForm.rating}
                   onChange={(e) => setEditForm({...editForm, rating: parseInt(e.target.value)})}
                 >
@@ -652,7 +652,7 @@ const TestimonialsTab = () => {
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">Platform/Source</label>
                 <select
-                  className="w-full px-3 sm:px-4 py-2 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-black"
+                  className="w-full px-3 sm:px-4 py-2 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#587a3b] focus:border-[#587a3b]"
                   value={editForm.platform}
                   onChange={(e) => setEditForm({...editForm, platform: e.target.value})}
                 >
@@ -668,7 +668,7 @@ const TestimonialsTab = () => {
                 <label className="block text-sm font-medium text-gray-700 mb-2">Content</label>
                 <textarea
                   rows="3"
-                  className="w-full px-3 sm:px-4 py-2 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-black"
+                  className="w-full px-3 sm:px-4 py-2 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#587a3b] focus:border-[#587a3b]"
                   value={editForm.content}
                   onChange={(e) => setEditForm({...editForm, content: e.target.value})}
                 />
@@ -685,7 +685,7 @@ const TestimonialsTab = () => {
               </button>
               <button
                 onClick={saveEditing}
-                className="flex-1 px-4 py-2 sm:py-3 bg-black text-white hover:bg-gray-800 transition-colors duration-200 disabled:opacity-50"
+                className="flex-1 px-4 py-2 sm:py-3 bg-[#587a3b] text-white hover:bg-[#486530] transition-colors duration-200 disabled:opacity-50"
                 disabled={loading}
               >
                 {loading ? 'Saving...' : 'Save Changes'}

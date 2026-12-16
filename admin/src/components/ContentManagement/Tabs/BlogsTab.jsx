@@ -411,7 +411,7 @@ export default function BlogsTab({ blogs: initialBlogs = [], setBlogs: setParent
                                                             href={`/blog/${blog.slug}`}
                                                             target="_blank"
                                                             rel="noopener noreferrer"
-                                                            className="p-1.5 text-gray-600 hover:text-blue-600 hover:bg-gray-100 transition-colors"
+                                                            className="p-1.5 text-gray-600 hover:text-[#587a3b] hover:bg-gray-100 transition-colors"
                                                             title="View live post"
                                                         >
                                                             <ExternalLink className="w-4 h-4" />

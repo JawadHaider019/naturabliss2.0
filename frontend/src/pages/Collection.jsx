@@ -420,13 +420,15 @@ const Collection = () => {
   // real 404 to crawlers. Keep the app honest about it too instead of showing all products.
   if (collectionSlug && !collection) {
     return (
-      <div className="flex flex-col items-center justify-center gap-4 py-20 text-center">
-        <SEO title="Collection not found | Natura Bliss" noindex />
-        <h1 className="text-2xl">Collection not found</h1>
-        <p className="text-gray-600">That range doesn’t exist. Browse the full catalogue instead.</p>
-        <Link to="/collection" className="bg-[#587a3b] px-6 py-2 text-white transition-colors hover:bg-[#486530]">
-          All products
-        </Link>
+      <div className="w-full bg-white border-t border-gray-100">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center justify-center gap-4 py-24 text-center">
+          <SEO title="Collection not found | Natura Bliss" noindex />
+          <h1 className="prata-regular text-3xl text-[#17220E]">Collection not found</h1>
+          <p className="text-gray-600 max-w-md">That range doesn’t exist. Browse the full catalogue instead.</p>
+          <Link to="/collection" className="rounded-xl bg-[#587a3b] px-6 py-3 text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#486530]">
+            All products
+          </Link>
+        </div>
       </div>
     );
   }
@@ -437,12 +439,12 @@ const Collection = () => {
   // Show error state
   if (error) {
     return (
-      <div className="flex flex-col items-center justify-center h-64 gap-4">
-        <div className="text-red-500 text-lg">Error loading categories</div>
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center justify-center h-64 gap-4">
+        <div className="text-red-500 text-lg font-medium">Error loading categories</div>
         <div className="text-gray-500 text-sm">{error}</div>
         <button
           onClick={() => window.location.reload()}
-          className="px-4 py-2 bg-[#587a3b] text-white hover:bg-[#486530] transition-colors rounded shadow-sm font-medium"
+          className="px-6 py-2.5 bg-[#587a3b] text-white hover:bg-[#486530] transition-colors rounded-xl shadow-sm font-medium cursor-pointer"
         >
           Retry
         </button>
@@ -452,14 +454,15 @@ const Collection = () => {
 
   if (loading) {
     return (
-      <div className="flex justify-center items-center h-64">
-        <div className="text-lg">Loading categories...</div>
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex justify-center items-center h-64">
+        <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-[#587a3b]"></div>
       </div>
     );
   }
 
   return (
-    <div className="flex flex-col gap-1 border-t pt-10 sm:flex-row sm:gap-10">
+    <div className="w-full bg-white border-t border-gray-100">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 flex flex-col gap-6 lg:flex-row lg:gap-10">
       {collection ? (
         <SEO
           title={collection.title}
@@ -513,44 +516,44 @@ const Collection = () => {
         />
       )}
       {/* Filters Sidebar */}
-      <div className="min-w-60">
-        <p
+      <aside className="w-full lg:w-64 flex-shrink-0">
+        <button
+          type="button"
           onClick={() => setShowFilter(!showFilter)}
-          className="my-2 flex cursor-pointer items-center gap-2 text-xl"
+          className="w-full lg:w-auto flex items-center justify-between gap-2 rounded-xl border border-[#E8EFE2] bg-[#F5F8F2] px-4 py-2.5 lg:border-0 lg:bg-transparent lg:p-0 cursor-pointer"
         >
-          FILTERS
+          <span className="prata-regular text-lg sm:text-xl text-[#17220E]">Filters</span>
           <img
-            className={`h-3 sm:hidden ${showFilter ? 'rotate-90' : ''}`}
+            className={`h-3 lg:hidden transition-transform ${showFilter ? 'rotate-90' : ''}`}
             src={assets.dropdown_icon}
             alt=""
           />
-        </p>
+        </button>
 
-        <div className={`mt-6 border border-gray-300 py-3 pl-5 ${showFilter ? '' : 'hidden'} sm:block`}>
+        <div className={`mt-4 rounded-2xl border border-[#E8EFE2] bg-[#F5F8F2]/60 p-5 ${showFilter ? 'block' : 'hidden'} lg:block`}>
           {error && (
-            <div className="mb-4 p-2 bg-yellow-100 border border-yellow-400 rounded text-xs">
+            <div className="mb-4 p-2.5 bg-yellow-50 border border-yellow-200 rounded-xl text-xs text-yellow-900">
               <strong>Note:</strong> Using fallback categories. {error}
             </div>
           )}
 
-
           {/* Categories Section */}
-          <p className="mb-3 text-sm font-medium">CATEGORIES</p>
-          <div className="flex flex-col gap-2 text-sm font-light text-gray-700">
+          <p className="mb-3 text-xs font-bold uppercase tracking-wider text-[#3b5327]">Categories</p>
+          <div className="flex flex-col gap-2.5 text-sm text-[#17220E]">
             {backendCategories.length > 0 ? (
               backendCategories.map(cat => {
                 const productCount = getCategoryProductCount(cat.name);
                 return (
-                  <label key={cat.name} className="flex gap-2 items-center cursor-pointer">
+                  <label key={cat.name} className="flex gap-2.5 items-center cursor-pointer hover:text-[#587a3b] transition-colors">
                     <input
-                      className="w-4 h-4 accent-[#587a3b] cursor-pointer"
+                      className="w-4 h-4 accent-[#587a3b] cursor-pointer rounded"
                       type="checkbox"
                       checked={selectedCategories.includes(cat.name)}
                       onChange={() => toggleCategory(cat.name)}
                     />
-                    <span className="flex justify-between w-full">
+                    <span className="flex justify-between items-center w-full">
                       <span>{cat.name}</span>
-                      <span className="text-gray-400 text-xs pr-2">({productCount})</span>
+                      <span className="text-[#587a3b] bg-white border border-[#E8EFE2] rounded-full px-2 py-0.5 text-[11px] font-medium">{productCount}</span>
                     </span>
                   </label>
                 );
@@ -563,24 +566,24 @@ const Collection = () => {
           {/* Subcategories Section */}
           {availableSubcategories.length > 0 && (
             <>
-              <p className="mt-6 mb-3 text-sm font-medium">SUBCATEGORIES</p>
-              <div className="flex flex-col gap-2 text-sm font-light text-gray-700">
+              <p className="mt-6 mb-3 pt-4 border-t border-[#E8EFE2] text-xs font-bold uppercase tracking-wider text-[#3b5327]">Subcategories</p>
+              <div className="flex flex-col gap-2.5 text-sm text-[#17220E]">
                 {availableSubcategories.map(sub => {
                   const productCount = getSubcategoryProductCount(sub);
                   return (
-                    <label key={sub} className="flex gap-2 items-center cursor-pointer">
+                    <label key={sub} className="flex gap-2.5 items-center cursor-pointer hover:text-[#587a3b] transition-colors">
                       <input
-                        className="w-4 h-4 accent-[#587a3b] cursor-pointer"
+                        className="w-4 h-4 accent-[#587a3b] cursor-pointer rounded"
                         type="checkbox"
                         checked={selectedSubCategories.includes(sub)}
                         onChange={() => toggleSubCategory(sub)}
                         disabled={productCount === 0}
                       />
-                      <span className="flex justify-between w-full">
+                      <span className="flex justify-between items-center w-full">
                         <span className={productCount === 0 ? 'text-gray-400' : ''}>
                           {sub}
                         </span>
-                        <span className="text-gray-400 text-xs pr-2">({productCount})</span>
+                        <span className="text-gray-500 text-xs">({productCount})</span>
                       </span>
                     </label>
                   );
@@ -593,16 +596,16 @@ const Collection = () => {
           {hasActiveFilters && (
             <button
               onClick={resetAllFilters}
-              className="mt-4 text-sm text-gray-800 hover:text-[#587a3b] underline transition-colors"
+              className="mt-5 w-full rounded-xl border border-[#587a3b] py-2 text-xs font-semibold uppercase tracking-wider text-[#3b5327] hover:bg-[#587a3b] hover:text-white transition-colors cursor-pointer"
             >
               Clear all filters
             </button>
           )}
         </div>
-      </div>
+      </aside>
 
       {/* Products Grid */}
-      <div className="flex-1">
+      <div className="flex-1 min-w-0">
         <Breadcrumbs
           items={[
             { label: 'Collection', path: '/collection' },
@@ -613,29 +616,29 @@ const Collection = () => {
         />
 
         {collection && (
-          <header className="mb-6">
-            <h1 className="font-display text-2xl sm:text-3xl text-[#17220e] mb-3">{collection.h1}</h1>
-            <p className="text-gray-700 leading-relaxed max-w-3xl">{pageCopy.intro}</p>
-            <p className="mt-3 text-sm font-medium text-[#587a3b]">
+          <header className="mb-8">
+            <h1 className="prata-regular text-2xl sm:text-3xl lg:text-4xl text-[#17220E] mb-3">{collection.h1}</h1>
+            <p className="text-gray-600 leading-relaxed max-w-3xl text-sm sm:text-base">{pageCopy.intro}</p>
+            <div className="mt-4 rounded-xl bg-[#F5F8F2] border border-[#E8EFE2] px-4 py-2.5 text-xs sm:text-sm font-medium text-[#3b5327]">
               Cold-pressed without heat or hexane · No parabens, sulfates or mineral oil · Small batches
               from Talagang, Punjab · Cash on delivery nationwide · 7-day replacement on damaged parcels
-            </p>
+            </div>
 
-            <h2 className="mt-8 mb-3 text-xl text-[#17220e]">{collection.choose.title}</h2>
-            <div className="overflow-x-auto">
+            <h2 className="prata-regular mt-8 mb-3 text-xl text-[#17220E]">{collection.choose.title}</h2>
+            <div className="overflow-x-auto rounded-2xl border border-[#E8EFE2]">
               <table className="w-full border-collapse text-sm">
                 <thead>
                   <tr>
                     {collection.choose.head.map((h, i) => (
-                      <th key={i} className="border border-gray-200 bg-[#F4F2EC] p-2.5 text-left font-semibold text-[#17220e]">{h}</th>
+                      <th key={i} className="border-b border-r last:border-r-0 border-[#E8EFE2] bg-[#F5F8F2] p-3 text-left font-semibold text-[#17220E]">{h}</th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
                   {collection.choose.rows.map((row, i) => (
-                    <tr key={i}>
+                    <tr key={i} className="border-b last:border-b-0 border-[#E8EFE2]">
                       {row.map((cell, j) => (
-                        <td key={j} className="border border-gray-200 p-2.5 align-top text-gray-700">{cell}</td>
+                        <td key={j} className="border-r last:border-r-0 border-[#E8EFE2] p-3 align-top text-gray-600">{cell}</td>
                       ))}
                     </tr>
                   ))}
@@ -645,23 +648,20 @@ const Collection = () => {
           </header>
         )}
 
-        <div className="mb-4 text-2xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-          {collection
-            ? <Title text1={'OUR'} text2={'RANGE'} />
-            : <Title text1={'ALL'} text2={'COLLECTIONS'} />}
-
-          {/* Results count and active filters */}
-          <div className="flex flex-col gap-2">
-            <div className="text-sm text-gray-600">
+        <div className="mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-4 border-b border-gray-100">
+          <div>
+            {collection
+              ? <Title text1={'OUR'} text2={'RANGE'} />
+              : <Title text1={'ALL'} text2={'COLLECTIONS'} />}
+            <p className="text-xs sm:text-sm text-gray-500 mt-0.5">
               Showing {filterProducts.length} of {products.length} products
-            </div>
-
+            </p>
           </div>
 
           {/* Sort Dropdown */}
           <select
             onChange={(e) => setSortType(e.target.value)}
-            className="border-2 border-gray-300 px-3 py-2 text-sm rounded"
+            className="border border-[#E8EFE2] bg-[#F5F8F2] text-[#17220E] px-4 py-2.5 text-sm rounded-xl font-medium focus:outline-none focus:border-[#587a3b] cursor-pointer"
             value={sortType}
           >
             <option value="default">Sort by: Relevance</option>
@@ -674,16 +674,16 @@ const Collection = () => {
 
         {/* Active Filters Display */}
         {hasActiveFilters && (
-          <div className="mb-4 flex flex-wrap gap-2">
+          <div className="mb-5 flex flex-wrap gap-2">
             {selectedCategories.map(cat => (
               <span
                 key={cat}
-                className="bg-gray-100 px-3 py-1 rounded-full text-sm flex items-center gap-1"
+                className="bg-[#F5F8F2] border border-[#D2DEC5] text-[#3b5327] px-3 py-1 rounded-full text-xs font-medium flex items-center gap-1.5"
               >
                 {cat}
                 <button
                   onClick={() => setSelectedCategories(prev => prev.filter(c => c !== cat))}
-                  className="text-gray-500 hover:text-[#587a3b] transition-colors"
+                  className="text-[#3b5327] hover:text-[#17220E] font-bold cursor-pointer"
                 >
                   ×
                 </button>
@@ -692,12 +692,12 @@ const Collection = () => {
             {selectedSubCategories.map(sub => (
               <span
                 key={sub}
-                className="bg-gray-100 px-3 py-1 rounded-full text-sm flex items-center gap-1"
+                className="bg-[#F5F8F2] border border-[#D2DEC5] text-[#3b5327] px-3 py-1 rounded-full text-xs font-medium flex items-center gap-1.5"
               >
                 {sub}
                 <button
                   onClick={() => setSelectedSubCategories(prev => prev.filter(s => s !== sub))}
-                  className="text-gray-500 hover:text-[#587a3b] transition-colors"
+                  className="text-[#3b5327] hover:text-[#17220E] font-bold cursor-pointer"
                 >
                   ×
                 </button>
@@ -708,7 +708,7 @@ const Collection = () => {
 
         {/* Products Grid */}
         {filterProducts.length > 0 ? (
-          <div className="grid grid-cols-2 gap-4 gap-y-6 md:grid-cols-3 ">
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-5 md:grid-cols-3 xl:grid-cols-4">
             {filterProducts.map((item) => (
               <ProductItem
                 key={item._id}
@@ -726,12 +726,12 @@ const Collection = () => {
             ))}
           </div>
         ) : (
-          <div className="text-center py-12">
-            <p className="text-gray-500 text-lg">No products found matching your filters.</p>
+          <div className="text-center py-16 rounded-2xl bg-[#F5F8F2] border border-[#E8EFE2]">
+            <p className="text-gray-600 text-lg">No products found matching your filters.</p>
             {hasActiveFilters && (
               <button
                 onClick={resetAllFilters}
-                className="mt-4 px-6 py-2 bg-[#587a3b] text-white hover:bg-[#486530] transition-colors"
+                className="mt-4 px-6 py-2.5 rounded-xl bg-[#587a3b] text-white text-sm font-semibold hover:bg-[#486530] transition-colors cursor-pointer"
               >
                 Clear all filters
               </button>
@@ -743,58 +743,59 @@ const Collection = () => {
         {collection && (
           <section className="mt-12">
             {collection.note && (
-              <p className="border-l-4 border-[#587a3b] bg-gray-50 p-4 text-sm italic leading-relaxed text-gray-700">
+              <p className="border-l-4 border-[#587a3b] bg-[#F5F8F2] rounded-r-xl p-4 text-sm italic leading-relaxed text-[#17220E]">
                 {collection.note}
               </p>
             )}
 
-            <h2 className="mb-4 mt-10 text-xl text-[#17220e]">Frequently asked questions</h2>
-            <dl className="max-w-3xl">
+            <h2 className="prata-regular mb-4 mt-10 text-xl sm:text-2xl text-[#17220E]">Frequently asked questions</h2>
+            <dl className="max-w-3xl space-y-4">
               {pageCopy.faqs.map((f, i) => (
-                <div key={i} className="mb-5">
-                  <dt className="mb-1 font-semibold text-[#17220e]">{f.q}</dt>
-                  <dd className="leading-relaxed text-gray-700">{f.a}</dd>
+                <div key={i} className="rounded-xl border border-[#E8EFE2] bg-white p-4">
+                  <dt className="mb-1 font-semibold text-[#17220E]">{f.q}</dt>
+                  <dd className="text-sm leading-relaxed text-gray-600">{f.a}</dd>
                 </div>
               ))}
             </dl>
 
-            <h2 className="mb-3 mt-10 text-xl text-[#17220e]">Other ranges</h2>
-            <ul className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            <h2 className="prata-regular mb-3 mt-10 text-xl text-[#17220E]">Other ranges</h2>
+            <ul className="flex flex-wrap gap-2 text-sm">
               {COLLECTIONS.filter(x => x.slug !== collection.slug).map(x => (
                 <li key={x.slug}>
-                  <Link to={`/collection/${x.slug}`} className="text-[#587a3b] hover:underline">{x.h1}</Link>
+                  <Link to={`/collection/${x.slug}`} className="inline-block rounded-full bg-[#F5F8F2] border border-[#E8EFE2] px-3.5 py-1.5 text-[#3b5327] hover:border-[#587a3b] transition-colors">{x.h1}</Link>
                 </li>
               ))}
-              <li><Link to="/collection" className="text-[#587a3b] hover:underline">All products</Link></li>
+              <li><Link to="/collection" className="inline-block rounded-full bg-[#587a3b] px-3.5 py-1.5 text-white hover:bg-[#486530] transition-colors">All products</Link></li>
             </ul>
           </section>
         )}
 
         {/* Pakistan Regional Shopping Guide & Trust */}
-        <div className="mt-16 pt-10 border-t border-gray-200">
-          <div className="bg-gray-50/70 p-6 md:p-8 border border-gray-200 text-left">
-            <h2 className="text-xl font-bold text-gray-900 mb-3">
+        <div className="mt-14 pt-8 border-t border-gray-100">
+          <div className="bg-[#F5F8F2] rounded-2xl p-6 md:p-8 border border-[#E8EFE2] text-left">
+            <h2 className="prata-regular text-xl sm:text-2xl text-[#17220E] mb-3">
               Buy 100% Pure Organic Skincare &amp; Cold-Pressed Oils Online in Pakistan
             </h2>
-            <p className="text-gray-600 text-sm leading-relaxed mb-4">
+            <p className="text-gray-600 text-sm leading-relaxed mb-5">
               Natura Bliss is proud to bring you pure, unadulterated cold-pressed seed oils, botanical hair therapies, and handmade skincare across all provinces of Pakistan. From our extraction facility in Chakwal, Punjab to your doorstep in Karachi, Lahore, Islamabad, Rawalpindi, Peshawar, Multan, Quetta, or any rural district — we deliver authentic nature straight to your home.
             </p>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 border-t border-gray-200 text-sm">
-              <div>
-                <strong className="text-gray-900 block mb-1">🚚 Cash on Delivery (COD)</strong>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-5 border-t border-[#E8EFE2] text-sm">
+              <div className="bg-white rounded-xl p-4 border border-[#E8EFE2]">
+                <strong className="text-[#17220E] block mb-1">Cash on Delivery (COD)</strong>
                 <span className="text-gray-600 text-xs">Pay cash at doorstep on delivery anywhere in Pakistan.</span>
               </div>
-              <div>
-                <strong className="text-gray-900 block mb-1">🌿 100% Extra-Virgin &amp; Unrefined</strong>
+              <div className="bg-white rounded-xl p-4 border border-[#E8EFE2]">
+                <strong className="text-[#17220E] block mb-1">100% Extra-Virgin &amp; Unrefined</strong>
                 <span className="text-gray-600 text-xs">Zero heat damage, zero mineral oil, zero synthetic perfumes.</span>
               </div>
-              <div>
-                <strong className="text-gray-900 block mb-1">📦 Fast 2-4 Days Shipping</strong>
+              <div className="bg-white rounded-xl p-4 border border-[#E8EFE2]">
+                <strong className="text-[#17220E] block mb-1">Fast 2-4 Days Shipping</strong>
                 <span className="text-gray-600 text-xs">Dispatched within 24 hours with SMS and WhatsApp tracking.</span>
               </div>
             </div>
           </div>
         </div>
+      </div>
       </div>
     </div>
   );

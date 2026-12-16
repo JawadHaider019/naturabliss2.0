@@ -297,7 +297,7 @@ const DealDetails = ({ deal, mode, token, onBack, onSave }) => {
         </div>
 
         {/* Deal Details */}
-        <div className="bg-white rounded-xl shadow-md overflow-hidden">
+        <div className="bg-white rounded-2xl shadow-md overflow-hidden">
           <div className="p-6">
             {mode === 'view' ? (
               <ViewMode 
@@ -670,7 +670,7 @@ const EditMode = ({
         ) : (
           <div className="space-y-4">
             {dealProducts.map((product, index) => (
-              <div key={index} className="border border-gray-200 rounded-lg p-4">
+              <div key={index} className="border border-[#E8EFE2] rounded-2xl p-4">
                 <div className="flex justify-between items-start mb-3">
                   <h4 className="font-medium">Product {index + 1}</h4>
                   <button

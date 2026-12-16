@@ -348,7 +348,7 @@ const fetchCategories = async () => {
         </div>
 
         {/* Product Details */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+        <div className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
           <div className="p-6">
             {mode === 'view' ? (
               <ViewMode 
@@ -612,7 +612,7 @@ const EditMode = ({
             <p className="text-sm text-gray-500 mt-1">Current status: <span className="font-medium capitalize">{formData.status}</span></p>
           </div>
 
-          <div className="flex items-center p-3 bg-gray-50 rounded-lg border border-gray-200">
+          <div className="flex items-center p-3 bg-[#F5F8F2]/60 rounded-2xl border border-gray-200">
             <input
               type="checkbox"
               name="bestseller"
@@ -685,7 +685,7 @@ const EditMode = ({
           <button
             type="button"
             onClick={onAddVariant}
-            className="px-3 py-1.5 bg-black text-white text-xs font-medium rounded-lg hover:bg-gray-800 transition-colors shadow-sm"
+            className="px-3 py-1.5 bg-[#587a3b] text-white text-xs font-medium rounded-lg hover:bg-gray-800 transition-colors shadow-sm"
           >
             + Add Variant
           </button>
@@ -702,7 +702,7 @@ const EditMode = ({
                 {/* Variant Image */}
                 <div className="sm:col-span-2 flex flex-col items-center">
                   <label className="block text-[11px] font-medium text-gray-600 mb-1">Image</label>
-                  <label htmlFor={`editVariantImg_${idx}`} className="cursor-pointer relative group block w-12 h-12 rounded-lg border-2 border-dashed border-gray-300 hover:border-black overflow-hidden flex items-center justify-center bg-white transition-colors">
+                  <label htmlFor={`editVariantImg_${idx}`} className="cursor-pointer relative group block w-12 h-12 rounded-lg border-2 border-dashed border-gray-300 hover:border-[#587a3b] overflow-hidden flex items-center justify-center bg-white transition-colors">
                     {v.imagePreview || v.image ? (
                       <img src={v.imagePreview || v.image} alt={v.name || 'Variant'} className="w-full h-full object-cover" />
                     ) : (
@@ -730,7 +730,7 @@ const EditMode = ({
                     placeholder="e.g. 250ml"
                     value={v.name || ''}
                     onChange={(e) => onVariantChange(idx, 'name', e.target.value)}
-                    className="w-full px-3 py-1.5 border border-gray-300 rounded text-sm focus:ring-1 focus:ring-black bg-white"
+                    className="w-full px-3 py-1.5 border border-gray-300 rounded text-sm focus:ring-1 focus:ring-[#587a3b] bg-white"
                     required
                   />
                 </div>
@@ -743,7 +743,7 @@ const EditMode = ({
                     placeholder="Price"
                     value={v.price !== undefined ? v.price : ''}
                     onChange={(e) => onVariantChange(idx, 'price', e.target.value)}
-                    className="w-full px-3 py-1.5 border border-gray-300 rounded text-sm focus:ring-1 focus:ring-black bg-white"
+                    className="w-full px-3 py-1.5 border border-gray-300 rounded text-sm focus:ring-1 focus:ring-[#587a3b] bg-white"
                     required
                   />
                 </div>
@@ -756,7 +756,7 @@ const EditMode = ({
                     placeholder="Discount"
                     value={v.discountprice !== undefined ? v.discountprice : ''}
                     onChange={(e) => onVariantChange(idx, 'discountprice', e.target.value)}
-                    className="w-full px-3 py-1.5 border border-gray-300 rounded text-sm focus:ring-1 focus:ring-black bg-white"
+                    className="w-full px-3 py-1.5 border border-gray-300 rounded text-sm focus:ring-1 focus:ring-[#587a3b] bg-white"
                   />
                 </div>
 
@@ -768,7 +768,7 @@ const EditMode = ({
                     placeholder="Stock"
                     value={v.quantity !== undefined ? v.quantity : ''}
                     onChange={(e) => onVariantChange(idx, 'quantity', e.target.value)}
-                    className="w-full px-3 py-1.5 border border-gray-300 rounded text-sm focus:ring-1 focus:ring-black bg-white"
+                    className="w-full px-3 py-1.5 border border-gray-300 rounded text-sm focus:ring-1 focus:ring-[#587a3b] bg-white"
                   />
                 </div>
 

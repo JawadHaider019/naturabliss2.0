@@ -300,7 +300,7 @@ export default function BlogPost() {
                 <div className="absolute top-6 left-6 z-20">
                     <Link
                         to="/blog"
-                        className="inline-flex items-center gap-2 px-4 py-2 bg-black/40 hover:bg-black/70 text-white text-xs font-bold transition-colors border border-white/10"
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/40 hover:bg-black/70 text-white text-xs font-bold transition-colors border border-white/15"
                     >
                         <ArrowLeft className="w-3.5 h-3.5" />
                         <span>Back to Journal</span>
@@ -349,7 +349,7 @@ export default function BlogPost() {
                     </div>
 
                     <h1
-                        className="font-display text-2xl sm:text-3xl md:text-5xl font-extrabold text-white leading-tight"
+                        className="prata-regular text-2xl sm:text-3xl md:text-5xl text-white leading-tight"
                     >
                         {title}
                     </h1>
@@ -365,7 +365,7 @@ export default function BlogPost() {
             </section>
 
             {/* 2. BREADCRUMBS */}
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-2">
+            <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-2">
                 <Breadcrumbs
                     items={[
                         { label: 'Blog', path: '/blog' },
@@ -376,27 +376,27 @@ export default function BlogPost() {
             </div>
 
             {/* 3. E-E-A-T TRUST STRIP */}
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
-                <div className="bg-[#f5f8f2] border border-gray-200 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+            <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-3">
+                <div className="rounded-2xl bg-[#F5F8F2] border border-[#E8EFE2] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
                     {/* Author Info */}
                     <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 bg-[#587a3b] text-white font-bold flex items-center justify-center font-display text-sm shrink-0">
+                        <div className="w-10 h-10 rounded-full bg-[#587a3b] text-white font-bold flex items-center justify-center font-display text-sm shrink-0">
                             {authorInitials}
                         </div>
                         <div>
                             <div className="flex items-center gap-2">
-                                <span className="font-bold text-gray-900 text-xs sm:text-sm">{author}</span>
-                                <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#3b5327] bg-[#e8efe2] px-2 py-0.5">
+                                <span className="font-bold text-[#17220E] text-xs sm:text-sm">{author}</span>
+                                <span className="inline-flex items-center gap-1 rounded-full text-[10px] font-bold text-[#3b5327] bg-[#e8efe2] px-2.5 py-0.5">
                                     <ShieldCheck className="w-3 h-3 text-[#587a3b]" />
                                     Admin
                                 </span>
                             </div>
-                            <span className="text-[11px] text-gray-500 font-light hidden sm:inline">{authorBio}</span>
+                            <span className="text-[11px] text-gray-500 hidden sm:inline">{authorBio}</span>
                         </div>
                     </div>
 
                     {/* Metadata & Actions */}
-                    <div className="flex items-center gap-4 text-xs text-gray-500">
+                    <div className="flex flex-wrap items-center gap-4 text-xs text-gray-500">
                         <span className="flex items-center gap-1">
                             <Calendar className="w-3.5 h-3.5 text-[#587a3b]" />
                             <span>Published: {publishedFormatted}</span>
@@ -410,7 +410,7 @@ export default function BlogPost() {
                         <button
                             type="button"
                             onClick={handleShare}
-                            className="flex items-center gap-1.5 px-3 py-1.5 bg-white border border-gray-200 hover:border-[#587a3b] text-gray-700 hover:text-[#587a3b] font-bold transition-colors ml-2"
+                            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-[#E8EFE2] hover:border-[#587a3b] text-[#17220E] hover:text-[#587a3b] font-semibold transition-colors cursor-pointer"
                         >
                             <Share2 className="w-3.5 h-3.5" />
                             <span>Share</span>
@@ -420,12 +420,12 @@ export default function BlogPost() {
             </div>
 
             {/* 4. MAIN TWO-COLUMN ARTICLE WORKSPACE */}
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12">
+            <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12">
                 {/* Left Column: Sticky Table of Contents & Actions */}
                 <aside className="hidden lg:block lg:col-span-4">
-                    <div className="sticky top-12 space-y-6">
+                    <div className="sticky top-28 space-y-6">
                         {/* Table of Contents Box */}
-                        <div className="bg-[#f5f8f2] border border-gray-200 p-6 space-y-4 shadow-xs">
+                        <div className="rounded-2xl bg-[#F5F8F2] border border-[#E8EFE2] p-6 space-y-4">
                             <div className="flex items-center justify-between border-b border-gray-200 pb-3">
                                 <div className="flex items-center gap-2">
                                     <span className="w-2.5 h-2.5 bg-[#587a3b]" />
@@ -489,8 +489,8 @@ export default function BlogPost() {
                         </div>
 
                         {/* Quick Social Share Card */}
-                        <div className="p-5 bg-white border border-gray-200 space-y-3">
-                            <span className="text-xs font-bold text-gray-800 uppercase tracking-wider block">
+                        <div className="p-5 rounded-2xl bg-white border border-[#E8EFE2] space-y-3">
+                            <span className="text-xs font-bold text-[#17220E] uppercase tracking-wider block">
                                 Share this Holistic Ritual
                             </span>
                             <div className="flex items-center gap-2">
@@ -498,7 +498,7 @@ export default function BlogPost() {
                                     href={`https://wa.me/?text=${encodeURIComponent(title + ' ' + window.location.href)}`}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="flex-1 text-center py-2 bg-[#25D366]/10 text-[#25D366] hover:bg-[#25D366] hover:text-white text-xs font-bold transition-colors"
+                                    className="flex-1 text-center py-2 rounded-xl bg-[#25D366]/10 text-[#25D366] hover:bg-[#25D366] hover:text-white text-xs font-bold transition-colors"
                                 >
                                     WhatsApp
                                 </a>
@@ -506,14 +506,14 @@ export default function BlogPost() {
                                     href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="flex-1 text-center py-2 bg-[#1877F2]/10 text-[#1877F2] hover:bg-[#1877F2] hover:text-white text-xs font-bold transition-colors"
+                                    className="flex-1 text-center py-2 rounded-xl bg-[#1877F2]/10 text-[#1877F2] hover:bg-[#1877F2] hover:text-white text-xs font-bold transition-colors"
                                 >
                                     Facebook
                                 </a>
                                 <button
                                     type="button"
                                     onClick={handleShare}
-                                    className="p-2 border border-gray-200 hover:bg-gray-100 text-gray-600 transition-colors"
+                                    className="p-2 rounded-xl border border-[#E8EFE2] hover:bg-[#F5F8F2] text-gray-600 transition-colors cursor-pointer"
                                     title="Copy Link"
                                 >
                                     <Copy className="w-4 h-4" />
@@ -532,18 +532,18 @@ export default function BlogPost() {
                     />
 
                     {/* Author Bio Card */}
-                    <section className="bg-[#f5f8f2] border border-gray-200 p-6 sm:p-8 flex flex-col sm:flex-row items-center sm:items-start gap-6">
-                        <div className="w-16 h-16 bg-[#587a3b] text-white font-bold flex items-center justify-center font-display text-xl shrink-0 shadow-sm">
+                    <section className="rounded-2xl bg-[#F5F8F2] border border-[#E8EFE2] p-6 sm:p-8 flex flex-col sm:flex-row items-center sm:items-start gap-6">
+                        <div className="w-16 h-16 rounded-full bg-[#587a3b] text-white font-bold flex items-center justify-center font-display text-xl shrink-0 shadow-sm">
                             {authorInitials}
                         </div>
                         <div className="space-y-2 text-center sm:text-left flex-1">
                             <span className="text-[10px] uppercase font-bold tracking-[0.2em] text-[#587a3b] block">
                                 ABOUT THE AUTHOR
                             </span>
-                            <h3 className="font-display font-bold text-gray-900 text-lg">
+                            <h3 className="prata-regular text-[#17220E] text-xl">
                                 {author}
                             </h3>
-                            <p className="text-xs sm:text-sm text-gray-600 leading-relaxed font-light">
+                            <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
                                 {authorBio}
                             </p>
                             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3 pt-2 text-xs font-bold text-[#587a3b]">
@@ -557,14 +557,14 @@ export default function BlogPost() {
                     </section>
 
                     {/* Reader Helpful Feedback Widget */}
-                    <div className="bg-white border border-gray-200 p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div className="rounded-2xl bg-white border border-[#E8EFE2] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
                         <div className="text-center sm:text-left">
-                            <h4 className="font-display font-bold text-sm text-gray-900">Was this guide helpful?</h4>
+                            <h4 className="prata-regular text-base text-[#17220E]">Was this guide helpful?</h4>
                             <p className="text-xs text-gray-500">Your feedback helps us refine our holistic beauty research.</p>
                         </div>
 
                         {helpfulFeedback ? (
-                            <span className="text-[#587a3b] font-bold px-4 py-2 bg-[#f5f8f2] border border-[#587a3b]/20 flex items-center gap-1.5 text-xs">
+                            <span className="rounded-full text-[#3b5327] font-bold px-4 py-2 bg-[#F5F8F2] border border-[#D2DEC5] flex items-center gap-1.5 text-xs">
                                 <Check className="w-4 h-4 text-[#587a3b]" />
                                 <span>Thank you for your feedback!</span>
                             </span>
@@ -573,14 +573,14 @@ export default function BlogPost() {
                                 <button
                                     type="button"
                                     onClick={() => setHelpfulFeedback('yes')}
-                                    className="px-5 py-2 border border-[#587a3b] text-[#587a3b] hover:bg-[#587a3b] hover:text-white font-bold text-xs transition-colors"
+                                    className="px-5 py-2 rounded-xl border border-[#587a3b] text-[#587a3b] hover:bg-[#587a3b] hover:text-white font-bold text-xs transition-colors cursor-pointer"
                                 >
                                     Yes, helpful
                                 </button>
                                 <button
                                     type="button"
                                     onClick={() => setHelpfulFeedback('no')}
-                                    className="px-5 py-2 border border-gray-300 text-gray-600 hover:bg-gray-100 font-bold text-xs transition-colors"
+                                    className="px-5 py-2 rounded-xl border border-[#E8EFE2] text-gray-600 hover:bg-[#F5F8F2] font-bold text-xs transition-colors cursor-pointer"
                                 >
                                     Not really
                                 </button>
@@ -592,13 +592,13 @@ export default function BlogPost() {
 
             {/* 5. RELATED ARTICLES SECTION */}
             {relatedBlogs.length > 0 && (
-                <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 border-t border-gray-200 space-y-6">
+                <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-12 border-t border-[#E8EFE2] space-y-6">
                     <div className="flex items-center justify-between">
                         <div>
                             <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#587a3b] block">
                                 FURTHER READING
                             </span>
-                            <h3 className="font-display text-xl sm:text-2xl font-bold text-gray-900 mt-1">
+                            <h3 className="prata-regular text-xl sm:text-2xl text-[#17220E] mt-1">
                                 Related Holistic Guides
                             </h3>
                         </div>
@@ -619,9 +619,9 @@ export default function BlogPost() {
                                 <Link
                                     key={rel._id || rIdx}
                                     to={`/blog/${relSlug}`}
-                                    className="group bg-white border border-gray-200 hover:border-[#587a3b]/40 shadow-xs hover:shadow-lg transition-all flex flex-col overflow-hidden"
+                                    className="group bg-white rounded-2xl border border-[#E8EFE2] hover:border-[#587a3b] hover:shadow-md transition-all flex flex-col overflow-hidden"
                                 >
-                                    <div className="aspect-[16/10] bg-gray-100 overflow-hidden relative">
+                                    <div className="aspect-[16/10] bg-[#F5F8F2] overflow-hidden relative">
                                         <img
                                             src={rel.imageUrl || 'https://images.unsplash.com/photo-1608248597359-58348259e86c?auto=format&fit=crop&w=800&q=80'}
                                             alt={rel.title}
@@ -629,7 +629,7 @@ export default function BlogPost() {
                                             decoding="async"
                                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                         />
-                                        <span className="absolute top-2.5 left-2.5 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-white/90 text-[#3b5327]">
+                                        <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/95 text-[#3b5327] border border-[#E8EFE2]">
                                             {relCat}
                                         </span>
                                     </div>
@@ -639,7 +639,7 @@ export default function BlogPost() {
                                                 <Clock className="w-3 h-3" />
                                                 <span>{rel.readTime || 3} Min Read</span>
                                             </div>
-                                            <h4 className="font-display font-bold text-sm text-gray-900 group-hover:text-[#587a3b] transition-colors line-clamp-2">
+                                            <h4 className="prata-regular text-base text-[#17220E] group-hover:text-[#587a3b] transition-colors line-clamp-2">
                                                 {rel.title}
                                             </h4>
                                             {rel.excerpt && (

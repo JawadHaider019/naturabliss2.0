@@ -1,4 +1,5 @@
 import { useContext, useState, useEffect, useMemo, useRef } from "react";
+import { Link } from "react-router-dom";
 import { ShopContext } from "../context/ShopContext";
 import Title from './Title';
 import ProductItem from "./ProductItem";
@@ -44,28 +45,28 @@ const LatestCollection = () => {
     setLatestProducts(processedProducts);
   }, [processedProducts]);
 
-  // Custom Next Arrow Component - Hide on mobile
+  // Custom Next Arrow Component - Vince Care circular style in Natura Bliss olive
   const NextArrow = ({ onClick }) => {
     return (
       <button
-        className="absolute right-2 top-1/2 z-10 -translate-y-1/2 bg-[#587a3b]/90 hover:bg-[#587a3b] text-white rounded-full w-8 h-8 md:w-10 md:h-10 flex items-center justify-center shadow-lg transition-all duration-300 hover:scale-110 border border-white/20 hidden sm:flex"
+        className="absolute right-0 sm:right-1 top-1/2 z-10 -translate-y-1/2 bg-white hover:bg-[#587a3b] text-[#3b5327] hover:text-white rounded-full w-9 h-9 md:w-10 md:h-10 flex items-center justify-center shadow-md transition-all duration-200 border border-[#D2DEC5] hidden sm:flex cursor-pointer"
         onClick={onClick}
         aria-label="Next products"
       >
-        <FaChevronRight size={14} className="md:w-4 md:h-4" />
+        <FaChevronRight size={13} />
       </button>
     );
   };
 
-  // Custom Previous Arrow Component - Hide on mobile
+  // Custom Previous Arrow Component - Vince Care circular style in Natura Bliss olive
   const PrevArrow = ({ onClick }) => {
     return (
       <button
-        className="absolute left-2 top-1/2 z-10 -translate-y-1/2 bg-[#587a3b]/90 hover:bg-[#587a3b] text-white rounded-full w-8 h-8 md:w-10 md:h-10 flex items-center justify-center shadow-lg transition-all duration-300 hover:scale-110 border border-white/20 hidden sm:flex"
+        className="absolute left-0 sm:left-1 top-1/2 z-10 -translate-y-1/2 bg-white hover:bg-[#587a3b] text-[#3b5327] hover:text-white rounded-full w-9 h-9 md:w-10 md:h-10 flex items-center justify-center shadow-md transition-all duration-200 border border-[#D2DEC5] hidden sm:flex cursor-pointer"
         onClick={onClick}
         aria-label="Previous products"
       >
-        <FaChevronLeft size={14} className="md:w-4 md:h-4" />
+        <FaChevronLeft size={13} />
       </button>
     );
   };
@@ -75,8 +76,8 @@ const LatestCollection = () => {
     const count = latestProducts.length;
     if (count === 1) return "grid-cols-1 max-w-sm mx-auto";
     if (count === 2) return "grid-cols-1 sm:grid-cols-2 max-w-2xl mx-auto";
-    if (count === 3) return "grid-cols-1 sm:grid-cols-2 md:grid-cols-3 max-w-4xl mx-auto";
-    return "grid-cols-2 sm:grid-cols-2 md:grid-cols-4 max-w-6xl mx-auto";
+    if (count === 3) return "grid-cols-2 sm:grid-cols-3 max-w-4xl mx-auto";
+    return "grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 max-w-6xl mx-auto";
   };
 
   // Enhanced Slick Slider settings with max 4 products
@@ -120,7 +121,19 @@ const LatestCollection = () => {
         }
       },
       {
+        // Tablets (641px to 768px): 3 across, not 2. Slick breakpoints are max-width.
         breakpoint: 768,
+        settings: {
+          slidesToShow: Math.min(3, latestProducts.length),
+          slidesToScroll: 1,
+          infinite: latestProducts.length > 3,
+          autoplay: latestProducts.length > 3,
+          dots: true
+        }
+      },
+      {
+        // Large phones: 3 cards would be too narrow to read, so drop back to 2 at Tailwind's sm.
+        breakpoint: 640,
         settings: {
           slidesToShow: Math.min(2, latestProducts.length),
           slidesToScroll: 1,
@@ -161,11 +174,13 @@ const LatestCollection = () => {
 
   // Determine if we should show slider based on current screen size logic
   const shouldShowSlider = () => {
-    if (typeof window !== 'undefined' && window.innerWidth < 768) {
-      return latestProducts.length > 2; // Changed from > 1 to > 2
+    // Slide only when there are more products than the row can show at that width,
+    // so the counts here must track the grid/slider columns above: 2, then 3, then 4.
+    if (typeof window !== 'undefined' && window.innerWidth < 640) {
+      return latestProducts.length > 2;
     }
     if (typeof window !== 'undefined' && window.innerWidth < 1024) {
-      return latestProducts.length > 2;
+      return latestProducts.length > 3;
     }
     return latestProducts.length > 4;
   };
@@ -216,12 +231,15 @@ const LatestCollection = () => {
   }
 
   return (
-    <div className="my-16 md:my-24">
-      <div className="py-2 text-center text-2xl md:text-3xl">
+    <div className="my-12 md:my-14 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="flex items-center justify-between pb-3 mb-5">
         <Title text1={'LATEST'} text2={'COLLECTIONS'} />
-        <p className="text-[14px] md:text-[16px] text-gray-600 font-light px-4 max-w-2xl mx-auto">
-          Experience the Beauty of Nature with Natura Bliss's Newest Organic Skincare Collection
-        </p>
+        <Link
+          to="/collection"
+          className="text-xs sm:text-sm font-medium text-[#3b5327] underline underline-offset-4 hover:text-[#587a3b] flex-shrink-0 ml-4"
+        >
+          View All
+        </Link>
       </div>
 
       {latestProducts.length === 0 ? (
@@ -233,7 +251,7 @@ const LatestCollection = () => {
           <Slider ref={sliderRef} {...sliderSettings}>
             {latestProducts.map((item) => (
               <div key={item._id} className="px-1 sm:px-2">
-                <div className="mx-1 h-full">
+                <div className="mx-0.5 sm:mx-1.5 h-full">
                   <div className="h-full flex">
                     <ProductItem
                       id={item._id}
@@ -318,13 +336,13 @@ const LatestCollection = () => {
             width: 16px !important;
             border-radius: 9999px !important;
           }
-          /* Ensure proper spacing for 2 items on mobile */
-          @media (max-width: 480px) {
+          /* Tight, balanced spacing for 2 items on mobile */
+          @media (max-width: 640px) {
             .latest-collection-slider .slick-slide {
-              padding: 0 8px;
+              padding: 0 2px;
             }
             .latest-collection-slider .slick-list {
-              margin: 0 -8px;
+              margin: 0 -2px;
             }
           }
         `}

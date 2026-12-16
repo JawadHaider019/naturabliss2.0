@@ -1171,7 +1171,7 @@ const handleSaveBusiness = async () => {
         <div className="text-gray-600 mb-4">{error}</div>
         <button 
           onClick={() => setError(null)}
-          className="bg-black text-white px-4 py-2 rounded"
+          className="bg-[#587a3b] text-white px-4 py-2 rounded"
         >
           Try Again
         </button>
@@ -1182,7 +1182,7 @@ const handleSaveBusiness = async () => {
   if ((loadingSettings || loadingBusiness) && !loadingTimeout) {
     return (
       <div className="p-6 text-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-black mx-auto mb-4"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#587a3b] mx-auto mb-4"></div>
         <div>⏳ Loading settings...</div>
         <div className="text-sm text-gray-500 mt-2">
           Settings: {loadingSettings ? 'Loading...' : 'Loaded'} | 
@@ -1216,15 +1216,15 @@ const handleSaveBusiness = async () => {
   const currentTab = tabs.find((tab) => tab.id === activeTab);
 
   return (
-    <div className="min-h-screen bg-gray-100">
-      <div className="max-w-8xl mx-auto p-2">
-        <div className="bg-white rounded-2xl shadow-xl flex flex-col md:flex-row overflow-hidden">
+    <div className="w-full">
+      <div className="w-full">
+        <div className="bg-white rounded-2xl shadow-xs border border-[#E8EFE2] flex flex-col md:flex-row overflow-hidden">
           {/* Sidebar */}
-          <aside className="w-full md:w-80 border-b md:border-b-0 md:border-r border-gray-200 bg-white p-6">
+          <aside className="w-full md:w-80 border-b md:border-b-0 md:border-r border-[#E8EFE2] bg-[#F5F8F2]/40 p-5 sm:p-6">
             <div className="sticky top-6">
               <div className="flex items-center gap-3 mb-6">
-                <FontAwesomeIcon icon={faUserCog} className="text-2xl text-black" />
-                <h1 className="text-2xl font-bold">Settings</h1>
+                <FontAwesomeIcon icon={faUserCog} className="text-xl text-[#587a3b]" />
+                <h2 className="prata-regular text-2xl text-[#17220E]">Settings</h2>
               </div>
               
               <nav className="space-y-2">
@@ -1234,10 +1234,10 @@ const handleSaveBusiness = async () => {
                     <button
                       key={tab.id}
                       onClick={() => setActiveTab(tab.id)}
-                      className={`w-full flex items-center gap-4 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 group ${
+                      className={`w-full flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 group cursor-pointer ${
                         isActive
-                          ? "bg-black text-white border"
-                          : "text-gray-700 hover:bg-gray-50 text-black border border-gray-300"
+                          ? "bg-[#587a3b] text-white border border-[#587a3b] shadow-xs"
+                          : "bg-white text-[#17220E] hover:border-[#587a3b] border border-[#E8EFE2]"
                       }`}
                     >
                       <FontAwesomeIcon icon={tab.icon} className="text-lg" />
@@ -1350,7 +1350,7 @@ const handleSaveBusiness = async () => {
       {/* ✅ ADDED: Global Delete Confirmation Modal */}
       {showDeleteModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-xl p-6 w-full max-w-md">
+          <div className="bg-white rounded-2xl p-6 w-full max-w-md">
             <div className="flex items-center gap-3 mb-4">
               <div className="bg-red-100 p-3 rounded-full">
                 <FontAwesomeIcon icon={faExclamationTriangle} className="text-red-600 text-xl" />
@@ -1399,7 +1399,7 @@ const GeneralSettingsContent = ({
 }) => {
   return (
     <div className="space-y-6">
-      <div className="bg-white rounded-xl p-6 border border-gray-200">
+      <div className="bg-white rounded-2xl p-6 border border-gray-200">
         <h3 className="text-lg font-semibold text-gray-900 mb-4">
           Admin Information
         </h3>
@@ -1413,7 +1413,7 @@ const GeneralSettingsContent = ({
               name="email"
               value={settings.email}
               onChange={handleChange}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-black"
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#587a3b]"
             />
           </div>
           <div className="relative">
@@ -1438,7 +1438,7 @@ const GeneralSettingsContent = ({
           <button
             onClick={handleChangeEmail}
             disabled={changingEmail}
-            className="bg-black text-white px-6 py-2 rounded-lg disabled:opacity-70"
+            className="bg-[#587a3b] text-white px-6 py-2 rounded-lg disabled:opacity-70"
           >
             {changingEmail ? "Updating..." : "Change Email"}
           </button>
@@ -1449,7 +1449,7 @@ const GeneralSettingsContent = ({
         <button
           onClick={handleSave}
           disabled={saving}
-          className="flex items-center gap-2 bg-black text-white px-6 py-3 rounded-lg disabled:opacity-70"
+          className="flex items-center gap-2 bg-[#587a3b] text-white px-6 py-3 rounded-lg disabled:opacity-70"
         >
           <FontAwesomeIcon icon={faSave} />
           {saving ? "Saving..." : "Save Changes"}
@@ -1543,7 +1543,7 @@ const BusinessDetailsContent = ({
   return (
     <div className="space-y-4 sm:space-y-6">
       {/* Logo Upload Section - Responsive */}
-      <div className="bg-white rounded-xl p-4 sm:p-6 border border-gray-200">
+      <div className="bg-white rounded-2xl p-4 sm:p-6 border border-gray-200">
         <h3 className="text-lg font-semibold text-gray-900 mb-4">
           Brand Logos
         </h3>
@@ -1598,7 +1598,7 @@ const BusinessDetailsContent = ({
                 />
                 <label
                   htmlFor={`${logo.type}-upload`}
-                  className="cursor-pointer bg-black text-white px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm hover:bg-gray-800 transition-colors inline-block"
+                  className="cursor-pointer bg-[#587a3b] text-white px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm hover:bg-gray-800 transition-colors inline-block"
                 >
                   <FontAwesomeIcon icon={faUpload} className="mr-1 sm:mr-2" />
                   {showLogo ? 'Change' : 'Upload'}
@@ -1619,7 +1619,7 @@ const BusinessDetailsContent = ({
       </div>
 
       {/* Company Information - Responsive */}
-      <div className="bg-white rounded-xl p-4 sm:p-6 border border-gray-200">
+      <div className="bg-white rounded-2xl p-4 sm:p-6 border border-gray-200">
         <h3 className="text-lg font-semibold text-gray-900 mb-4">
           Company Information
         </h3>
@@ -1633,7 +1633,7 @@ const BusinessDetailsContent = ({
               name="company.name"
               value={safeBusinessDetails.company.name}
               onChange={handleBusinessChange}
-              className="w-full px-3 sm:px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-black text-sm sm:text-base"
+              className="w-full px-3 sm:px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#587a3b] text-sm sm:text-base"
               required
             />
           </div>
@@ -1646,7 +1646,7 @@ const BusinessDetailsContent = ({
               name="company.tagline"
               value={safeBusinessDetails.company.tagline}
               onChange={handleBusinessChange}
-              className="w-full px-3 sm:px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-black text-sm sm:text-base"
+              className="w-full px-3 sm:px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#587a3b] text-sm sm:text-base"
             />
           </div>
           <div className="md:col-span-2">
@@ -1658,7 +1658,7 @@ const BusinessDetailsContent = ({
               value={safeBusinessDetails.company.description}
               onChange={handleBusinessChange}
               rows={3}
-              className="w-full px-3 sm:px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-black text-sm sm:text-base"
+              className="w-full px-3 sm:px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#587a3b] text-sm sm:text-base"
               required
             />
           </div>
@@ -1666,7 +1666,7 @@ const BusinessDetailsContent = ({
       </div>
 
       {/* Contact Information - Responsive */}
-      <div className="bg-white rounded-xl p-4 sm:p-6 border border-gray-200">
+      <div className="bg-white rounded-2xl p-4 sm:p-6 border border-gray-200">
         <h3 className="text-lg font-semibold text-gray-900 mb-4">
           Contact Information
         </h3>
@@ -1680,7 +1680,7 @@ const BusinessDetailsContent = ({
               name="contact.customerSupport.email"
               value={safeBusinessDetails.contact.customerSupport.email || ""}
               onChange={handleBusinessChange}
-              className="w-full px-3 sm:px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-black text-sm sm:text-base"
+              className="w-full px-3 sm:px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#587a3b] text-sm sm:text-base"
               required
               placeholder="codewithjerry0o0@gmail.com"
             />
@@ -1694,7 +1694,7 @@ const BusinessDetailsContent = ({
               name="contact.customerSupport.phone"
               value={safeBusinessDetails.contact.customerSupport.phone || ""}
               onChange={handleBusinessChange}
-              className="w-full px-3 sm:px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-black text-sm sm:text-base"
+              className="w-full px-3 sm:px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#587a3b] text-sm sm:text-base"
               required
               placeholder="+92-317 5546007"
             />
@@ -1708,7 +1708,7 @@ const BusinessDetailsContent = ({
               name="contact.customerSupport.hours"
               value={safeBusinessDetails.contact.customerSupport.hours || ""}
               onChange={handleBusinessChange}
-              className="w-full px-3 sm:px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-black text-sm sm:text-base"
+              className="w-full px-3 sm:px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#587a3b] text-sm sm:text-base"
               placeholder="e.g., 24/7 or 9:00 AM - 6:00 PM"
             />
           </div>
@@ -1716,7 +1716,7 @@ const BusinessDetailsContent = ({
       </div>
 
       {/* Location Information - Responsive */}
-      <div className="bg-white rounded-xl p-4 sm:p-6 border border-gray-200">
+      <div className="bg-white rounded-2xl p-4 sm:p-6 border border-gray-200">
         <h3 className="text-lg font-semibold text-gray-900 mb-4">
           <FontAwesomeIcon icon={faMapMarkerAlt} className="mr-2 text-gray-500" />
           Address
@@ -1730,7 +1730,7 @@ const BusinessDetailsContent = ({
             value={safeBusinessDetails.location.displayAddress}
             onChange={handleBusinessChange}
             rows={2}
-            className="w-full px-3 sm:px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-black text-sm sm:text-base"
+            className="w-full px-3 sm:px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#587a3b] text-sm sm:text-base"
             required
           />
         </div>
@@ -1743,14 +1743,14 @@ const BusinessDetailsContent = ({
             name="location.googleMapsLink"
             value={safeBusinessDetails.location.googleMapsLink}
             onChange={handleBusinessChange}
-            className="w-full px-3 sm:px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-black text-sm sm:text-base"
+            className="w-full px-3 sm:px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#587a3b] text-sm sm:text-base"
             placeholder="https://maps.google.com/?q=your+address"
           />
         </div>
       </div>
 
       {/* Social Media - Responsive */}
-      <div className="bg-white rounded-xl p-4 sm:p-6 border border-gray-200">
+      <div className="bg-white rounded-2xl p-4 sm:p-6 border border-gray-200">
         <h3 className="text-lg font-semibold text-gray-900 mb-4">
           Social Media Links
         </h3>
@@ -1770,7 +1770,7 @@ const BusinessDetailsContent = ({
                 name={social.name}
                 value={safeBusinessDetails.socialMedia[social.name]}
                 onChange={handleSocialMediaChange}
-                className="w-full px-3 sm:px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-black text-sm sm:text-base"
+                className="w-full px-3 sm:px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#587a3b] text-sm sm:text-base"
                 placeholder={`https://${social.name.toLowerCase()}.com/yourpage`}
               />
             </div>
@@ -1779,7 +1779,7 @@ const BusinessDetailsContent = ({
       </div>
 
       {/* Store Management Section - Responsive */}
-      <div className="bg-white rounded-xl p-4 sm:p-6 border border-gray-200">
+      <div className="bg-white rounded-2xl p-4 sm:p-6 border border-gray-200">
         <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 mb-6">
           <h3 className="text-lg font-semibold text-gray-900">
             <FontAwesomeIcon icon={faStore} className="mr-2 text-gray-500" />
@@ -1791,7 +1791,7 @@ const BusinessDetailsContent = ({
               resetStoreForm();
               setShowStoreForm(true);
             }}
-            className="flex items-center justify-center gap-2 bg-black text-white px-4 py-2 rounded-lg hover:bg-gray-800 transition-colors w-full sm:w-auto"
+            className="flex items-center justify-center gap-2 bg-[#587a3b] text-white px-4 py-2 rounded-lg hover:bg-gray-800 transition-colors w-full sm:w-auto"
           >
             <FontAwesomeIcon icon={faPlus} />
             Add Store
@@ -1801,7 +1801,7 @@ const BusinessDetailsContent = ({
         {/* Store Form Modal - Responsive */}
         {showStoreForm && (
           <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-2 sm:p-4">
-            <div className="bg-white rounded-xl p-4 sm:p-6 w-full max-w-2xl max-h-[95vh] overflow-y-auto">
+            <div className="bg-white rounded-2xl p-4 sm:p-6 w-full max-w-2xl max-h-[95vh] overflow-y-auto">
               <div className="flex justify-between items-center mb-4">
                 <h3 className="text-lg sm:text-xl font-semibold">
                   {editingStore ? 'Edit Store' : 'Add New Store'}
@@ -1829,7 +1829,7 @@ const BusinessDetailsContent = ({
                       name="storeName"
                       value={newStore.storeName}
                       onChange={handleNewStoreChange}
-                      className="w-full px-3 sm:px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-black text-sm sm:text-base"
+                      className="w-full px-3 sm:px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#587a3b] text-sm sm:text-base"
                       required
                       placeholder="Enter store name"
                     />
@@ -1843,7 +1843,7 @@ const BusinessDetailsContent = ({
                       name="storeType"
                       value={newStore.storeType}
                       onChange={handleNewStoreChange}
-                      className="w-full px-3 sm:px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-black text-sm sm:text-base"
+                      className="w-full px-3 sm:px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#587a3b] text-sm sm:text-base"
                     >
                       <option value="warehouse">Warehouse</option>
                       <option value="retail">Retail Store</option>
@@ -1860,7 +1860,7 @@ const BusinessDetailsContent = ({
                       name="location.displayName"
                       value={newStore.location.displayName}
                       onChange={handleNewStoreChange}
-                      className="w-full px-3 sm:px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-black text-sm sm:text-base"
+                      className="w-full px-3 sm:px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#587a3b] text-sm sm:text-base"
                       required
                       placeholder="Enter display name for the store"
                     />
@@ -1878,7 +1878,7 @@ const BusinessDetailsContent = ({
                       name="contact.phone"
                       value={newStore.contact.phone}
                       onChange={handleNewStoreChange}
-                      className="w-full px-3 sm:px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-black text-sm sm:text-base"
+                      className="w-full px-3 sm:px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#587a3b] text-sm sm:text-base"
                       placeholder="Store phone number"
                       required
                     />
@@ -1892,7 +1892,7 @@ const BusinessDetailsContent = ({
                       name="contact.manager"
                       value={newStore.contact.manager}
                       onChange={handleNewStoreChange}
-                      className="w-full px-3 sm:px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-black text-sm sm:text-base"
+                      className="w-full px-3 sm:px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#587a3b] text-sm sm:text-base"
                       placeholder="Store manager name"
                     />
                   </div>
@@ -1911,7 +1911,7 @@ const BusinessDetailsContent = ({
                         name="location.address.street"
                         value={newStore.location.address.street}
                         onChange={handleNewStoreChange}
-                        className="w-full px-3 sm:px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-black text-sm sm:text-base"
+                        className="w-full px-3 sm:px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#587a3b] text-sm sm:text-base"
                         required
                         placeholder="Enter street address"
                       />
@@ -1926,7 +1926,7 @@ const BusinessDetailsContent = ({
                           name="location.address.city"
                           value={newStore.location.address.city}
                           onChange={handleNewStoreChange}
-                          className="w-full px-3 sm:px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-black text-sm sm:text-base"
+                          className="w-full px-3 sm:px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#587a3b] text-sm sm:text-base"
                           required
                           placeholder="City"
                         />
@@ -1940,7 +1940,7 @@ const BusinessDetailsContent = ({
                           name="location.address.state"
                           value={newStore.location.address.state}
                           onChange={handleNewStoreChange}
-                          className="w-full px-3 sm:px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-black text-sm sm:text-base"
+                          className="w-full px-3 sm:px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#587a3b] text-sm sm:text-base"
                           required
                           placeholder="State"
                         />
@@ -1954,7 +1954,7 @@ const BusinessDetailsContent = ({
                           name="location.address.zipCode"
                           value={newStore.location.address.zipCode}
                           onChange={handleNewStoreChange}
-                          className="w-full px-3 sm:px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-black text-sm sm:text-base"
+                          className="w-full px-3 sm:px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#587a3b] text-sm sm:text-base"
                           required
                           placeholder="Zip Code"
                         />
@@ -1969,7 +1969,7 @@ const BusinessDetailsContent = ({
                         name="location.googleMapsLink"
                         value={newStore.location.googleMapsLink}
                         onChange={handleNewStoreChange}
-                        className="w-full px-3 sm:px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-black text-sm sm:text-base"
+                        className="w-full px-3 sm:px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#587a3b] text-sm sm:text-base"
                         placeholder="https://maps.google.com/?q=your+address"
                       />
                     </div>
@@ -2066,7 +2066,7 @@ const BusinessDetailsContent = ({
                 <div className="flex flex-col sm:flex-row gap-3 pt-4">
                   <button
                     onClick={editingStore ? handleUpdateStore : handleAddStore}
-                    className="flex-1 bg-black text-white px-4 py-2 rounded-lg hover:bg-gray-800 transition-colors text-sm sm:text-base"
+                    className="flex-1 bg-[#587a3b] text-white px-4 py-2 rounded-lg hover:bg-gray-800 transition-colors text-sm sm:text-base"
                   >
                     {editingStore ? 'Update Store' : 'Add Store'}
                   </button>
@@ -2089,7 +2089,7 @@ const BusinessDetailsContent = ({
         {safeBusinessDetails.multiStore.stores.length > 0 ? (
           <div className="space-y-3 sm:space-y-4">
             {safeBusinessDetails.multiStore.stores.map((store) => (
-              <div key={store.storeId} className="border border-gray-200 rounded-lg p-3 sm:p-4 hover:shadow-md transition-shadow">
+              <div key={store.storeId} className="border border-[#E8EFE2] rounded-2xl p-3 sm:p-4 hover:shadow-md transition-shadow">
                 <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-3">
                   <div className="flex-1">
                     <div className="flex flex-wrap items-center gap-2 mb-2">
@@ -2196,7 +2196,7 @@ const BusinessDetailsContent = ({
         <button
           onClick={handleSaveBusiness}
           disabled={savingBusiness}
-          className="flex items-center justify-center gap-2 bg-black text-white px-4 sm:px-6 py-2 sm:py-3 rounded-lg disabled:opacity-70 w-full sm:w-auto text-sm sm:text-base"
+          className="flex items-center justify-center gap-2 bg-[#587a3b] text-white px-4 sm:px-6 py-2 sm:py-3 rounded-lg disabled:opacity-70 w-full sm:w-auto text-sm sm:text-base"
         >
           <FontAwesomeIcon icon={faSave} />
           {savingBusiness ? "Saving..." : "Save Business Details"}
@@ -2216,7 +2216,7 @@ const SecurityContent = ({
 }) => {
   return (
     <div className="space-y-6">
-      <div className="bg-white rounded-xl p-6 border border-gray-200">
+      <div className="bg-white rounded-2xl p-6 border border-gray-200">
         <h3 className="text-lg font-semibold text-gray-900 mb-4">
           Change Password
         </h3>

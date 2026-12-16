@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from "react";
-import { NavLink, Link } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { NavLink, Link, useLocation } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faCog,
@@ -10,291 +10,265 @@ import {
   faTimes,
   faLayerGroup,
   faStore,
-  faTicketAlt
+  faTicketAlt,
+  faChartLine,
+  faSignOutAlt,
+  faExternalLinkAlt,
+  faLeaf,
+  faFolder,
+  faBookOpen,
+  faImages,
+  faComment,
+  faReply,
+  faUsers,
+  faSlidersH,
 } from "@fortawesome/free-solid-svg-icons";
 import axios from "axios";
 import { backendUrl } from "../App";
-import { assets } from "../assets/assets"; // Import your assets
+import { assets } from "../assets/assets";
+import { useAuth } from "../context/AuthContext";
+
+const navGroups = [
+  {
+    label: "Overview",
+    items: [
+      { to: "/", label: "Dashboard", icon: faChartLine, end: true },
+    ],
+  },
+  {
+    label: "Catalog & Sales",
+    items: [
+      { to: "/orders", label: "Orders", icon: faShoppingCart },
+      { to: "/list", label: "Products & Deals", icon: faList },
+      { to: "/add", label: "Add Product", icon: faPlus },
+      { to: "/coupons", label: "Coupons", icon: faTicketAlt },
+    ],
+  },
+  {
+    label: "Storefront",
+    items: [
+      { to: "/categories", label: "Categories", icon: faFolder },
+      { to: "/blogs", label: "Blogs", icon: faBookOpen },
+      { to: "/banners", label: "Banners", icon: faImages },
+      { to: "/testimonials", label: "Testimonials", icon: faComment },
+      { to: "/comments", label: "Comments", icon: faReply },
+      { to: "/teams", label: "Teams", icon: faUsers },
+      { to: "/other", label: "Other", icon: faSlidersH },
+    ],
+  },
+  {
+    label: "System",
+    items: [
+      { to: "/settings", label: "Settings", icon: faCog },
+    ],
+  },
+];
+
+const routeTitles = {
+  "/": "Dashboard Overview",
+  "/orders": "Orders Management",
+  "/list": "Products & Deals",
+  "/add": "Add New Product",
+  "/coupons": "Promo Codes & Coupons",
+  "/categories": "Categories & Deal Types",
+  "/blogs": "Blogs & Articles",
+  "/banners": "Hero & Promo Banners",
+  "/testimonials": "Testimonials",
+  "/comments": "Customer Comments",
+  "/teams": "Team Members",
+  "/other": "Delivery & Other Settings",
+  "/settings": "Store Settings",
+};
 
 const Navbar = () => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [adminLogo, setAdminLogo] = useState("");
   const [loading, setLoading] = useState(true);
+  const { user, logout } = useAuth();
+  const location = useLocation();
 
-  // Fetch admin logo from backend
   useEffect(() => {
     const fetchAdminLogo = async () => {
       try {
-        console.log('🔄 Fetching admin logo for navbar...');
         const response = await axios.get(`${backendUrl}/api/business-details`);
-        
-        if (response.data.success && response.data.data?.logos?.admin?.url) {
-          setAdminLogo(response.data.data.logos.admin.url);
-          console.log('✅ Admin logo loaded for navbar:', response.data.data.logos.admin.url);
+        const logoUrl = response.data.data?.logos?.website?.url || response.data.data?.logos?.admin?.url;
+        if (response.data.success && logoUrl) {
+          setAdminLogo(logoUrl);
         } else {
-          console.log('ℹ️ No admin logo found, will use asset logo');
-          setAdminLogo(""); // This will trigger the asset logo fallback
+          setAdminLogo("");
         }
-      } catch (error) {
-        console.error('❌ Error fetching admin logo:', error);
-        setAdminLogo(""); // This will trigger the asset logo fallback
+      } catch {
+        setAdminLogo("");
       } finally {
         setLoading(false);
       }
     };
-
-    fetchAdminLogo();
+    if (backendUrl) fetchAdminLogo();
+    else setLoading(false);
   }, []);
 
-  // Logo display component
-  const LogoDisplay = ({ isMobile = false }) => {
+  // Close drawer on route change
+  useEffect(() => {
+    setIsMobileOpen(false);
+  }, [location.pathname]);
+
+  const currentTitle = routeTitles[location.pathname] || "Admin Panel";
+
+  const LogoDisplay = () => {
     if (loading) {
       return (
-        <div className={`animate-pulse bg-gray-300 rounded flex items-center justify-center ${isMobile ? 'w-20 h-8' : 'w-32 h-10'}`}>
-          <FontAwesomeIcon icon={faStore} className="text-gray-400 text-sm" />
+        <div className="w-28 h-9 animate-pulse bg-white/10 rounded-lg flex items-center justify-center">
+          <FontAwesomeIcon icon={faStore} className="text-white/40 text-sm" />
         </div>
       );
     }
-
-    // If we have a backend admin logo, use it
-    if (adminLogo) {
-      return (
-        <img 
-          src={adminLogo} 
-          alt="Admin Logo" 
-          className={isMobile ? "w-20 h-auto object-contain" : "w-32 h-auto object-contain"}
-          onError={(e) => {
-            console.error('❌ Failed to load admin logo from backend, using asset logo');
-            // If backend logo fails to load, show asset logo instead
-            e.target.style.display = 'none';
-            // The parent component will show the asset logo as fallback
-          }}
-        />
-      );
-    }
-
-    // Fallback to your original asset logo when no backend logo is available
+    const displaySrc = adminLogo || assets.logo;
     return (
       <img
-        src={assets.logo}
-        alt="Logo"
-        className={isMobile ? "w-20 h-auto object-contain" : "w-32 h-auto object-contain"}
+        src={displaySrc}
+        alt="Natura Bliss"
+        className="h-11 w-auto max-w-[160px] object-contain brightness-0 invert"
+        onError={(e) => {
+          e.currentTarget.src = assets.logo;
+        }}
       />
     );
   };
 
-  return (
-    <>
-      {/* Mobile Header with Logo + Settings + Hamburger */}
-      <div className="md:hidden fixed top-0 left-0 right-0 bg-white border-b border-gray-200 z-50 p-3 shadow-sm">
-        <div className="flex justify-between items-center">
-          {/* Logo links to dashboard */}
-          <Link to="/" className="p-1">
-            <LogoDisplay isMobile={true} />
-          </Link>
-
-          <div className="flex items-center gap-4">
-            {/* Settings (Mobile) */}
-            <Link to="/settings" className="p-2">
-              <FontAwesomeIcon
-                icon={faCog}
-                className="text-gray-600 text-xl hover:text-black transition"
-              />
-            </Link>
-
-            {/* Hamburger Menu */}
-            <button
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="p-2 rounded-md hover:bg-gray-50 transition-colors"
-              aria-label="Toggle menu"
-            >
-              <FontAwesomeIcon
-                icon={isMenuOpen ? faTimes : faBars}
-                className="text-gray-700 text-xl"
-              />
-            </button>
-          </div>
-        </div>
+  const SidebarContent = () => (
+    <div className="flex flex-col h-full bg-[#17220E] text-white select-none">
+      {/* Brand Header */}
+      <div className="h-16 px-5 flex items-center justify-between border-b border-white/10 flex-shrink-0">
+        <Link to="/" className="flex items-center gap-2.5 min-w-0">
+          <LogoDisplay />
+        </Link>
+        <button
+          type="button"
+          onClick={() => setIsMobileOpen(false)}
+          className="lg:hidden p-2 rounded-lg text-white/70 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+          aria-label="Close sidebar"
+        >
+          <FontAwesomeIcon icon={faTimes} />
+        </button>
       </div>
 
-      {/* Mobile Dropdown Menu */}
-      {isMenuOpen && (
-        <div className="md:hidden fixed top-14 left-0 right-0 bg-white border-b border-gray-200 z-40 shadow-lg animate-slideDown">
-          <div className="flex flex-col p-4 space-y-2">
-            <NavLink
-              to="/content-management"
-              className={({ isActive }) =>
-                `flex items-center gap-3 px-4 py-3 rounded-lg transition-all ${
-                  isActive
-                    ? "text-black border-l-4 border-black"
-                    : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
-                }`
-              }
-              onClick={() => setIsMenuOpen(false)}
-            >
-              <FontAwesomeIcon icon={faLayerGroup} />
-              <span className="font-medium">Content Management</span>
-            </NavLink>
-
-            <NavLink
-              to="/add"
-              className={({ isActive }) =>
-                `flex items-center gap-3 px-4 py-3 rounded-lg transition-all ${
-                  isActive
-                    ? "text-black border-l-4 border-black"
-                    : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
-                }`
-              }
-              onClick={() => setIsMenuOpen(false)}
-            >
-              <FontAwesomeIcon icon={faPlus} />
-              <span className="font-medium">Add Items</span>
-            </NavLink>
-
-            <NavLink
-              to="/list"
-              className={({ isActive }) =>
-                `flex items-center gap-3 px-4 py-3 rounded-lg transition-all ${
-                  isActive
-                    ? "text-black border-l-4 border-black"
-                    : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
-                }`
-              }
-              onClick={() => setIsMenuOpen(false)}
-            >
-              <FontAwesomeIcon icon={faList} />
-              <span className="font-medium">List Items</span>
-            </NavLink>
-
-            <NavLink
-              to="/orders"
-              className={({ isActive }) =>
-                `flex items-center gap-3 px-4 py-3 rounded-lg transition-all ${
-                  isActive
-                    ? "text-black border-l-4 border-black"
-                    : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
-                }`
-              }
-              onClick={() => setIsMenuOpen(false)}
-            >
-              <FontAwesomeIcon icon={faShoppingCart} />
-              <span className="font-medium">Orders</span>
-            </NavLink>
-
-            <NavLink
-              to="/coupons"
-              className={({ isActive }) =>
-                `flex items-center gap-3 px-4 py-3 rounded-lg transition-all ${
-                  isActive
-                    ? "text-black border-l-4 border-black"
-                    : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
-                }`
-              }
-              onClick={() => setIsMenuOpen(false)}
-            >
-              <FontAwesomeIcon icon={faTicketAlt} />
-              <span className="font-medium">Promo Codes</span>
-            </NavLink>
+      {/* Navigation Groups */}
+      <nav className="flex-1 overflow-y-auto px-3 py-5 space-y-6">
+        {navGroups.map((group) => (
+          <div key={group.label}>
+            <p className="px-3 mb-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#9BB783]/80">
+              {group.label}
+            </p>
+            <div className="space-y-1">
+              {group.items.map((item) => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.end}
+                  className={({ isActive }) =>
+                    `flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all ${
+                      isActive
+                        ? "bg-[#587a3b] text-white shadow-sm"
+                        : "text-white/75 hover:text-white hover:bg-white/10"
+                    }`
+                  }
+                >
+                  <FontAwesomeIcon icon={item.icon} className="w-4 text-center flex-shrink-0" />
+                  <span className="truncate">{item.label}</span>
+                </NavLink>
+              ))}
+            </div>
           </div>
+        ))}
+      </nav>
+
+      {/* Bottom Admin Profile + Logout */}
+      <div className="p-3 border-t border-white/10 space-y-2 flex-shrink-0">
+        <div className="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-white/5 border border-white/10">
+          <div className="w-9 h-9 rounded-full bg-[#587a3b] flex items-center justify-center text-white font-bold text-sm flex-shrink-0">
+            <FontAwesomeIcon icon={faLeaf} />
+          </div>
+          <div className="min-w-0 flex-1">
+            <p className="text-xs font-semibold text-white truncate">
+              {user?.name || "Natura Bliss Admin"}
+            </p>
+            <p className="text-[11px] text-white/60 truncate">
+              {user?.email || "Store Administrator"}
+            </p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onClick={logout}
+          className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold text-red-200 hover:text-white hover:bg-red-500/20 border border-white/10 transition-colors cursor-pointer"
+        >
+          <FontAwesomeIcon icon={faSignOutAlt} />
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </div>
+  );
+
+  return (
+    <>
+      {/* Fixed Desktop Left Sidebar */}
+      <aside className="hidden lg:block fixed inset-y-0 left-0 w-64 z-40 shadow-xl">
+        <SidebarContent />
+      </aside>
+
+      {/* Mobile Drawer Backdrop + Sidebar */}
+      {isMobileOpen && (
+        <div className="lg:hidden fixed inset-0 z-50 flex">
+          <div
+            className="fixed inset-0 bg-black/50 backdrop-blur-xs"
+            onClick={() => setIsMobileOpen(false)}
+          />
+          <aside className="relative w-72 max-w-[85vw] h-full z-10 shadow-2xl">
+            <SidebarContent />
+          </aside>
         </div>
       )}
 
-      {/* Desktop Navigation */}
-      <div className="hidden md:block w-full bg-white border-b border-gray-200 shadow-sm">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="flex items-center justify-between py-4">
-            {/* Logo links to dashboard */}
-            <div className="flex-shrink-0">
-              <Link to="/" className="p-2 block">
-                <LogoDisplay isMobile={false} />
-              </Link>
+      {/* Compact Top Utility Header (sits right of sidebar on desktop) */}
+      <header className="lg:pl-64 sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#E8EFE2]">
+        <div className="h-16 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3 min-w-0">
+            <button
+              type="button"
+              onClick={() => setIsMobileOpen(true)}
+              className="lg:hidden p-2 rounded-xl border border-[#E8EFE2] bg-[#F5F8F2] text-[#17220E] hover:bg-[#E8EFE2] transition-colors cursor-pointer"
+              aria-label="Open menu"
+            >
+              <FontAwesomeIcon icon={faBars} />
+            </button>
+            <div className="min-w-0">
+              <h1 className="prata-regular text-lg sm:text-xl text-[#17220E] truncate">
+                {currentTitle}
+              </h1>
             </div>
+          </div>
 
-            {/* Navigation Tabs */}
-            <nav className="flex space-x-1">
-              <NavLink
-                to="/content-management"
-                className={({ isActive }) =>
-                  `flex items-center gap-2 px-6 py-3 border-b-2 transition ${
-                    isActive
-                      ? "border-black text-black"
-                      : "border-transparent text-gray-500 hover:text-black"
-                  }`
-                }
-              >
-                <FontAwesomeIcon icon={faLayerGroup} />
-                <span className="font-medium">Content Management</span>
-              </NavLink>
-
-              <NavLink
-                to="/add"
-                className={({ isActive }) =>
-                  `flex items-center gap-2 px-6 py-3 border-b-2 transition ${
-                    isActive
-                      ? "border-black text-black"
-                      : "border-transparent text-gray-500 hover:text-black"
-                  }`
-                }
-              >
-                <FontAwesomeIcon icon={faPlus} />
-                <span className="font-medium">Add Items</span>
-              </NavLink>
-
-              <NavLink
-                to="/list"
-                className={({ isActive }) =>
-                  `flex items-center gap-2 px-6 py-3 border-b-2 transition ${
-                    isActive
-                      ? "border-black text-black"
-                      : "border-transparent text-gray-500 hover:text-black"
-                  }`
-                }
-              >
-                <FontAwesomeIcon icon={faList} />
-                <span className="font-medium">List Items</span>
-              </NavLink>
-
-              <NavLink
-                to="/orders"
-                className={({ isActive }) =>
-                  `flex items-center gap-2 px-6 py-3 border-b-2 transition ${
-                    isActive
-                      ? "border-black text-black"
-                      : "border-transparent text-gray-500 hover:text-black"
-                  }`
-                }
-              >
-                <FontAwesomeIcon icon={faShoppingCart} />
-                <span className="font-medium">Orders</span>
-              </NavLink>
-
-              <NavLink
-                to="/coupons"
-                className={({ isActive }) =>
-                  `flex items-center gap-2 px-6 py-3 border-b-2 transition ${
-                    isActive
-                      ? "border-black text-black"
-                      : "border-transparent text-gray-500 hover:text-black"
-                  }`
-                }
-              >
-                <FontAwesomeIcon icon={faTicketAlt} />
-                <span className="font-medium">Promo Codes</span>
-              </NavLink>
-            </nav>
-
-            <Link to="/settings" className="flex-shrink-0 p-2">
-              <FontAwesomeIcon
-                icon={faCog}
-                className="text-gray-500 text-xl hover:text-black transition"
-              />
+          <div className="flex items-center gap-2.5 sm:gap-3 flex-shrink-0">
+            <a
+              href="https://naturabliss.pk"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#E8EFE2] bg-[#F5F8F2] text-[#3b5327] hover:border-[#587a3b] text-xs font-semibold transition-colors"
+            >
+              <span>View Store</span>
+              <FontAwesomeIcon icon={faExternalLinkAlt} className="text-[10px]" />
+            </a>
+            <Link
+              to="/add"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#587a3b] hover:bg-[#486530] text-white text-xs font-semibold shadow-sm transition-colors"
+            >
+              <FontAwesomeIcon icon={faPlus} className="text-[11px]" />
+              <span className="hidden xs:inline sm:inline">New Product</span>
             </Link>
           </div>
         </div>
-      </div>
-
-      {/* Add padding for mobile header */}
-      <div className="md:hidden h-14"></div>
+      </header>
     </>
   );
 };

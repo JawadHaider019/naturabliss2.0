@@ -139,7 +139,7 @@ const ImageModal = ({ imageUrl, isOpen, onClose }) => {
           </p>
           <button
             onClick={onClose}
-            className="bg-black text-white w-7 h-7 flex items-center justify-center text-sm font-bold hover:bg-gray-800 transition-colors cursor-pointer"
+            className="bg-[#587a3b] text-white w-7 h-7 flex items-center justify-center text-sm font-bold hover:bg-gray-800 transition-colors cursor-pointer"
           >
             <FontAwesomeIcon icon={faXmark} />
           </button>
@@ -154,45 +154,54 @@ const ImageModal = ({ imageUrl, isOpen, onClose }) => {
   );
 };
 
+// Shared order classification helpers so tab filters and badge counts never drift
+const isAdvanceOrder = (order) => Boolean(
+  order.advancePaymentStatus !== 'not_required' &&
+  order.deliveryCharges !== 0 &&
+  ((order.advanceAmount && order.advanceAmount > 0) ||
+   order.paymentScreenshot ||
+   (order.paymentMethod && order.paymentMethod.includes('Advance')))
+);
+
+const matchesFilterTab = (order, filterId) => {
+  if (filterId === 'all') return true;
+  const status = (order.status || '').trim().toLowerCase();
+  const isAdvance = isAdvanceOrder(order);
+  const isCancelled = status === 'cancelled' || status === 'canceled';
+  const isPending = status === 'order placed' || status === 'pending' || status === 'processing';
+  const isPendingVerification = isAdvance && !isCancelled && isPending && order.advancePaymentStatus !== 'verified' && order.advancePaymentStatus !== 'rejected';
+
+  switch (filterId) {
+    case 'pending_verification':
+      return isPendingVerification;
+    case 'pending':
+      return isPending && !isPendingVerification;
+    case 'packing':
+      return status === 'packing';
+    case 'shipped':
+      return status === 'shipped';
+    case 'out_for_delivery':
+      return status === 'out for delivery';
+    case 'delivered':
+      return status === 'delivered';
+    case 'cancelled':
+      return isCancelled;
+    case 'COD':
+      return !isAdvance;
+    case 'advance':
+      return isAdvance;
+    default:
+      return true;
+  }
+};
+
 // Custom Hooks
 const useOrdersFilter = (orders, activeFilter, searchTerm, sortBy) => {
   return useMemo(() => {
     let filtered = [...orders];
 
     if (activeFilter !== 'all') {
-      filtered = filtered.filter(order => {
-        const isAdvance = Boolean(
-          order.advancePaymentStatus !== 'not_required' &&
-          order.deliveryCharges !== 0 &&
-          ((order.advanceAmount && order.advanceAmount > 0) || 
-           order.paymentScreenshot || 
-           (order.paymentMethod && order.paymentMethod.includes('Advance')))
-        );
-
-        switch (activeFilter) {
-          case 'pending_verification':
-            return isAdvance && order.advancePaymentStatus !== 'verified' && order.advancePaymentStatus !== 'rejected';
-          case 'pending':
-            return (order.status === 'Order Placed' || order.status === 'Pending' || order.status === 'Processing') &&
-              (!isAdvance || order.advancePaymentStatus === 'verified');
-          case 'packing':
-            return order.status === 'Packing';
-          case 'shipped':
-            return order.status === 'Shipped';
-          case 'out_for_delivery':
-            return order.status === 'Out for delivery';
-          case 'delivered':
-            return order.status === 'Delivered';
-          case 'cancelled':
-            return order.status === 'Cancelled' || order.advancePaymentStatus === 'rejected';
-          case 'COD':
-            return !isAdvance;
-          case 'advance':
-            return isAdvance;
-          default:
-            return true;
-        }
-      });
+      filtered = filtered.filter(order => matchesFilterTab(order, activeFilter));
     }
 
     if (searchTerm) {
@@ -259,7 +268,7 @@ const AccessRequired = ({ navigate }) => (
       <p className="text-gray-600 text-sm mb-6">Please login to view and manage orders</p>
       <button
         onClick={() => navigate('/')}
-        className="bg-black text-white px-6 py-3 font-semibold hover:bg-gray-800 transition-colors w-full"
+        className="bg-[#587a3b] text-white px-6 py-3 font-semibold hover:bg-gray-800 transition-colors w-full"
       >
         Go to Login
       </button>
@@ -274,7 +283,7 @@ const EmptyState = ({ activeFilter, searchTerm, onClearSearch }) => {
   };
 
   return (
-    <div className="text-center py-16 bg-white border border-gray-200 shadow-sm px-4">
+    <div className="text-center py-16 bg-white rounded-2xl border border-[#E8EFE2] shadow-xs px-4">
       <div className="mx-auto h-20 w-20 bg-gray-100 flex items-center justify-center mb-4">
         <FontAwesomeIcon icon={faReceipt} className="text-gray-400 text-3xl" />
       </div>
@@ -292,7 +301,7 @@ const EmptyState = ({ activeFilter, searchTerm, onClearSearch }) => {
       {searchTerm && (
         <button
           onClick={onClearSearch}
-          className="bg-black text-white px-6 py-2.5 text-xs font-bold hover:bg-gray-800 transition-colors uppercase tracking-wider"
+          className="bg-[#587a3b] text-white px-6 py-2.5 text-xs font-bold hover:bg-gray-800 transition-colors uppercase tracking-wider"
         >
           Clear Search
         </button>
@@ -312,7 +321,7 @@ const SearchAndFilterBar = ({
 }) => (
   <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 mb-8">
     {/* Filter Pills */}
-    <div className="flex items-center gap-1.5 p-1 bg-gray-100 border border-gray-200 overflow-x-auto scrollbar-none max-w-full">
+    <div className="flex items-center gap-1.5 p-1.5 rounded-2xl bg-[#F5F8F2] border border-[#E8EFE2] overflow-x-auto scrollbar-none max-w-full">
       {filterOptions.map((option) => {
         const isActive = activeFilter === option.id;
         return (
@@ -321,7 +330,7 @@ const SearchAndFilterBar = ({
             onClick={() => onFilterChange(option.id)}
             className={`px-4 py-2 text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-all duration-200 flex items-center gap-2 ${
               isActive
-                ? 'bg-black text-white shadow-sm'
+                ? 'bg-[#587a3b] text-white shadow-sm'
                 : 'text-gray-600 hover:text-black hover:bg-white'
             }`}
           >
@@ -350,7 +359,7 @@ const SearchAndFilterBar = ({
           placeholder="Search orders..."
           value={searchTerm}
           onChange={(e) => onSearchChange(e.target.value)}
-          className="w-full pl-9 pr-4 py-2.5 bg-white border border-gray-300 focus:ring-1 focus:ring-black focus:border-black text-xs font-medium transition-all text-gray-900"
+          className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-white border border-[#E8EFE2] focus:outline-none focus:border-[#587a3b] text-xs font-medium transition-all text-[#17220E]"
         />
         {searchTerm && (
           <button
@@ -366,7 +375,7 @@ const SearchAndFilterBar = ({
         <select
           value={sortBy}
           onChange={(e) => onSortChange(e.target.value)}
-          className="w-full pl-4 pr-8 py-2.5 bg-white border border-gray-300 focus:ring-1 focus:ring-black appearance-none text-xs font-bold uppercase tracking-wider cursor-pointer"
+          className="w-full pl-4 pr-8 py-2.5 rounded-xl bg-white border border-[#E8EFE2] focus:outline-none focus:border-[#587a3b] appearance-none text-xs font-bold uppercase tracking-wider cursor-pointer"
         >
           {SORT_OPTIONS.map(option => (
             <option key={option.value} value={option.value}>{option.label}</option>
@@ -403,7 +412,7 @@ const OrderDetailsModal = ({ order, customerInfo, isOpen, onClose, onVerifyPayme
 
   return (
     <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-[100] p-4 backdrop-blur-sm overflow-y-auto">
-      <div className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-white border border-gray-300 p-6 md:p-8 my-6 shadow-2xl">
+      <div className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white border border-[#E8EFE2] p-6 md:p-8 my-6 shadow-2xl">
         <button
           onClick={onClose}
           className="absolute top-4 right-4 text-gray-400 hover:text-black transition-colors z-10 text-xl font-bold"
@@ -536,7 +545,7 @@ const OrderDetailsModal = ({ order, customerInfo, isOpen, onClose, onVerifyPayme
         )}
 
         {/* Summary Bar */}
-        <div className="bg-black text-white p-4 mb-6 flex flex-wrap gap-4 justify-between items-center">
+        <div className="bg-[#587a3b] text-white p-4 mb-6 flex flex-wrap gap-4 justify-between items-center">
           <div>
             <p className="text-[10px] uppercase tracking-wider text-gray-400 font-bold mb-0.5">Status</p>
             <p className="text-white font-bold text-sm uppercase">{order.status}</p>
@@ -660,13 +669,13 @@ const OrderCard = ({
   const totalAmount = Number(order.amount) || (order.items || []).reduce((s, i) => s + ((i.price || 0) * (i.quantity || 1)), 0);
 
   return (
-    <div className="bg-white shadow-sm border border-gray-200 overflow-hidden flex flex-col h-full hover:shadow-md transition-all duration-300 group">
+    <div className="bg-white rounded-2xl shadow-xs border border-[#E8EFE2] overflow-hidden flex flex-col h-full hover:border-[#587a3b]/50 hover:shadow-md transition-all duration-300 group">
       {/* Card Header */}
-      <div className="p-5 border-b border-gray-100 bg-gray-50/50">
+      <div className="p-5 border-b border-[#E8EFE2] bg-[#F5F8F2]/50">
         <div className="flex items-start justify-between mb-3">
           <div className="flex items-center gap-3">
-            <div className={`w-11 h-11 flex items-center justify-center font-bold text-white shadow-sm ${
-              isAdvance ? 'bg-[#587a3b]' : 'bg-black'
+            <div className={`w-11 h-11 rounded-xl flex items-center justify-center font-bold text-white shadow-sm ${
+              isAdvance ? 'bg-[#587a3b]' : 'bg-[#17220E]'
             }`}>
               {getInitials(customerInfo.name)}
             </div>
@@ -721,16 +730,16 @@ const OrderCard = ({
       </div>
 
       {/* Card Footer */}
-      <div className="p-5 bg-gray-50 border-t border-gray-100">
+      <div className="p-5 bg-[#F5F8F2]/50 border-t border-[#E8EFE2]">
         <div className="flex items-center justify-between mb-4">
           <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Total COD</span>
-          <span className="text-xl font-extrabold text-gray-900">{currency}{totalAmount.toFixed(2)}</span>
+          <span className="text-xl font-extrabold text-[#17220E]">{currency}{totalAmount.toFixed(2)}</span>
         </div>
 
         <div className="grid grid-cols-2 gap-2.5">
           <button
             onClick={() => setShowOrderDetailsModal(true)}
-            className="px-3 py-2.5 bg-white border border-gray-300 hover:bg-gray-100 text-gray-900 text-xs font-bold uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+            className="px-3 py-2.5 rounded-xl bg-white border border-[#E8EFE2] hover:border-[#587a3b] text-[#17220E] text-xs font-bold uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <FontAwesomeIcon icon={faFileAlt} className="text-[#587a3b]" />
             Details
@@ -741,7 +750,7 @@ const OrderCard = ({
               <select
                 onChange={(e) => onStatusChange(e, order._id)}
                 value={order.status}
-                className="w-full h-full px-3 py-2.5 bg-black text-white text-xs font-bold uppercase tracking-wider hover:bg-gray-800 transition-colors cursor-pointer appearance-none text-center"
+                className="w-full h-full px-3 py-2.5 rounded-xl bg-[#587a3b] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#486530] transition-colors cursor-pointer appearance-none text-center"
               >
                 <option value="Order Placed">Process</option>
                 <option value="Packing">Packing</option>
@@ -806,72 +815,10 @@ const getCustomerInfo = (order) => {
 };
 
 const calculateFilterCounts = (orders) => {
-  return FILTER_OPTIONS.map(filter => {
-    let count = 0;
-    switch (filter.id) {
-      case 'all':
-        count = orders.length;
-        break;
-      case 'pending_verification':
-        count = orders.filter(order => {
-          const isAdv = Boolean(
-            order.advancePaymentStatus !== 'not_required' &&
-            order.deliveryCharges !== 0 &&
-            ((order.advanceAmount && order.advanceAmount > 0) || order.paymentScreenshot)
-          );
-          return isAdv && order.advancePaymentStatus !== 'verified' && order.advancePaymentStatus !== 'rejected';
-        }).length;
-        break;
-      case 'pending':
-        count = orders.filter(order => {
-          const isAdv = Boolean(
-            order.advancePaymentStatus !== 'not_required' &&
-            order.deliveryCharges !== 0 &&
-            ((order.advanceAmount && order.advanceAmount > 0) || order.paymentScreenshot)
-          );
-          return (order.status === 'Order Placed' || order.status === 'Pending' || order.status === 'Processing') &&
-            (!isAdv || order.advancePaymentStatus === 'verified');
-        }).length;
-        break;
-      case 'packing':
-        count = orders.filter(order => order.status === 'Packing').length;
-        break;
-      case 'shipped':
-        count = orders.filter(order => order.status === 'Shipped').length;
-        break;
-      case 'out_for_delivery':
-        count = orders.filter(order => order.status === 'Out for delivery').length;
-        break;
-      case 'delivered':
-        count = orders.filter(order => order.status === 'Delivered').length;
-        break;
-      case 'cancelled':
-        count = orders.filter(order =>
-          order.status === 'Cancelled' || order.advancePaymentStatus === 'rejected'
-        ).length;
-        break;
-      case 'COD':
-        count = orders.filter(order => {
-          const isAdv = Boolean(
-            order.advancePaymentStatus !== 'not_required' &&
-            order.deliveryCharges !== 0 &&
-            ((order.advanceAmount && order.advanceAmount > 0) || order.paymentScreenshot)
-          );
-          return !isAdv;
-        }).length;
-        break;
-      case 'advance':
-        count = orders.filter(order => Boolean(
-          order.advancePaymentStatus !== 'not_required' &&
-          order.deliveryCharges !== 0 &&
-          ((order.advanceAmount && order.advanceAmount > 0) || order.paymentScreenshot)
-        )).length;
-        break;
-      default:
-        count = 0;
-    }
-    return { ...filter, count };
-  });
+  return FILTER_OPTIONS.map(filter => ({
+    ...filter,
+    count: orders.filter(order => matchesFilterTab(order, filter.id)).length
+  }));
 };
 
 // Main Component
@@ -1002,27 +949,27 @@ const Orders = () => {
     <div className="w-full pb-10">
       <div className="w-full">
         {/* Header */}
-        <div className="mb-8 text-left">
+        <div className="mb-6 text-left">
           <div className="flex items-center justify-between flex-wrap gap-4">
             <div>
-              <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">Order Management</h1>
-              <p className="text-gray-500 mt-1 text-sm font-medium">
+              <h2 className="prata-regular text-2xl text-[#17220E]">Order Management</h2>
+              <p className="text-gray-500 mt-1 text-xs sm:text-sm">
                 Manage all store orders, track live statuses, and verify advance delivery receipts.
               </p>
             </div>
             
-            <div className="flex flex-wrap items-center gap-4 p-3 bg-gray-50 border border-gray-200">
+            <div className="flex flex-wrap items-center gap-4 px-4 py-2.5 rounded-2xl bg-white border border-[#E8EFE2]">
               <div className="flex items-center">
                 <div className="w-2.5 h-2.5 rounded-full bg-blue-500 mr-2"></div>
-                <span className="text-xs font-bold uppercase tracking-wider text-gray-600">COD Orders</span>
+                <span className="text-xs font-semibold text-gray-600">COD Orders</span>
               </div>
               <div className="flex items-center">
-                <div className="w-2.5 h-2.5 rounded-full bg-green-500 mr-2"></div>
-                <span className="text-xs font-bold uppercase tracking-wider text-gray-600">Verified Advance</span>
+                <div className="w-2.5 h-2.5 rounded-full bg-[#587a3b] mr-2"></div>
+                <span className="text-xs font-semibold text-gray-600">Verified Advance</span>
               </div>
               <div className="flex items-center">
                 <div className="w-2.5 h-2.5 rounded-full bg-amber-500 mr-2 animate-pulse"></div>
-                <span className="text-xs font-bold uppercase tracking-wider text-gray-600">Pending Verification</span>
+                <span className="text-xs font-semibold text-gray-600">Pending Verification</span>
               </div>
             </div>
           </div>

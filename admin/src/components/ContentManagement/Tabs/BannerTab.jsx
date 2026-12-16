@@ -1,6 +1,7 @@
 // Banner.jsx - Updated for linked desktop/mobile banners
 import React, { useState, useEffect, useRef } from "react";
 import axios from 'axios';
+import PromoProductPicker from './PromoProductPicker';
 
 // API service configuration
 const API_BASE_URL = `${import.meta.env.VITE_BACKEND_URL}`;
@@ -44,7 +45,7 @@ const DeleteConfirmationModal = ({ isOpen, onClose, onConfirm, banner }) => {
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white max-w-md w-full">
+      <div className="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-xl">
         <div className="p-6">
           <div className="flex items-center gap-3 mb-4">
             <div className="bg-red-100 p-3">
@@ -109,6 +110,23 @@ export const BannerManager = () => {
   const [selectedImage, setSelectedImage] = useState(null);
   const [toast, setToast] = useState(null);
   const [deleteModal, setDeleteModal] = useState({ isOpen: false, banner: null, index: null });
+
+  // Hero and category banners are separate lists with separate ordering: a hero banner's position
+  // in the top carousel has nothing to do with a category banner's position down the page.
+  const [activeTab, setActiveTab] = useState('hero');
+
+  const placementOf = (b) => (b?.placement === 'promo' ? 'promo' : 'hero');
+
+  // Each entry keeps the banner's index in the full `banners` array (BannerCard mutates by that
+  // index) alongside its position within its own tab (what the user sees and what `order` stores).
+  const groupOf = (placement) =>
+    banners
+      .map((banner, index) => ({ banner, index }))
+      .filter(({ banner }) => placementOf(banner) === placement);
+
+  const visibleGroup = groupOf(activeTab);
+  const heroCount = groupOf('hero').length;
+  const promoCount = groupOf('promo').length;
   const previewUrlsRef = useRef([]);
 
   const showToast = (message, type = 'info') => {
@@ -154,6 +172,21 @@ export const BannerManager = () => {
       formData.append('isActive', bannerData.isActive !== false);
       formData.append('order', bannerData.order || 0);
 
+      // Placement and promo fields. A hero banner sends empty promo values so switching a banner
+      // from promo back to hero actually clears them.
+      const placement = bannerData.placement === 'promo' ? 'promo' : 'hero';
+      formData.append('placement', placement);
+      formData.append('badge', placement === 'promo' ? (bannerData.badge || '') : '');
+      formData.append('subtitle', placement === 'promo' ? (bannerData.subtitle || '') : '');
+      formData.append('headingPrimary', placement === 'promo' ? (bannerData.headingPrimary || '') : '');
+      formData.append('headingSecondary', placement === 'promo' ? (bannerData.headingSecondary || '') : '');
+      formData.append('ctaText', placement === 'promo' ? (bannerData.ctaText || '') : '');
+      // Sent as JSON so an empty selection is unambiguous; the backend caps it at 4.
+      const productIds = placement === 'promo'
+        ? (bannerData.products || []).map(p => (typeof p === 'string' ? p : p?._id)).filter(Boolean)
+        : [];
+      formData.append('products', JSON.stringify(productIds));
+
       // Append image files if they exist
       if (bannerData.desktopFile) {
         formData.append('desktopImage', bannerData.desktopFile);
@@ -195,9 +228,11 @@ export const BannerManager = () => {
   };
 
   // Add new banner
-  const handleAddBanner = () => {
-    const newOrder = banners.length > 0 ? Math.max(...banners.map(b => b.order)) + 1 : 0;
-    
+  const handleAddBanner = (placement = activeTab) => {
+    // Order is counted within the placement, so a new banner goes to the end of its own list.
+    const siblings = banners.filter(b => placementOf(b) === placement);
+    const newOrder = siblings.length;
+
     const newBanner = {
       title: '',
       linkUrl: '',
@@ -208,11 +243,22 @@ export const BannerManager = () => {
       mobilePreview: '',
       isActive: true,
       order: newOrder,
+      placement,
+      badge: '',
+      subtitle: '',
+      headingPrimary: '',
+      headingSecondary: '',
+      ctaText: 'Shop Collection',
+      products: [],
       isEditing: true
     };
 
     setBanners([...banners, newBanner]);
-    showToast('New banner added - Upload both desktop and mobile images', 'info');
+    setActiveTab(placement);   // so a banner added from the other tab is visible straight away
+    showToast(
+      `New ${placement === 'promo' ? 'category banner' : 'hero banner'} added - upload both desktop and mobile images`,
+      'info'
+    );
   };
 
   // Save all banners
@@ -269,40 +315,37 @@ export const BannerManager = () => {
     setBanners(updated);
   };
 
-  // Reorder banners
-  const moveBannerUp = (index) => {
-    if (index === 0) return;
-    
+  /**
+   * Reorder within one placement only. Moving a category banner must not disturb hero banner
+   * positions, so the swap happens between neighbours in the same group and `order` is then
+   * renumbered from 0 within each group independently.
+   */
+  const moveBannerBy = (index, delta) => {
+    const placement = placementOf(banners[index]);
+    const group = banners
+      .map((banner, i) => ({ banner, i }))
+      .filter(({ banner }) => placementOf(banner) === placement);
+
+    const pos = group.findIndex((g) => g.i === index);
+    const target = pos + delta;
+    if (pos === -1 || target < 0 || target >= group.length) return;
+
     const updated = [...banners];
-    const temp = updated[index];
-    updated[index] = updated[index - 1];
-    updated[index - 1] = temp;
-    
-    // Update orders
-    updated.forEach((b, i) => {
-      b.order = i;
-    });
-    
+    const a = group[pos].i;
+    const b = group[target].i;
+    [updated[a], updated[b]] = [updated[b], updated[a]];
+
+    // Renumber each placement from 0, so the two lists keep independent ordering.
+    for (const p of ['hero', 'promo']) {
+      updated.filter((x) => placementOf(x) === p).forEach((x, i) => { x.order = i; });
+    }
+
     setBanners(updated);
     showToast('Banner order updated', 'info');
   };
 
-  const moveBannerDown = (index) => {
-    if (index === banners.length - 1) return;
-    
-    const updated = [...banners];
-    const temp = updated[index];
-    updated[index] = updated[index + 1];
-    updated[index + 1] = temp;
-    
-    // Update orders
-    updated.forEach((b, i) => {
-      b.order = i;
-    });
-    
-    setBanners(updated);
-    showToast('Banner order updated', 'info');
-  };
+  const moveBannerUp = (index) => moveBannerBy(index, -1);
+  const moveBannerDown = (index) => moveBannerBy(index, 1);
 
   // Load banners on component mount
   useEffect(() => {
@@ -320,7 +363,7 @@ export const BannerManager = () => {
   }
 
   return (
-    <div className="p-6 max-w-7xl mx-auto">
+    <div className="w-full">
       {/* Toast Notification */}
       {toast && (
         <Toast
@@ -339,28 +382,58 @@ export const BannerManager = () => {
       />
 
       {/* Header */}
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold text-gray-800">Banner Management</h1>
-        <p className="text-gray-600 mt-1">
-          {banners.length} banner{banners.length !== 1 ? 's' : ''} total
-          <span className="text-xs text-gray-500 ml-2">
-            (Each banner contains both desktop & mobile images)
+      <div className="mb-5">
+        <h2 className="prata-regular text-2xl text-[#17220E]">Banner Management</h2>
+        <p className="text-gray-500 mt-1 text-xs sm:text-sm">
+          {activeTab === 'hero'
+            ? 'Sliding banners at the very top of the homepage. Image and link only.'
+            : 'Sections further down the homepage: big image, heading, button and up to 4 products.'}
+          <span className="text-xs text-gray-400 ml-2">
+            (Each banner needs both a desktop &amp; a mobile image)
           </span>
         </p>
       </div>
 
+      {/* Tabs: hero and category banners are managed as separate lists */}
+      <div className="flex gap-1 mb-6 border-b border-[#E8EFE2]">
+        {[
+          { id: 'hero', label: 'Hero Slider', count: heroCount },
+          { id: 'promo', label: 'Category Banners', count: promoCount },
+        ].map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            onClick={() => setActiveTab(tab.id)}
+            className={`px-4 py-2.5 text-xs sm:text-sm font-semibold transition-colors cursor-pointer border-b-2 -mb-px ${
+              activeTab === tab.id
+                ? 'border-[#587a3b] text-[#3b5327]'
+                : 'border-transparent text-gray-500 hover:text-[#3b5327]'
+            }`}
+          >
+            {tab.label}
+            <span
+              className={`ml-2 px-1.5 py-0.5 rounded-full text-[10px] font-bold ${
+                activeTab === tab.id ? 'bg-[#587a3b] text-white' : 'bg-[#E8EFE2] text-[#3b5327]'
+              }`}
+            >
+              {tab.count}
+            </span>
+          </button>
+        ))}
+      </div>
+
       {/* Action Buttons */}
-      <div className="flex gap-3 mb-6">
+      <div className="flex flex-wrap gap-3 mb-6">
         <button
-          onClick={handleAddBanner}
-          className="bg-black text-white px-4 py-2 hover:bg-gray-800 transition-colors flex items-center gap-2"
+          onClick={() => handleAddBanner(activeTab)}
+          className="bg-[#587a3b] text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold hover:bg-[#486530] transition-colors flex items-center gap-2 cursor-pointer"
         >
-          + Add New Banner
+          {activeTab === 'hero' ? '+ Add Hero Banner' : '+ Add Category Banner'}
         </button>
         <button
           onClick={handleSaveAll}
           disabled={saving}
-          className="bg-black text-white px-4 py-2 hover:bg-gray-800 disabled:opacity-50 transition-colors flex items-center gap-2"
+          className="bg-[#17220E] text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold hover:bg-[#2a3c1a] disabled:opacity-50 transition-colors flex items-center gap-2 cursor-pointer"
         >
           {saving ? 'Saving...' : 'Save All Banners'}
         </button>
@@ -368,23 +441,32 @@ export const BannerManager = () => {
 
       {/* Banner List */}
       <div className="space-y-6">
-        {banners.length === 0 ? (
-          <div className="text-center py-12 border-2 border-dashed border-gray-300">
-            <p className="text-gray-500 text-lg">No banners created yet</p>
-            <p className="text-gray-400 text-sm mt-1">Each banner requires both desktop and mobile images</p>
+        {visibleGroup.length === 0 ? (
+          <div className="text-center py-12 rounded-2xl border-2 border-dashed border-[#E8EFE2] bg-[#F5F8F2]/50">
+            <p className="text-gray-600 text-lg">
+              No {activeTab === 'hero' ? 'hero banners' : 'category banners'} yet
+            </p>
+            <p className="text-gray-400 text-sm mt-1">
+              {activeTab === 'hero'
+                ? 'Hero banners slide at the top of the homepage.'
+                : 'Category banners show a big image, a heading and up to 4 products.'}
+            </p>
             <button
-              onClick={handleAddBanner}
-              className="mt-4 bg-black text-white px-4 py-2 hover:bg-gray-800 transition-colors"
+              onClick={() => handleAddBanner(activeTab)}
+              className="mt-4 bg-[#587a3b] text-white px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-[#486530] transition-colors cursor-pointer"
             >
-              Create Your First Banner
+              {activeTab === 'hero' ? 'Create a Hero Banner' : 'Create a Category Banner'}
             </button>
           </div>
         ) : (
-          banners.map((banner, index) => (
+          // groupIndex is the position within this tab; index is the slot in the full array.
+          visibleGroup.map(({ banner, index }, groupIndex) => (
             <BannerCard
               key={banner._id || `banner-${index}`}
               banner={banner}
               index={index}
+              groupIndex={groupIndex}
+              groupCount={visibleGroup.length}
               banners={banners}
               setBanners={setBanners}
               previewUrlsRef={previewUrlsRef}
@@ -424,10 +506,12 @@ export const BannerManager = () => {
 };
 
 // Banner Card Component
-const BannerCard = ({ 
-  banner, 
-  index, 
-  banners, 
+const BannerCard = ({
+  banner,
+  index,        // slot in the full banners array
+  groupIndex,   // position within its own tab (hero or category)
+  groupCount,
+  banners,
   setBanners, 
   previewUrlsRef, 
   setSelectedImage, 
@@ -444,6 +528,20 @@ const BannerCard = ({
   const [linkUrl, setLinkUrl] = useState(banner.linkUrl || '');
   const [openInNewTab, setOpenInNewTab] = useState(banner.openInNewTab || false);
   const [title, setTitle] = useState(banner.title || '');
+
+  // Placement + promo fields. Banners saved before placement existed come back without it and
+  // are treated as hero, which is what they already were.
+  const [placement, setPlacement] = useState(banner.placement === 'promo' ? 'promo' : 'hero');
+  const [badge, setBadge] = useState(banner.badge || '');
+  const [subtitle, setSubtitle] = useState(banner.subtitle || '');
+  const [headingPrimary, setHeadingPrimary] = useState(banner.headingPrimary || '');
+  const [headingSecondary, setHeadingSecondary] = useState(banner.headingSecondary || '');
+  const [ctaText, setCtaText] = useState(banner.ctaText || 'Shop Collection');
+  // The API returns populated product objects; the picker and the save payload work with ids.
+  const [productIds, setProductIds] = useState(
+    (banner.products || []).map(p => (typeof p === 'string' ? p : p?._id)).filter(Boolean).map(String)
+  );
+  const isPromo = placement === 'promo';
 
   const handleImageChange = (type, file) => {
     if (!file) return;
@@ -504,7 +602,14 @@ const BannerCard = ({
         linkUrl: linkUrl,
         openInNewTab: openInNewTab,
         isActive: isActive,
-        order: index
+        order: groupIndex,
+        placement,
+        badge,
+        subtitle,
+        headingPrimary,
+        headingSecondary,
+        ctaText,
+        products: productIds
       };
       
       const result = await onSave(bannerData);
@@ -543,23 +648,30 @@ const BannerCard = ({
   };
 
   return (
-    <div className="border border-gray-200 bg-white shadow-sm">
+    <div className="rounded-2xl border border-[#E8EFE2] bg-white shadow-xs overflow-hidden">
       {/* Header */}
-      <div className="flex items-center justify-between p-4 border-b border-gray-200">
+      <div className="flex flex-wrap items-center justify-between gap-3 p-4 border-b border-[#E8EFE2] bg-[#F5F8F2]/50">
         <div className="flex items-center gap-3">
+          <span
+            className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+              isPromo ? 'bg-[#587a3b] text-white' : 'bg-[#E8EFE2] text-[#3b5327]'
+            }`}
+          >
+            {isPromo ? `Promo · ${productIds.length}/4 products` : 'Hero'}
+          </span>
           <div className="flex items-center gap-2">
-            <span className="text-sm font-medium text-gray-500">Order: {index + 1}</span>
+            <span className="text-sm font-medium text-gray-500">Order: {groupIndex + 1}</span>
             <div className="flex flex-col gap-1">
               <button
                 onClick={onMoveUp}
-                disabled={index === 0}
+                disabled={groupIndex === 0}
                 className="bg-gray-200 text-gray-700 p-1 hover:bg-gray-300 disabled:opacity-30 text-xs"
               >
                 ↑
               </button>
               <button
                 onClick={onMoveDown}
-                disabled={index === banners.length - 1}
+                disabled={groupIndex === groupCount - 1}
                 className="bg-gray-200 text-gray-700 p-1 hover:bg-gray-300 disabled:opacity-30 text-xs"
               >
                 ↓
@@ -592,13 +704,13 @@ const BannerCard = ({
           <button
             onClick={banner.isEditing ? handleSaveSingle : onToggleEdit}
             disabled={saving || (banner.isEditing && !hasBothImages() && !banner._id)}
-            className={`flex items-center gap-1 px-3 py-2 ${banner.isEditing ? 'bg-black text-white disabled:opacity-50' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`}
+            className={`flex items-center gap-1 px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${banner.isEditing ? 'bg-[#587a3b] text-white hover:bg-[#486530] disabled:opacity-50' : 'bg-white border border-[#E8EFE2] text-[#3b5327] hover:border-[#587a3b]'}`}
           >
             {saving ? 'Saving...' : banner.isEditing ? 'Save' : 'Edit'}
           </button>
           <button
             onClick={onRemove}
-            className="bg-red-600 text-white px-3 py-2 hover:bg-red-700"
+            className="bg-red-600 text-white px-3.5 py-2 rounded-xl text-xs font-semibold hover:bg-red-700 transition-colors cursor-pointer"
           >
             Delete
           </button>
@@ -610,19 +722,125 @@ const BannerCard = ({
         {banner.isEditing ? (
           /* Edit Mode */
           <div className="space-y-6">
+            {/* Placement */}
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Placement
+              </label>
+              <select
+                className="w-full p-2.5 rounded-xl border border-[#E8EFE2] focus:outline-none focus:border-[#587a3b] text-sm bg-white"
+                value={placement}
+                onChange={(e) => setPlacement(e.target.value)}
+              >
+                <option value="hero">Hero — top carousel (image and link only)</option>
+                <option value="promo">Promo — section lower down, with text and up to 4 products</option>
+              </select>
+              <p className="mt-1 text-xs text-gray-500">
+                {isPromo
+                  ? 'Shows below the product sections on the homepage, with a heading, description, button and the products you choose below.'
+                  : 'Shows in the sliding banner at the top of the homepage.'}
+              </p>
+            </div>
+
             {/* Title (Optional) */}
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
-                Banner Title (Optional)
+                {isPromo ? 'Headline *' : 'Banner Title (Optional)'}
               </label>
               <input
                 type="text"
-                placeholder="e.g., Summer Sale"
-                className="w-full p-2 border border-gray-300"
+                placeholder={isPromo ? 'e.g., Glow Naturally, Every Day.' : 'e.g., Summer Sale'}
+                className="w-full p-2.5 rounded-xl border border-[#E8EFE2] focus:outline-none focus:border-[#587a3b] text-sm"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
               />
+              {isPromo && (
+                <p className="mt-1 text-xs text-gray-500">
+                  The large heading shown on top of the banner image.
+                </p>
+              )}
             </div>
+
+            {/* Promo-only copy and product picker */}
+            {isPromo && (
+              <div className="space-y-4 p-4 rounded-2xl border border-[#E8EFE2] bg-[#F5F8F2]/40">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#587a3b]">
+                  Promo section content
+                </p>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                    Badge (Optional)
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="e.g., Skincare Ritual"
+                    maxLength={60}
+                    className="w-full p-2.5 rounded-xl border border-[#E8EFE2] focus:outline-none focus:border-[#587a3b] text-sm"
+                    value={badge}
+                    onChange={(e) => setBadge(e.target.value)}
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                    Description (Optional)
+                  </label>
+                  <textarea
+                    rows={2}
+                    placeholder="One or two lines describing the promotion."
+                    maxLength={300}
+                    className="w-full p-2.5 rounded-xl border border-[#E8EFE2] focus:outline-none focus:border-[#587a3b] text-sm"
+                    value={subtitle}
+                    onChange={(e) => setSubtitle(e.target.value)}
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                      Products Heading 1
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="SKINCARE"
+                      maxLength={40}
+                      className="w-full p-2.5 rounded-xl border border-[#E8EFE2] focus:outline-none focus:border-[#587a3b] text-sm"
+                      value={headingPrimary}
+                      onChange={(e) => setHeadingPrimary(e.target.value)}
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                      Products Heading 2
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="ESSENTIALS"
+                      maxLength={40}
+                      className="w-full p-2.5 rounded-xl border border-[#E8EFE2] focus:outline-none focus:border-[#587a3b] text-sm"
+                      value={headingSecondary}
+                      onChange={(e) => setHeadingSecondary(e.target.value)}
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                      Button Text
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="Shop Skincare"
+                      maxLength={40}
+                      className="w-full p-2.5 rounded-xl border border-[#E8EFE2] focus:outline-none focus:border-[#587a3b] text-sm"
+                      value={ctaText}
+                      onChange={(e) => setCtaText(e.target.value)}
+                    />
+                  </div>
+                </div>
+
+                <PromoProductPicker value={productIds} onChange={setProductIds} />
+              </div>
+            )}
 
             {/* Image Upload Section */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

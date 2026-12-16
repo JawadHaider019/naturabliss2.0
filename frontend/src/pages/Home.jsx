@@ -10,7 +10,8 @@ import SEO from "../components/SEO"
 const DealCollection = lazy(() => import("../components/DealCollection"))
 const LatestCollection = lazy(() => import("../components/LatestCollection"))
 const BestSeller = lazy(() => import("../components/BestSeller"))
-const WhyChooseUs = lazy(() => import("../components/WhyChooseUs"))
+const PromoBanners = lazy(() => import("../components/PromoBanners"))
+// const WhyChooseUs = lazy(() => import("../components/WhyChooseUs"))
 const FAQ = lazy(() => import("../components/FAQ"))
 const Testimonial = lazy(() => import("../components/Testimonial"))
 const OurPolicy = lazy(() => import("../components/OurPolicy"))
@@ -28,7 +29,14 @@ const Home = () => {
       <LazySection minHeight={520}><DealCollection /></LazySection>
       <LazySection minHeight={620}><LatestCollection /></LazySection>
       <LazySection minHeight={620}><BestSeller /></LazySection>
-      <LazySection minHeight={480}><WhyChooseUs /></LazySection>
+      {/*
+        Category banners, managed in the admin (Banners → placement "Category banner"): image,
+        copy, CTA and up to 4 chosen products each. Deactivating them all hides this section.
+      */}
+      <LazySection minHeight={720}>
+        <PromoBanners />
+      </LazySection>
+      {/* <LazySection minHeight={480}><WhyChooseUs /></LazySection> */}
       <LazySection minHeight={520}><FAQ /></LazySection>
       <LazySection minHeight={420}><Testimonial /></LazySection>
       <LazySection minHeight={240}><OurPolicy /></LazySection>

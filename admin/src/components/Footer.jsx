@@ -2,14 +2,10 @@ import React from "react";
 
 const Footer = () => {
   return (
-    <footer className="bg-gray-50 border-t border-gray-200 mt-8">
-      <div className="max-w-6xl mx-auto px-4 py-4 flex flex-col md:flex-row justify-center items-center gap-2 text-sm text-gray-600 text-center md:text-left">
+    <footer className="bg-white border-t border-[#E8EFE2] mt-auto">
+      <div className="w-full px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-gray-500">
         <p>
-          © {new Date().getFullYear()}{" "}
-          <span>
-            <b className="text-black">Natura Bliss</b>{" "}
-          </span>
-          Admin Panel. All rights reserved.
+          © {new Date().getFullYear()} <strong className="text-[#17220E]">Natura Bliss</strong> Admin Console. All rights reserved.
         </p>
         <p>
           Developed by{" "}
@@ -17,7 +13,7 @@ const Footer = () => {
             href="https://jawumitech.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-black font-medium hover:underline transition-colors"
+            className="text-[#3b5327] font-semibold hover:underline"
           >
             JawumiTech
           </a>

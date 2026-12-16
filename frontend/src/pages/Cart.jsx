@@ -261,18 +261,20 @@ const trackTikTokInitiateCheckout = (totalItems) => {
   // ✅ NO EARLY RETURN - conditionally render content instead
   if (isCartEmpty) {
     return (
-      <div className="border-t border-gray-300 pt-8 md:pt-14 px-4 md:px-0">
-        <div className="mb-6 md:mb-8 text-3xl text-center">
-          <Title text1={'YOUR'} text2={'CART'} />
-        </div>
-        <div className="text-center py-12 md:py-16 border border-gray-300 bg-gray-50">
-          <p className="text-gray-600 text-lg mb-4">Your cart is empty</p>
-          <button
-            onClick={() => navigate('/')}
-            className="bg-[#587a3b] text-white px-8 py-3 hover:bg-[#486530] transition-colors font-medium rounded-md"
-          >
-            CONTINUE SHOPPING
-          </button>
+      <div className="w-full bg-white border-t border-gray-100">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+          <div className="mb-6 md:mb-8 text-3xl text-center">
+            <Title text1={'YOUR'} text2={'CART'} />
+          </div>
+          <div className="text-center py-14 md:py-20 rounded-2xl border border-[#E8EFE2] bg-[#F5F8F2] max-w-2xl mx-auto px-6">
+            <p className="text-[#17220E] text-lg mb-5">Your cart is empty</p>
+            <button
+              onClick={() => navigate('/collection')}
+              className="bg-[#587a3b] text-white px-8 py-3.5 hover:bg-[#486530] transition-colors font-semibold text-sm uppercase tracking-wider rounded-xl cursor-pointer"
+            >
+              CONTINUE SHOPPING
+            </button>
+          </div>
         </div>
       </div>
     );
@@ -974,7 +976,8 @@ trackTikTokInitiateCheckout(totalItems);
   };
 
   return (
-    <div className="border-t border-gray-300 pt-8 md:pt-14 px-4 md:px-0">
+    <div className="w-full bg-white border-t border-gray-100">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
       <div className="mb-6 md:mb-8 text-3xl text-center">
         <Title text1={'YOUR'} text2={'CART'} />
       </div>
@@ -982,8 +985,8 @@ trackTikTokInitiateCheckout(totalItems);
       {/* Products Section */}
       {productCartData.length > 0 && (
         <div className="mb-8">
-          <h3 className="text-lg font-semibold mb-4 border-b border-gray-300 pb-3 text-black">
-            PRODUCTS ({productCartData.length})
+          <h3 className="prata-regular text-lg sm:text-xl mb-4 border-b border-[#E8EFE2] pb-3 text-[#17220E]">
+            Products ({productCartData.length})
           </h3>
           <div className="space-y-4">
             {productCartData.map((item, index) => {
@@ -992,20 +995,20 @@ trackTikTokInitiateCheckout(totalItems);
               return (
                 <div
                   key={`product-${item.id}-${index}`}
-                  className={`bg-white border ${
-                    itemData.isOutOfStock ? 'border-red-300 bg-red-50' : 'border-gray-300'
-                  } p-4`}
+                  className={`bg-white rounded-2xl border ${
+                    itemData.isOutOfStock ? 'border-red-300 bg-red-50/40' : 'border-[#E8EFE2]'
+                  } p-4 sm:p-5`}
                 >
                   <div className="flex flex-col sm:flex-row gap-4">
-                    <div className="relative">
+                    <div className="relative w-20 h-20 rounded-xl bg-[#F5F8F2] border border-[#E8EFE2] overflow-hidden flex-shrink-0">
                       <img
-                        className="w-20 h-20 object-cover flex-shrink-0 cursor-pointer hover:opacity-90 transition-opacity"
+                        className="w-full h-full object-contain cursor-pointer hover:opacity-90 transition-opacity"
                         src={itemData.image}
                         alt={itemData.name}
                         onClick={() => handleViewDetails(item)}
                       />
                       {itemData.isOutOfStock && (
-                        <div className="absolute top-0 left-0 bg-red-600 text-white text-xs px-2 py-1 font-bold">
+                        <div className="absolute top-0 left-0 bg-red-600 text-white text-[10px] px-1.5 py-0.5 font-bold">
                           OUT OF STOCK
                         </div>
                       )}
@@ -1093,8 +1096,8 @@ trackTikTokInitiateCheckout(totalItems);
       {/* Deals Section */}
       {dealCartData.length > 0 && (
         <div>
-          <h3 className="text-lg font-semibold mb-4 border-b border-gray-300 pb-3 text-black">
-            DEALS ({dealCartData.length})
+          <h3 className="prata-regular text-lg sm:text-xl mb-4 border-b border-[#E8EFE2] pb-3 text-[#17220E]">
+            Deals ({dealCartData.length})
           </h3>
           <div className="space-y-4">
             {dealCartData.map((item, index) => {
@@ -1106,21 +1109,21 @@ trackTikTokInitiateCheckout(totalItems);
               return (
                 <div
                   key={`deal-${item.id}-${index}`}
-                  className={`bg-white border ${
-                    itemData.isOutOfStock ? 'border-red-300 bg-red-50' : 'border-gray-300'
+                  className={`bg-white rounded-2xl border overflow-hidden ${
+                    itemData.isOutOfStock ? 'border-red-300 bg-red-50/40' : 'border-[#E8EFE2]'
                   }`}
                 >
-                  <div className="p-4">
+                  <div className="p-4 sm:p-5">
                     <div className="flex flex-col sm:flex-row gap-4">
-                      <div className="relative">
+                      <div className="relative w-20 h-20 rounded-xl bg-[#F5F8F2] border border-[#E8EFE2] overflow-hidden flex-shrink-0">
                         <img
-                          className="w-20 h-20 object-cover flex-shrink-0 cursor-pointer hover:opacity-90 transition-opacity"
+                          className="w-full h-full object-contain cursor-pointer hover:opacity-90 transition-opacity"
                           src={itemData.image}
                           alt={itemData.name}
                           onClick={() => handleViewDetails(item)}
                         />
                         {itemData.isOutOfStock && (
-                          <div className="absolute top-0 left-0 bg-red-600 text-white text-xs px-2 py-1 font-bold">
+                          <div className="absolute top-0 left-0 bg-red-600 text-white text-[10px] px-1.5 py-0.5 font-bold">
                             OUT OF STOCK
                           </div>
                         )}
@@ -1247,17 +1250,17 @@ trackTikTokInitiateCheckout(totalItems);
 
       {/* Cart Total and Checkout */}
       {(productCartData.length > 0 || dealCartData.length > 0) && (
-        <div className="my-12 md:my-20">
-          <div className="w-full md:w-[450px] ml-auto border border-gray-300 bg-white p-6">
+        <div className="my-10 md:my-14">
+          <div className="w-full md:w-[460px] ml-auto rounded-2xl border border-[#E8EFE2] bg-[#F5F8F2]/60 p-6">
             <CartTotal />
-            <div className="w-full text-center md:text-end mt-6 pt-4 border-t border-gray-300">
+            <div className="w-full text-center md:text-end mt-6 pt-4 border-t border-[#E8EFE2]">
               <button
                 onClick={handleProceedToCheckout}
                 disabled={hasOutOfStockItems}
-                className={`px-8 py-4 font-semibold transition-colors w-full md:w-auto text-base rounded-md shadow-sm ${
+                className={`px-8 py-4 font-semibold transition-colors w-full md:w-auto text-sm uppercase tracking-wider rounded-xl shadow-sm ${
                   hasOutOfStockItems
                     ? 'bg-gray-400 text-gray-200 cursor-not-allowed'
-                    : 'bg-[#587a3b] text-white hover:bg-[#486530] active:bg-[#3b5327]'
+                    : 'bg-[#587a3b] text-white hover:bg-[#486530] active:bg-[#3b5327] cursor-pointer'
                 }`}
               >
                PROCEED TO CHECKOUT
@@ -1274,6 +1277,7 @@ trackTikTokInitiateCheckout(totalItems);
 
       {/* Product/Deal Details Modal */}
       {showDetailsModal && renderDetailsModal()}
+      </div>
     </div>
   );
 };

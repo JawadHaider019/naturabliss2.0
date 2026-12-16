@@ -3,9 +3,17 @@
 @tailwind utilities;
 
 @keyframes flipUnit {
-  0% { transform: rotateX(90deg); opacity: 0; }
-  100% { transform: rotateX(0deg); opacity: 1; }
+  0% {
+    transform: rotateX(90deg);
+    opacity: 0;
+  }
+
+  100% {
+    transform: rotateX(0deg);
+    opacity: 1;
+  }
 }
+
 .animate-flip {
   animation: flipUnit 0.35s ease-out;
 }
@@ -31,6 +39,7 @@ html {
   line-gap-override: 0%;
   size-adjust: 100%;
 }
+
 @font-face {
   font-family: "Prata Fallback";
   src: local("Georgia"), local("Times New Roman");
@@ -40,23 +49,18 @@ html {
   size-adjust: 106%;
 }
 
-* {
+html, body {
   font-family: Outfit, "Outfit Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 /* Long articles: let the browser skip layout of paragraphs far off screen */
-.article-body > * {
+.article-body>* {
   content-visibility: auto;
   /* height only: the shorthand would also give off-screen blocks a 320px WIDTH */
   contain-intrinsic-block-size: auto 320px;
 }
 
-/* Brand Theme: Clean Sharp Edges - Strictly No Rounded Corners on Buttons, Divs, Sections, Tabs, Modals, Inputs */
-*, *::before, *::after {
-  border-radius: 0px !important;
-}
-
-/* Exception: ONLY the Cart Count badge and loading spinner are rounded */
+/* Clean border-radius utility support for modern rounded cards, pills, and avatars */
 .cart-badge,
 .animate-spin {
   border-radius: 9999px !important;
@@ -74,7 +78,7 @@ a.active hr {
 
 @media (max-width:640px) {
   a.active {
-    background-color: #587a3b;
+    background-color: hsl(92, 35%, 35%);
     color: white;
   }
 }
@@ -109,6 +113,15 @@ a.active hr {
   background: transparent;
 }
 
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
 .text-oswald {
   font-family: 'Oswald', Arial, sans-serif;
 }
@@ -118,9 +131,11 @@ a.active hr {
   background-color: #587a3b !important;
   color: #ffffff !important;
 }
+
 .Toastify__progress-bar--success {
   background-color: #3b5327 !important;
 }
+
 .Toastify__toast {
   border-radius: 0px !important;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;

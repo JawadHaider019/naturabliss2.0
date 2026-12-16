@@ -40,7 +40,7 @@ const ConfirmationModal = ({ isOpen, onClose, onConfirm, itemType, itemName }) =
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-3 sm:p-4">
-      <div className="bg-white rounded-lg shadow-xl max-w-sm sm:max-w-md w-full mx-2">
+      <div className="bg-white rounded-2xl shadow-xl max-w-sm sm:max-w-md w-full mx-2">
         <div className="flex items-center p-4 sm:p-6 border-b border-gray-200">
           <div className="flex-shrink-0">
             <FontAwesomeIcon 
@@ -518,14 +518,14 @@ const CategoriesTab = ({ categories: propCategories, setCategories: propSetCateg
       {loading && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
           <div className="bg-white p-3 sm:p-4 rounded-lg flex items-center text-sm sm:text-base">
-            <div className="animate-spin rounded-full h-5 w-5 sm:h-6 sm:w-6 border-b-2 border-black mr-3"></div>
+            <div className="animate-spin rounded-full h-5 w-5 sm:h-6 sm:w-6 border-b-2 border-[#587a3b] mr-3"></div>
             Loading...
           </div>
         </div>
       )}
 
       {/* Add New Item / Edit Section */}
-      <div className="mb-4 sm:mb-6 p-4 sm:p-5 bg-gray-50 border border-gray-200 rounded-xl shadow-sm">
+      <div className="mb-4 sm:mb-6 p-4 sm:p-5 bg-gray-50 border border-[#E8EFE2] rounded-2xl shadow-sm">
         <h3 className="font-semibold text-gray-900 mb-4 text-base sm:text-lg flex items-center">
           <FontAwesomeIcon 
             icon={editingItem ? faEdit : faPlus} 
@@ -538,7 +538,7 @@ const CategoriesTab = ({ categories: propCategories, setCategories: propSetCateg
           <div className="mb-4">
             <label className="block text-sm font-medium text-gray-700 mb-1">Type</label>
             <select
-              className="w-full px-3 sm:px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-black text-sm sm:text-base bg-white"
+              className="w-full px-3 sm:px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#587a3b] focus:border-[#587a3b] text-sm sm:text-base bg-white"
               value={newCategory.type}
               onChange={(e) => {
                 if (newCategory.imagePreview?.startsWith('blob:')) {
@@ -569,7 +569,7 @@ const CategoriesTab = ({ categories: propCategories, setCategories: propSetCateg
             <input
               type="text"
               placeholder={editingItem ? (editingItem.type === 'dealType' ? 'Deal Type Name' : 'Category Name') : (newCategory.type === 'dealType' ? 'Deal Type Name' : 'Category Name')}
-              className="w-full px-3 sm:px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-black text-sm sm:text-base bg-white"
+              className="w-full px-3 sm:px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#587a3b] focus:border-[#587a3b] text-sm sm:text-base bg-white"
               value={editingItem ? editingItem.name : newCategory.name}
               onChange={(e) => editingItem 
                 ? setEditingItem({...editingItem, name: e.target.value})
@@ -584,7 +584,7 @@ const CategoriesTab = ({ categories: propCategories, setCategories: propSetCateg
               <input
                 type="text"
                 placeholder="Description (optional)"
-                className="w-full px-3 sm:px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-black text-sm sm:text-base bg-white"
+                className="w-full px-3 sm:px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#587a3b] focus:border-[#587a3b] text-sm sm:text-base bg-white"
                 value={editingItem ? editingItem.description || '' : newCategory.description || ''}
                 onChange={(e) => editingItem 
                   ? setEditingItem({...editingItem, description: e.target.value})
@@ -599,7 +599,7 @@ const CategoriesTab = ({ categories: propCategories, setCategories: propSetCateg
           <div className="mb-4">
             <label className="block text-sm font-medium text-gray-700 mb-1">Parent Category (optional for subcategories)</label>
             <select
-              className="w-full px-3 sm:px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-black text-sm sm:text-base bg-white"
+              className="w-full px-3 sm:px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#587a3b] focus:border-[#587a3b] text-sm sm:text-base bg-white"
               value={newCategory.parentId}
               onChange={(e) => {
                 if (e.target.value && newCategory.imagePreview?.startsWith('blob:')) {
@@ -623,7 +623,7 @@ const CategoriesTab = ({ categories: propCategories, setCategories: propSetCateg
 
         {/* Category Image Upload (for creating main category) */}
         {!editingItem && newCategory.type === 'category' && !newCategory.parentId && (
-          <div className="mb-5 p-3.5 bg-white border border-gray-200 rounded-lg">
+          <div className="mb-5 p-3.5 bg-white border border-[#E8EFE2] rounded-2xl">
             <label className="block text-sm font-medium text-gray-800 mb-2 flex items-center">
               <FontAwesomeIcon icon={faImage} className="mr-2 text-black" />
               Category Image
@@ -684,7 +684,7 @@ const CategoriesTab = ({ categories: propCategories, setCategories: propSetCateg
 
         {/* Category Image Upload (for editing main category) */}
         {editingItem && editingItem.type === 'category' && (
-          <div className="mb-5 p-3.5 bg-white border border-gray-200 rounded-lg">
+          <div className="mb-5 p-3.5 bg-white border border-[#E8EFE2] rounded-2xl">
             <label className="block text-sm font-medium text-gray-800 mb-2 flex items-center">
               <FontAwesomeIcon icon={faImage} className="mr-2 text-black" />
               Category Image
@@ -747,7 +747,7 @@ const CategoriesTab = ({ categories: propCategories, setCategories: propSetCateg
           {editingItem ? (
             <>
               <button
-                className="flex-1 px-4 py-2.5 bg-black text-white rounded-lg hover:bg-gray-800 flex items-center justify-center disabled:opacity-50 text-sm sm:text-base font-medium shadow-sm transition-colors"
+                className="flex-1 px-4 py-2.5 bg-[#587a3b] text-white rounded-lg hover:bg-gray-800 flex items-center justify-center disabled:opacity-50 text-sm sm:text-base font-medium shadow-sm transition-colors"
                 onClick={updateItem}
                 disabled={loading}
               >
@@ -765,7 +765,7 @@ const CategoriesTab = ({ categories: propCategories, setCategories: propSetCateg
             </>
           ) : (
             <button
-              className="w-full sm:w-auto px-5 py-2.5 bg-black text-white rounded-lg hover:bg-gray-800 flex items-center justify-center disabled:opacity-50 text-sm sm:text-base font-medium shadow-sm transition-colors"
+              className="w-full sm:w-auto px-5 py-2.5 bg-[#587a3b] text-white rounded-lg hover:bg-gray-800 flex items-center justify-center disabled:opacity-50 text-sm sm:text-base font-medium shadow-sm transition-colors"
               onClick={addCategory}
               disabled={loading}
             >
@@ -786,11 +786,11 @@ const CategoriesTab = ({ categories: propCategories, setCategories: propSetCateg
           Categories & Subcategories
         </h3>
         {categories.length === 0 ? (
-          <div className="text-center py-6 sm:py-8 text-gray-500 text-sm sm:text-base bg-white rounded-lg border border-gray-200">
+          <div className="text-center py-6 sm:py-8 text-gray-500 text-sm sm:text-base bg-white rounded-2xl border border-gray-200">
             No categories found. Create your first category above.
           </div>
         ) : (
-          <div className="overflow-x-auto bg-white rounded-lg border border-gray-200 shadow-sm">
+          <div className="overflow-x-auto bg-white rounded-2xl border border-gray-200 shadow-sm">
             <div className="min-w-full">
               {/* Mobile Card View */}
               <div className="sm:hidden space-y-2.5 p-2.5">
@@ -826,7 +826,7 @@ const CategoriesTab = ({ categories: propCategories, setCategories: propSetCateg
                         </div>
                         <div className="flex items-center space-x-2 flex-shrink-0">
                           <button
-                            className="text-black hover:text-blue-900 disabled:opacity-50 p-1.5"
+                            className="text-[#3b5327] hover:text-[#587a3b] disabled:opacity-50 p-1.5"
                             onClick={() => startEditing(category, 'category')}
                             disabled={loading}
                             title="Edit"
@@ -858,7 +858,7 @@ const CategoriesTab = ({ categories: propCategories, setCategories: propSetCateg
                           </div>
                           <div className="flex items-center space-x-2 flex-shrink-0">
                             <button
-                              className="text-black hover:text-blue-900 disabled:opacity-50 p-1.5"
+                              className="text-[#3b5327] hover:text-[#587a3b] disabled:opacity-50 p-1.5"
                               onClick={() => startEditing(subcategory, 'subcategory', category._id)}
                               disabled={loading}
                               title="Edit"
@@ -941,7 +941,7 @@ const CategoriesTab = ({ categories: propCategories, setCategories: propSetCateg
                         </td>
                         <td className="px-4 py-3 text-sm font-medium">
                           <button
-                            className="text-black hover:text-blue-900 mr-3 disabled:opacity-50 p-1.5"
+                            className="text-[#3b5327] hover:text-[#587a3b] mr-3 disabled:opacity-50 p-1.5"
                             onClick={() => startEditing(category, 'category')}
                             disabled={loading}
                             title="Edit Category"
@@ -975,7 +975,7 @@ const CategoriesTab = ({ categories: propCategories, setCategories: propSetCateg
                           </td>
                           <td className="px-4 py-3 text-sm font-medium">
                             <button
-                              className="text-black hover:text-blue-900 mr-3 disabled:opacity-50 p-1.5"
+                              className="text-[#3b5327] hover:text-[#587a3b] mr-3 disabled:opacity-50 p-1.5"
                               onClick={() => startEditing(subcategory, 'subcategory', category._id)}
                               disabled={loading}
                               title="Edit Subcategory"
@@ -1009,11 +1009,11 @@ const CategoriesTab = ({ categories: propCategories, setCategories: propSetCateg
           Deal Types
         </h3>
         {dealTypes.length === 0 ? (
-          <div className="text-center py-6 sm:py-8 text-gray-500 text-sm sm:text-base bg-white rounded-lg border border-gray-200">
+          <div className="text-center py-6 sm:py-8 text-gray-500 text-sm sm:text-base bg-white rounded-2xl border border-gray-200">
             No deal types found. Create your first deal type above.
           </div>
         ) : (
-          <div className="overflow-x-auto bg-white rounded-lg border border-gray-200 shadow-sm">
+          <div className="overflow-x-auto bg-white rounded-2xl border border-gray-200 shadow-sm">
             <div className="min-w-full">
               {/* Mobile Card View */}
               <div className="sm:hidden space-y-2 p-2.5">
@@ -1026,7 +1026,7 @@ const CategoriesTab = ({ categories: propCategories, setCategories: propSetCateg
                       </div>
                       <div className="flex items-center space-x-2">
                         <button
-                          className="text-black hover:text-blue-900 disabled:opacity-50 p-1"
+                          className="text-[#3b5327] hover:text-[#587a3b] disabled:opacity-50 p-1"
                           onClick={() => startEditing(dealType, 'dealType')}
                           disabled={loading}
                         >
@@ -1078,7 +1078,7 @@ const CategoriesTab = ({ categories: propCategories, setCategories: propSetCateg
                       </td>
                       <td className="px-4 py-3.5 text-sm font-medium">
                         <button
-                          className="text-black hover:text-blue-900 mr-3 disabled:opacity-50 p-1.5"
+                          className="text-[#3b5327] hover:text-[#587a3b] mr-3 disabled:opacity-50 p-1.5"
                           onClick={() => startEditing(dealType, 'dealType')}
                           disabled={loading}
                         >

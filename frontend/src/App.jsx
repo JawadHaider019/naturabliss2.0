@@ -123,7 +123,7 @@ const App = () => {
   }, [location])
 
   return (
-    <div className="px-4 sm:px-[1vw] md:px-[3vw] lg:px-[5vw] flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen w-full">
       <Favicon />
 
       <ToastContainer

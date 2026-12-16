@@ -1,4 +1,5 @@
 import { useContext, useState, useEffect, useMemo, useRef } from "react";
+import { Link } from "react-router-dom";
 import { ShopContext } from "../context/ShopContext";
 import Title from "./Title";
 import ProductItem from "./ProductItem";
@@ -63,28 +64,28 @@ const BestSeller = () => {
     setBestSeller(processedBestSellers);
   }, [processedBestSellers]);
 
-  // Custom Next Arrow Component - Hide on mobile
+  // Custom Next Arrow Component - Vince Care circular style in Natura Bliss olive
   const NextArrow = ({ onClick }) => {
     return (
       <button
-        className="absolute right-2 top-1/2 z-10 -translate-y-1/2 bg-[#587a3b]/90 hover:bg-[#587a3b] text-white rounded-full w-8 h-8 md:w-10 md:h-10 flex items-center justify-center shadow-lg transition-all duration-300 hover:scale-110 border border-white/20 hidden sm:flex"
+        className="absolute right-0 sm:right-1 top-1/2 z-10 -translate-y-1/2 bg-white hover:bg-[#587a3b] text-[#3b5327] hover:text-white rounded-full w-9 h-9 md:w-10 md:h-10 flex items-center justify-center shadow-md transition-all duration-200 border border-[#D2DEC5] hidden sm:flex cursor-pointer"
         onClick={onClick}
         aria-label="Next products"
       >
-        <FaChevronRight size={14} className="md:w-4 md:h-4" />
+        <FaChevronRight size={13} />
       </button>
     );
   };
 
-  // Custom Previous Arrow Component - Hide on mobile
+  // Custom Previous Arrow Component - Vince Care circular style in Natura Bliss olive
   const PrevArrow = ({ onClick }) => {
     return (
       <button
-        className="absolute left-2 top-1/2 z-10 -translate-y-1/2 bg-[#587a3b]/90 hover:bg-[#587a3b] text-white rounded-full w-8 h-8 md:w-10 md:h-10 flex items-center justify-center shadow-lg transition-all duration-300 hover:scale-110 border border-white/20 hidden sm:flex"
+        className="absolute left-0 sm:left-1 top-1/2 z-10 -translate-y-1/2 bg-white hover:bg-[#587a3b] text-[#3b5327] hover:text-white rounded-full w-9 h-9 md:w-10 md:h-10 flex items-center justify-center shadow-md transition-all duration-200 border border-[#D2DEC5] hidden sm:flex cursor-pointer"
         onClick={onClick}
         aria-label="Previous products"
       >
-        <FaChevronLeft size={14} className="md:w-4 md:h-4" />
+        <FaChevronLeft size={13} />
       </button>
     );
   };
@@ -94,8 +95,8 @@ const BestSeller = () => {
     const count = bestSeller.length;
     if (count === 1) return "grid-cols-1 max-w-sm mx-auto";
     if (count === 2) return "grid-cols-1 sm:grid-cols-2 max-w-2xl mx-auto";
-    if (count === 3) return "grid-cols-1 sm:grid-cols-2 md:grid-cols-3 max-w-4xl mx-auto";
-    return "grid-cols-2 sm:grid-cols-2 md:grid-cols-4 max-w-6xl mx-auto";
+    if (count === 3) return "grid-cols-2 sm:grid-cols-3 max-w-4xl mx-auto";
+    return "grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 max-w-6xl mx-auto";
   };
 
   // Enhanced Slick Slider settings with max 4 products
@@ -139,7 +140,19 @@ const BestSeller = () => {
         }
       },
       {
+        // Tablets (641px to 768px): 3 across, not 2. Slick breakpoints are max-width.
         breakpoint: 768,
+        settings: {
+          slidesToShow: Math.min(3, bestSeller.length),
+          slidesToScroll: 1,
+          infinite: bestSeller.length > 3,
+          autoplay: bestSeller.length > 3,
+          dots: true
+        }
+      },
+      {
+        // Large phones: 3 cards would be too narrow to read, so drop back to 2 at Tailwind's sm.
+        breakpoint: 640,
         settings: {
           slidesToShow: Math.min(2, bestSeller.length),
           slidesToScroll: 1,
@@ -180,11 +193,13 @@ const BestSeller = () => {
 
   // Determine if we should show slider based on current screen size logic
   const shouldShowSlider = () => {
-    if (typeof window !== 'undefined' && window.innerWidth < 768) {
-      return bestSeller.length > 2; // Changed from > 1 to > 2
+    // Slide only when there are more products than the row can show at that width,
+    // so the counts here must track the grid/slider columns above: 2, then 3, then 4.
+    if (typeof window !== 'undefined' && window.innerWidth < 640) {
+      return bestSeller.length > 2;
     }
     if (typeof window !== 'undefined' && window.innerWidth < 1024) {
-      return bestSeller.length > 2;
+      return bestSeller.length > 3;
     }
     return bestSeller.length > 4;
   };
@@ -235,12 +250,15 @@ const BestSeller = () => {
   }
 
   return (
-    <div className="my-16 md:my-24">
-      <div className="py-2 text-center text-2xl md:text-3xl">
-        <Title text1={"BEST"} text2={"SELLERS"} />
-        <p className="text-[14px] md:text-[16px] text-gray-600 font-light px-4 max-w-2xl mx-auto">
-          From Nature to Your Shelf. Discover the Organic Skincare Products Everyone's Talking About.
-        </p>
+    <div className="my-12 md:my-14 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="flex items-center justify-between pb-3 mb-5">
+        <Title text1={"OUR BEST"} text2={"SELLING"} />
+        <Link
+          to="/collection"
+          className="text-xs sm:text-sm font-medium text-[#3b5327] underline underline-offset-4 hover:text-[#587a3b] flex-shrink-0 ml-4"
+        >
+          View All
+        </Link>
       </div>
 
       {bestSeller.length === 0 ? (
@@ -252,7 +270,7 @@ const BestSeller = () => {
           <Slider ref={sliderRef} {...sliderSettings}>
             {bestSeller.map((item) => (
               <div key={item._id || item.id} className="px-1 sm:px-2">
-                <div className="mx-1 h-full">
+                <div className="mx-0.5 sm:mx-1.5 h-full">
                   <div className="h-full flex">
                     <ProductItem
                       id={item._id || item.id}
@@ -337,13 +355,13 @@ const BestSeller = () => {
             width: 16px !important;
             border-radius: 9999px !important;
           }
-          /* Ensure proper spacing for 2 items on mobile */
-          @media (max-width: 480px) {
+          /* Tight, balanced spacing for 2 items on mobile */
+          @media (max-width: 640px) {
             .bestseller-slider .slick-slide {
-              padding: 0 8px;
+              padding: 0 2px;
             }
             .bestseller-slider .slick-list {
-              margin: 0 -8px;
+              margin: 0 -2px;
             }
           }
         `}

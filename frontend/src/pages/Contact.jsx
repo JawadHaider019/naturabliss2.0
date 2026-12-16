@@ -386,61 +386,59 @@ const Contact = () => {
   }
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="w-full min-h-screen bg-white border-t border-gray-100">
       <SEO
         title="Contact Natura Bliss Pakistan | Customer Care & WhatsApp Support"
         description="Contact Natura Bliss customer support in Pakistan. WhatsApp +92 324 1572294 for order tracking, skincare guidance, or wholesale inquiries. 24/7 support."
         canonical="https://naturabliss.pk/contact"
       />
       {/* Header Section */}
-      <div className="py-6 border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-4">
+      <div className="bg-[#F5F8F2]/60 border-b border-[#E8EFE2] py-8">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 mb-4">
           <Breadcrumbs items={[{ label: 'Contact Us' }]} />
         </div>
-        <div className="text-center">
-          <div className="text-3xl">
-            <Title text1={'GET IN'} text2={'TOUCH'} />
-          </div>
-          <p className="text-gray-600 text-base max-w-2xl mx-auto px-4">
-            We'd love to hear from you. Send us a message and we'll respond as soon as possible.
+        <div className="text-center max-w-2xl mx-auto px-4">
+          <Title text1={'GET IN'} text2={'TOUCH'} />
+          <p className="text-gray-600 text-sm sm:text-base mt-1">
+            We&apos;d love to hear from you. Send us a message and we&apos;ll respond as soon as possible.
           </p>
         </div>
       </div>
 
       {/* Main Content - Form with Sidebar */}
-      <div className="w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-5">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 lg:gap-8">
           {/* Contact Form - 3 columns */}
-          <div className="lg:col-span-3 p-4">
-            <div className="bg-white border border-gray-200 rounded-lg shadow-sm">
-              <div className="p-6 border-b border-gray-200">
-                <h2 className="text-2xl font-bold text-gray-900">Send Us a Message</h2>
-                <p className="text-gray-600 mt-1">Fill out the form below and we'll get back to you soon</p>
+          <div className="lg:col-span-3">
+            <div className="bg-white border border-[#E8EFE2] rounded-2xl shadow-sm overflow-hidden">
+              <div className="p-6 border-b border-[#E8EFE2] bg-[#F5F8F2]/50">
+                <h2 className="prata-regular text-2xl text-[#17220E]">Send Us a Message</h2>
+                <p className="text-gray-600 text-sm mt-1">Fill out the form below and we&apos;ll get back to you soon</p>
               </div>
 
               <form onSubmit={handleSubmit} className="p-6 space-y-4">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Full Name *</label>
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#3b5327] mb-1.5">Full Name *</label>
                     <input
                       type="text"
                       name="name"
                       value={formData.name}
                       onChange={handleInputChange}
                       placeholder="Enter your full name"
-                      className="w-full border border-gray-300 p-3 focus:outline-none focus:border-black transition-all bg-white rounded-lg"
+                      className="w-full border border-[#E8EFE2] p-3 focus:outline-none focus:border-[#587a3b] transition-all bg-[#F5F8F2]/30 rounded-xl text-sm"
                       required
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Email Address *</label>
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#3b5327] mb-1.5">Email Address *</label>
                     <input
                       type="email"
                       name="email"
                       value={formData.email}
                       onChange={handleInputChange}
                       placeholder="Enter your email address"
-                      className="w-full border border-gray-300 p-3 focus:outline-none focus:border-black transition-all bg-white rounded-lg"
+                      className="w-full border border-[#E8EFE2] p-3 focus:outline-none focus:border-[#587a3b] transition-all bg-[#F5F8F2]/30 rounded-xl text-sm"
                       required
                     />
                   </div>
@@ -448,23 +446,23 @@ const Contact = () => {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#3b5327] mb-1.5">Phone Number</label>
                     <input
                       type="tel"
                       name="phone"
                       value={formData.phone}
                       onChange={handleInputChange}
                       placeholder="Enter your phone number"
-                      className="w-full border border-gray-300 p-3 focus:outline-none focus:border-black transition-all bg-white rounded-lg"
+                      className="w-full border border-[#E8EFE2] p-3 focus:outline-none focus:border-[#587a3b] transition-all bg-[#F5F8F2]/30 rounded-xl text-sm"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Subject *</label>
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#3b5327] mb-1.5">Subject *</label>
                     <select
                       name="subject"
                       value={formData.subject}
                       onChange={handleInputChange}
-                      className="w-full border border-gray-300 p-3 focus:outline-none focus:border-black transition-all bg-white rounded-lg"
+                      className="w-full border border-[#E8EFE2] p-3 focus:outline-none focus:border-[#587a3b] transition-all bg-[#F5F8F2]/30 rounded-xl text-sm"
                       required
                     >
                       <option value="">Select a subject</option>
@@ -475,21 +473,21 @@ const Contact = () => {
                       <option value="suggestions">Suggestions</option>
                       <option value="partnership">Partnership</option>
                       <option value="technical-support">Technical Support</option>
-                      <option value="shipping-issues">Shipping & Delivery Issues</option>
+                      <option value="shipping-issues">Shipping &amp; Delivery Issues</option>
                       <option value="other">Other</option>
                     </select>
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Your Message *</label>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#3b5327] mb-1.5">Your Message *</label>
                   <textarea
                     name="message"
                     value={formData.message}
                     onChange={handleInputChange}
                     placeholder="Tell us how we can help you..."
                     rows="5"
-                    className="w-full border border-gray-300 p-3 focus:outline-none focus:border-black transition-all bg-white resize-none rounded-lg"
+                    className="w-full border border-[#E8EFE2] p-3 focus:outline-none focus:border-[#587a3b] transition-all bg-[#F5F8F2]/30 resize-none rounded-xl text-sm"
                     required
                   ></textarea>
                 </div>
@@ -497,7 +495,7 @@ const Contact = () => {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full bg-[#587a3b] text-white py-3 px-6 font-semibold text-base hover:bg-[#486530] transition-all mt-4 disabled:opacity-50 disabled:cursor-not-allowed rounded-lg shadow-sm"
+                  className="w-full bg-[#587a3b] text-white py-3.5 px-6 font-semibold text-sm uppercase tracking-wider hover:bg-[#486530] transition-all mt-2 disabled:opacity-50 disabled:cursor-not-allowed rounded-xl shadow-sm cursor-pointer"
                 >
                   {submitting ? 'Sending...' : 'Send Message'}
                 </button>
@@ -506,44 +504,44 @@ const Contact = () => {
           </div>
 
           {/* Sidebar - Contact Information - 2 columns */}
-          <div className="lg:col-span-2 p-4">
-            <div className="bg-white p-6 border border-gray-200 rounded-lg shadow-sm sticky top-6">
-              <h3 className="text-xl font-bold text-gray-900 mb-6 border-b border-gray-200 pb-4">
+          <div className="lg:col-span-2">
+            <div className="bg-[#F5F8F2] p-6 sm:p-7 border border-[#E8EFE2] rounded-2xl sticky top-28">
+              <h3 className="prata-regular text-xl text-[#17220E] mb-6 border-b border-[#E8EFE2] pb-4">
                 Contact Info
               </h3>
 
-              <div className="space-y-6">
+              <div className="space-y-5">
                 <div className="flex items-start space-x-4">
-                  <div className="bg-[#587a3b] w-12 h-12 flex items-center justify-center rounded-full flex-shrink-0">
-                    <FontAwesomeIcon icon={faPhone} className="text-white text-lg" />
+                  <div className="bg-[#587a3b] w-11 h-11 flex items-center justify-center rounded-full flex-shrink-0">
+                    <FontAwesomeIcon icon={faPhone} className="text-white text-base" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-gray-900 text-base">Phone</h4>
-                    <p className="text-gray-600 text-base mt-1">
+                    <h4 className="font-semibold text-[#17220E] text-sm">Phone</h4>
+                    <p className="text-gray-600 text-sm mt-0.5">
                       {businessInfo.contact?.customerSupport?.phone || "+92-317 5546007"}
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-start space-x-4">
-                  <div className="bg-[#587a3b] w-12 h-12 flex items-center justify-center rounded-full flex-shrink-0">
-                    <FontAwesomeIcon icon={faEnvelope} className="text-white text-lg" />
+                  <div className="bg-[#587a3b] w-11 h-11 flex items-center justify-center rounded-full flex-shrink-0">
+                    <FontAwesomeIcon icon={faEnvelope} className="text-white text-base" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-gray-900 text-base">Email</h4>
-                    <p className="text-gray-600 text-base mt-1">
+                    <h4 className="font-semibold text-[#17220E] text-sm">Email</h4>
+                    <p className="text-gray-600 text-sm mt-0.5">
                       {businessInfo.contact?.customerSupport?.email || "naturabliss@gmail.com"}
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-start space-x-4">
-                  <div className="bg-[#587a3b] w-12 h-12 flex items-center justify-center rounded-full flex-shrink-0">
-                    <FontAwesomeIcon icon={faMapMarkerAlt} className="text-white text-lg" />
+                  <div className="bg-[#587a3b] w-11 h-11 flex items-center justify-center rounded-full flex-shrink-0">
+                    <FontAwesomeIcon icon={faMapMarkerAlt} className="text-white text-base" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-gray-900 text-base">Address</h4>
-                    <p className="text-gray-600 text-sm mt-1 leading-relaxed">
+                    <h4 className="font-semibold text-[#17220E] text-sm">Address</h4>
+                    <p className="text-gray-600 text-sm mt-0.5 leading-relaxed">
                       {businessInfo.location?.displayAddress || "123 Natural Street, Green Valley, PK"}
                     </p>
                   </div>
@@ -551,8 +549,8 @@ const Contact = () => {
               </div>
 
               {/* Social Media */}
-              <div className="mt-8 pt-6 border-t border-gray-200">
-                <h4 className="font-semibold text-gray-900 mb-4 text-base">Follow Us</h4>
+              <div className="mt-7 pt-6 border-t border-[#E8EFE2]">
+                <h4 className="font-semibold text-[#17220E] mb-3 text-sm">Follow Us</h4>
                 <div className="flex space-x-3">
                   {socialPlatforms.map((platform) => {
                     const socialUrl = businessInfo.socialMedia?.[platform.key];
@@ -590,18 +588,16 @@ const Contact = () => {
       </div>
 
       {/* Full Width Locations Section */}
-      <div className="w-full py-12 border-t border-gray-200">
-        <div className="w-full px-4">
-          <div className="text-center mb-12">
-            <div className="text-3xl">
-              <Title text1={'OUR'} text2={'LOCATIONS'} />
-            </div>
-            <p className="text-gray-600 mt-2 max-w-2xl mx-auto text-lg">
+      <div className="w-full py-12 border-t border-[#E8EFE2] bg-[#F5F8F2]/40">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-10">
+            <Title text1={'OUR'} text2={'LOCATIONS'} />
+            <p className="text-gray-600 mt-1 max-w-2xl mx-auto text-sm sm:text-base">
               Visit our stores and facilities across multiple locations
             </p>
           </div>
 
-          <div className={`w-full grid gap-8 ${stores.length === 1 ? 'grid-cols-1 max-w-4xl mx-auto' :
+          <div className={`w-full grid gap-6 ${stores.length === 1 ? 'grid-cols-1 max-w-4xl mx-auto' :
             stores.length === 2 ? 'grid-cols-1 lg:grid-cols-2' :
               stores.length === 3 ? 'grid-cols-1 lg:grid-cols-3' :
                 stores.length >= 4 ? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-4' :
@@ -613,30 +609,26 @@ const Contact = () => {
               const mapUrl = getMapUrlWithZoom(store, storeId);
 
               return (
-                <div key={storeId} className="bg-white border border-gray-200 rounded-xl p-6 hover:shadow-lg transition-all duration-300 group">
+                <div key={storeId} className="bg-white border border-[#E8EFE2] rounded-2xl p-6 hover:border-[#587a3b] hover:shadow-md transition-all duration-300 group">
                   <div className="flex items-start justify-between mb-4">
                     <div className="flex items-center gap-3">
-                      <h4 className="font-bold text-gray-900 text-lg group-hover:text-[#587a3b] transition-colors">
+                      <h4 className="prata-regular text-[#17220E] text-lg group-hover:text-[#587a3b] transition-colors">
                         {store.storeName}
                       </h4>
                     </div>
-                    <span className={`px-3 py-1 rounded-full text-xs font-medium ${store.storeType === 'retail' ? 'bg-blue-100 text-blue-800' :
-                        store.storeType === 'warehouse' ? 'bg-orange-100 text-orange-800' :
-                          'bg-purple-100 text-purple-800'
-                      }`}>
+                    <span className="px-3 py-1 rounded-full text-xs font-medium bg-[#F5F8F2] border border-[#D2DEC5] text-[#3b5327]">
                       {store.storeType || 'store'}
                     </span>
                   </div>
 
-                  <div className="space-y-4 mb-4">
+                  <div className="space-y-3 mb-4">
                     <div className="flex items-start space-x-3">
-                      <FontAwesomeIcon icon={faMapMarkerAlt} className="text-gray-600 mt-1 text-sm flex-shrink-0" />
+                      <FontAwesomeIcon icon={faMapMarkerAlt} className="text-[#587a3b] mt-1 text-sm flex-shrink-0" />
                       <div>
-                        <p className="text-gray-800 font-semibold text-sm">{store.location?.displayName}</p>
+                        <p className="text-[#17220E] font-semibold text-sm">{store.location?.displayName}</p>
                         {store.location?.address && (
-                          <p className="text-gray-600 text-md mt-1">
+                          <p className="text-gray-600 text-xs mt-1">
                             {store.location.address.street && `${store.location.address.street} `}
-                          
                           </p>
                         )}
                       </div>
@@ -644,16 +636,16 @@ const Contact = () => {
 
                     {store.contact?.phone && (
                       <div className="flex items-center space-x-3">
-                        <FontAwesomeIcon icon={faPhone} className="text-gray-600 text-sm flex-shrink-0" />
+                        <FontAwesomeIcon icon={faPhone} className="text-[#587a3b] text-sm flex-shrink-0" />
                         <p className="text-gray-700 text-sm">{store.contact.phone}</p>
                       </div>
                     )}
 
                     {store.operatingHours && (
                       <div className="flex items-start space-x-3 text-sm">
-                        <FontAwesomeIcon icon={faClock} className="text-gray-500 flex-shrink-0 mt-0.5" />
+                        <FontAwesomeIcon icon={faClock} className="text-[#587a3b] flex-shrink-0 mt-0.5" />
                         <div>
-                          <span className="text-gray-600 font-medium">
+                          <span className="text-gray-600 font-medium text-xs sm:text-sm">
                             {getOperatingHoursSummary(store.operatingHours)}
                           </span>
                           {(() => {
@@ -678,14 +670,14 @@ const Contact = () => {
 
                     {store.contact?.manager && (
                       <div className="flex items-center space-x-3 text-sm">
-                        <FontAwesomeIcon icon={faUserCog} className="text-gray-500 flex-shrink-0" />
-                        <span className="text-gray-600">Manager: {store.contact.manager}</span>
+                        <FontAwesomeIcon icon={faUserCog} className="text-[#587a3b] flex-shrink-0" />
+                        <span className="text-gray-600 text-xs sm:text-sm">Manager: {store.contact.manager}</span>
                       </div>
                     )}
 
                     {store.status && (
                       <div className="flex justify-start">
-                        <span className={`px-3 py-1 rounded-full text-xs font-medium ${store.status === 'active' ? 'bg-green-100 text-green-800' :
+                        <span className={`px-3 py-1 rounded-full text-xs font-medium ${store.status === 'active' ? 'bg-[#F5F8F2] border border-[#D2DEC5] text-[#3b5327]' :
                             store.status === 'inactive' ? 'bg-red-100 text-red-800' :
                               'bg-yellow-100 text-yellow-800'
                           }`}>
@@ -695,24 +687,23 @@ const Contact = () => {
                     )}
                   </div>
 
-                  {/* Enhanced Map Card with External Zoom Controls */}
+                  {/* Enhanced Map Card */}
                   {store.location?.googleMapsEmbed && (
                     <div className="mt-4">
-                      <div className="border border-gray-200 rounded-lg overflow-hidden group/map">
+                      <div className="border border-[#E8EFE2] rounded-xl overflow-hidden group/map">
                         <div className="relative">
                           <iframe
                             title={`Location - ${store.storeName}`}
                             src={mapUrl}
                             width="100%"
-                            height="350"
+                            height="320"
                             style={{ border: 0 }}
                             allowFullScreen
                             loading="lazy"
                             referrerPolicy="no-referrer-when-downgrade"
-                            className="transition-opacity group-hover/map:opacity-90"
+                            className="transition-opacity group-hover/map:opacity-95"
                             key={mapUrl}
                           />
-                          <div className="absolute inset-0 bg-black bg-opacity-0 group-hover/map:bg-opacity-10 transition-all duration-300 pointer-events-none"></div>
                         </div>
                       </div>
                     </div>

@@ -103,13 +103,13 @@ const OtherTab = () => {
   if (loading) {
     return (
       <div className="p-4 bg-gray-50 rounded-lg flex justify-center items-center h-32">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-black"></div>
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#587a3b]"></div>
       </div>
     );
   }
 
   return (
-    <div className="p-6 bg-gray-50 rounded-xl space-y-6 max-w-3xl">
+    <div className="p-6 bg-[#F5F8F2]/60 rounded-2xl border border-[#E8EFE2] space-y-6 w-full">
       {/* Toast Notification */}
       {toast.show && (
         <Toast 
@@ -134,7 +134,7 @@ const OtherTab = () => {
           <input
             type="number"
             min="0"
-            className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-black transition-colors"
+            className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#587a3b] focus:border-[#587a3b] transition-colors"
             value={deliverySettings.fixedCharge}
             onChange={(e) =>
               setDeliverySettings({
@@ -229,7 +229,7 @@ const OtherTab = () => {
 
         {/* Save Button */}
         <button
-          className="px-6 py-3 bg-black text-white font-semibold rounded-lg hover:bg-gray-800 focus:ring-2 focus:ring-offset-2 focus:ring-black transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-sm"
+          className="px-6 py-3 bg-[#587a3b] text-white font-semibold rounded-lg hover:bg-gray-800 focus:ring-2 focus:ring-offset-2 focus:ring-[#587a3b] transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-sm"
           onClick={saveSettings}
           disabled={saving}
         >

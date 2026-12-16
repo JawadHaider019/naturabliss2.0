@@ -40,12 +40,12 @@ const Testimonial = () => {
     }, []);
 
     const sliderSettings = {
-        dots: false,
-        infinite: testimonials.length > 1,
+        dots: true,
+        infinite: testimonials.length > 3,
         speed: 600,
-        slidesToShow: 1,
+        slidesToShow: Math.min(3, testimonials.length),
         slidesToScroll: 1,
-        autoplay: testimonials.length > 1,
+        autoplay: testimonials.length > 3,
         autoplaySpeed: 6000,
         arrows: false,
         accessibility: false,
@@ -55,6 +55,38 @@ const Testimonial = () => {
             setActiveSlide(next);
             sanitizeSlickAria();
         },
+        responsive: [
+            {
+                breakpoint: 1024,
+                settings: {
+                    slidesToShow: Math.min(2, testimonials.length),
+                    slidesToScroll: 1,
+                    infinite: testimonials.length > 2,
+                }
+            },
+            {
+                breakpoint: 640,
+                settings: {
+                    slidesToShow: 1,
+                    slidesToScroll: 1,
+                    infinite: testimonials.length > 1,
+                }
+            }
+        ],
+        appendDots: dots => (
+            <div className="mt-6">
+                <ul className="flex justify-center items-center gap-1.5 m-0 p-0">{dots}</ul>
+            </div>
+        ),
+        customPaging: i => (
+            <button
+                type="button"
+                className="p-1.5 inline-flex items-center justify-center focus:outline-none"
+                aria-label={`Go to testimonial ${i + 1}`}
+            >
+                <span className="w-2 h-2 rounded-full bg-[#B2C79E] transition-all duration-200 hover:bg-[#587a3b] block" />
+            </button>
+        )
     };
 
     const getPlatformInfo = (platform) => {
@@ -90,42 +122,42 @@ const Testimonial = () => {
     }
 
     return (
-        <section className="relative my-16 px-4 sm:px-8 lg:px-16 max-w-6xl mx-auto">
-            {/* Header Title */}
-            <div className="py-2 text-center text-2xl md:text-3xl mb-8">
-                <Title text1={'CUSTOMER'} text2={'TESTIMONIALS'} />
-                <p className="text-[14px] md:text-[16px] text-gray-600 font-light px-4 max-w-2xl mx-auto">
-                    Discover genuine stories and experiences shared by our valued customers.
-                </p>
-            </div>
+        <section className="relative my-14 py-14 sm:py-16 px-4 sm:px-6 lg:px-8 bg-white overflow-hidden">
+            {/* Soft Olive Radial Glow on White Background */}
+            <div
+                aria-hidden="true"
+                className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] sm:w-[760px] h-[280px] sm:h-[360px] rounded-full bg-[#587a3b]/15 blur-3xl"
+            />
+            <div className="relative z-10 max-w-[1440px] mx-auto">
+                {/* Header Title */}
+                <div className="text-center mb-8 sm:mb-10">
+                    <Title text1={'WHAT OUR'} text2={'CUSTOMERS SAY'} />
+                    <p className="text-xs sm:text-sm text-gray-600 font-normal px-4 max-w-xl mx-auto">
+                        Discover genuine stories and experiences shared by our valued customers across Pakistan.
+                    </p>
+                </div>
 
-            {/* Testimonial Card Container */}
-            <div className="relative group">
-                {/* Navigation Buttons */}
-                {testimonials.length > 1 && (
-                    <>
-                        <button
-                            aria-label="Previous Testimonial"
-                            onClick={() => sliderRef.current?.slickPrev()}
-                            className="absolute -left-2 sm:-left-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/95 border border-gray-200 shadow-lg flex items-center justify-center text-gray-700 hover:text-white hover:bg-[#587a3b] hover:border-[#587a3b] transition-all duration-300 active:scale-95"
-                        >
-                            <IoIosArrowBack size={20} className="relative right-0.5" />
-                        </button>
+                {/* Testimonial Cards Carousel */}
+                <div className="relative group testimonial-slider">
+                    {testimonials.length > 1 && (
+                        <>
+                            <button
+                                aria-label="Previous Testimonial"
+                                onClick={() => sliderRef.current?.slickPrev()}
+                                className="hidden sm:flex absolute -left-3 lg:-left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white border border-[#D2DEC5] shadow-md items-center justify-center text-[#3b5327] hover:text-white hover:bg-[#587a3b] hover:border-[#587a3b] transition-all duration-200 cursor-pointer"
+                            >
+                                <IoIosArrowBack size={18} className="relative right-0.5" />
+                            </button>
 
-                        <button
-                            aria-label="Next Testimonial"
-                            onClick={() => sliderRef.current?.slickNext()}
-                            className="absolute -right-2 sm:-right-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/95 border border-gray-200 shadow-lg flex items-center justify-center text-gray-700 hover:text-white hover:bg-[#587a3b] hover:border-[#587a3b] transition-all duration-300 active:scale-95"
-                        >
-                            <IoIosArrowForward size={20} className="relative left-0.5" />
-                        </button>
-                    </>
-                )}
-
-                {/* Slider */}
-                <div className="rounded-3xl bg-gradient-to-b from-white  to-neutral-50  shadow-sm p-6 sm:p-12 md:p-14 relative overflow-hidden">
-                    {/* Background Decorative Quote Mark */}
-                    <FaQuoteLeft className="absolute top-4 left-6  sm:top-8 sm:left-10 text-[#587a3b]/60 text-6xl sm:text-8xl select-none pointer-events-none z-10 opacity-80" />
+                            <button
+                                aria-label="Next Testimonial"
+                                onClick={() => sliderRef.current?.slickNext()}
+                                className="hidden sm:flex absolute -right-3 lg:-right-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white border border-[#D2DEC5] shadow-md items-center justify-center text-[#3b5327] hover:text-white hover:bg-[#587a3b] hover:border-[#587a3b] transition-all duration-200 cursor-pointer"
+                            >
+                                <IoIosArrowForward size={18} className="relative left-0.5" />
+                            </button>
+                        </>
+                    )}
 
                     <Slider ref={sliderRef} {...sliderSettings}>
                         {testimonials.map((testimonial, index) => {
@@ -133,60 +165,51 @@ const Testimonial = () => {
                             const ratingCount = Math.min(5, Math.max(1, Number(testimonial.rating) || 5));
 
                             return (
-                                <div key={testimonial._id || index} className="outline-none">
-                                    <div className="max-w-3xl mx-auto text-center pt-10 flex flex-col items-center justify-center relative z-10 px-2 sm:px-6">
+                                <div key={testimonial._id || index} className="px-2 sm:px-3 outline-none h-full">
+                                    <div className="bg-white border border-[#E8EFE2] rounded-2xl p-6 shadow-[0_8px_30px_rgba(88,122,59,0.08)] hover:shadow-[0_12px_36px_rgba(88,122,59,0.14)] transition-shadow h-full flex flex-col justify-between min-h-[220px]">
+                                        <div>
+                                            {/* 5-Star Rating & Quote Icon */}
+                                            <div className="flex items-center justify-between mb-4">
+                                                <div className="flex items-center gap-1">
+                                                    {[...Array(ratingCount)].map((_, i) => (
+                                                        <FaStar key={i} className="text-amber-400 text-sm" />
+                                                    ))}
+                                                </div>
+                                                <FaQuoteLeft className="text-[#D2DEC5] text-xl" />
+                                            </div>
 
-                                        {/* 5-Star Rating */}
-                                        <div className="flex items-center gap-1.5 mb-5">
-                                            {[...Array(ratingCount)].map((_, i) => (
-                                                <FaStar key={i} className="text-amber-400 text-base sm:text-lg drop-shadow-sm" />
-                                            ))}
+                                            {/* Quote Text */}
+                                            <p className="text-sm text-gray-700 leading-relaxed line-clamp-4">
+                                                &ldquo;{testimonial.content}&rdquo;
+                                            </p>
                                         </div>
 
-                                        {/* Quote Text */}
-                                        <p className="text-base sm:text-xl md:text-2xl font-normal text-gray-800 leading-relaxed sm:leading-loose tracking-wide italic">
-                                            "{testimonial.content}"
-                                        </p>
-
                                         {/* Author and Platform info */}
-                                        <div className="mt-7 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3">
-                                            <span className="font-semibold text-gray-900 text-sm sm:text-base tracking-wide">
-                                                {testimonial.name || 'Anonymous Customer'}
+                                        <div className="mt-5 pt-4 border-t border-gray-100 flex items-center justify-between gap-2">
+                                            <span className="font-semibold text-[#17220E] text-sm truncate">
+                                                {testimonial.name || 'Verified Customer'}
                                             </span>
-                                            <div className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border border-gray-100 ${platform.bg}`}>
+                                            <div className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium border border-gray-100 flex-shrink-0 ${platform.bg}`}>
                                                 {platform.icon}
                                                 <span>{platform.label}</span>
                                             </div>
                                         </div>
-
                                     </div>
                                 </div>
                             );
                         })}
                     </Slider>
                 </div>
-
-                {/* Custom Pagination Indicator Dots */}
-                {testimonials.length > 1 && (
-                    <div className="flex justify-center items-center gap-1 mt-6">
-                        {testimonials.map((_, idx) => (
-                            <button
-                                key={idx}
-                                aria-label={`Go to slide ${idx + 1}`}
-                                onClick={() => sliderRef.current?.slickGoTo(idx)}
-                                className="p-2 inline-flex items-center justify-center focus:outline-none"
-                            >
-                                <span
-                                    className={`h-2 rounded-full transition-colors duration-200 block ${activeSlide === idx
-                                        ? 'w-6 bg-[#587a3b]'
-                                        : 'w-2 bg-gray-300 hover:bg-gray-400'
-                                    }`}
-                                />
-                            </button>
-                        ))}
-                    </div>
-                )}
             </div>
+            <style>{`
+              .testimonial-slider .slick-track { display: flex !important; }
+              .testimonial-slider .slick-slide { height: inherit !important; }
+              .testimonial-slider .slick-slide > div { height: 100%; }
+              .testimonial-slider .slick-dots li.slick-active span {
+                width: 1.5rem !important;
+                background-color: #587a3b !important;
+              }
+            `}</style>
         </section>
     );
 };

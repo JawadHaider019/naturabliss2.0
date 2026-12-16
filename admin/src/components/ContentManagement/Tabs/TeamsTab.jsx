@@ -393,7 +393,7 @@ const TeamsTab = () => {
       {/* Modal */}
       {showModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-lg shadow-xl max-w-md w-full">
+          <div className="bg-white rounded-2xl shadow-xl max-w-md w-full">
             <div className="p-6">
               <div className="flex items-center mb-4">
                 <FontAwesomeIcon
@@ -421,7 +421,7 @@ const TeamsTab = () => {
                   className={`px-4 py-2 text-white rounded transition-colors ${
                     modalConfig.type === 'error'
                       ? 'bg-red-600 hover:bg-red-700'
-                      : 'bg-blue-600 hover:bg-blue-700'
+                      : 'bg-[#587a3b] hover:bg-[#486530]'
                   }`}
                 >
                   {modalConfig.confirmText}
@@ -509,7 +509,7 @@ const TeamsTab = () => {
               type="text"
               value={teamName}
               onChange={(e) => setTeamName(e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-black shadow-sm"
+              className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-[#587a3b] shadow-sm"
               placeholder="Enter team member's full name"
               required
               disabled={loading}
@@ -526,7 +526,7 @@ const TeamsTab = () => {
               type="text"
               value={teamRole}
               onChange={(e) => setTeamRole(e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-black shadow-sm"
+              className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-[#587a3b] shadow-sm"
               placeholder="e.g. Product Manager, Designer"
               required
               disabled={loading}
@@ -543,7 +543,7 @@ const TeamsTab = () => {
               value={teamDescription}
               onChange={(e) => setTeamDescription(e.target.value)}
               rows={4}
-              className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-black shadow-sm"
+              className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-[#587a3b] shadow-sm"
               placeholder="Enter team member's bio or description"
               disabled={loading}
             />
@@ -553,7 +553,7 @@ const TeamsTab = () => {
             <button
               type="submit"
               disabled={loading}
-              className="px-4 py-2 bg-black text-white shadow-sm transition-colors flex items-center space-x-2 hover:bg-gray-800 disabled:bg-gray-400 disabled:cursor-not-allowed"
+              className="px-4 py-2 bg-[#587a3b] text-white shadow-sm transition-colors flex items-center space-x-2 hover:bg-gray-800 disabled:bg-gray-400 disabled:cursor-not-allowed"
             >
               <FontAwesomeIcon icon={isEditing ? faSave : faUserPlus} />
               <span>
@@ -677,7 +677,7 @@ const TeamsTab = () => {
                     <button
                       onClick={() => handleEdit(team)}
                       disabled={loading || orderLoading}
-                      className="flex-1 px-3 py-2 text-sm bg-black text-white shadow-sm flex items-center justify-center space-x-2 hover:bg-gray-800 disabled:bg-gray-400 disabled:cursor-not-allowed"
+                      className="flex-1 px-3 py-2 text-sm bg-[#587a3b] text-white shadow-sm flex items-center justify-center space-x-2 hover:bg-gray-800 disabled:bg-gray-400 disabled:cursor-not-allowed"
                     >
                       <FontAwesomeIcon icon={faEdit} />
                       <span>Edit</span>

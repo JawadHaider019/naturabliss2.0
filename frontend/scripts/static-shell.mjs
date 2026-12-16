@@ -32,22 +32,28 @@ const icon = (C, props = {}) => renderToStaticMarkup(h(C, props));
 // ---------------------------------------------------------------------------------------------
 // Navbar
 // ---------------------------------------------------------------------------------------------
-const NAV = [['/', 'HOME'], ['/collection', 'COLLECTION'], ['/about', 'ABOUT'], ['/blog', 'BLOG'], ['/contact', 'CONTACT']];
-const isActive = (to, path) => (to === '/' ? path === '/' : path === to || path.startsWith(`${to}/`));
+const FALLBACK_NAV_CATEGORIES = ['Hair Oil', 'Shampoo', 'Soap Bar', 'Gluta Line', 'Cold Pressed Oils', 'Honey & Ghee'];
+const isActive = (to, path) => (to === '/' ? path === '/' : path === to || (to.indexOf('?') === -1 && path.startsWith(`${to}/`)));
 const svg = (cls, sw, d) => `<svg xmlns="http://www.w3.org/2000/svg" class="${cls}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="${sw}"><path stroke-linecap="round" stroke-linejoin="round" d="${d}"></path></svg>`;
 
-export function staticNavbar(path, logoUrl) {
-  const links = NAV.map(([to, label]) => `<a href="${to}" class="flex flex-col items-center gap-1 transition-colors duration-200 ${isActive(to, path) ? 'text-[#587a3b] font-semibold' : 'hover:text-[#587a3b]'}"${isActive(to, path) ? ' aria-current="page"' : ''}><p>${label}</p><hr class="hidden h-[2px] w-2/4 border-none bg-[#587a3b]"></a>`).join('');
-  return `<div class="sticky top-0 z-50 bg-white">
-<div class="bg-[#4a6732] text-white text-[11px] sm:text-xs py-1.5 px-3 text-center font-medium tracking-wide flex items-center justify-center gap-1.5 shadow-sm"><span>🇵🇰</span><span><strong>Cash on Delivery Across Pakistan</strong> &bull; 100% Pure &amp; Organic &bull; Fast Doorstep Delivery</span></div>
-<div class="flex items-center justify-between py-1 font-medium">
-<a href="/"><img src="${esc(logoUrl)}" alt="Natura Bliss Logo" width="80" height="80" class="w-14 sm:w-20 h-14 sm:h-20 object-contain"></a>
-<nav aria-label="Main Navigation" class="hidden gap-6 text-sm text-gray-700 sm:flex">${links}</nav>
-<div class="flex items-center gap-6">
+export function staticNavbar(path, logoUrl, categories = []) {
+  const catNames = (Array.isArray(categories) && categories.length > 0
+    ? categories.map(c => (typeof c === 'string' ? c : (c.name || c.title || '')).trim()).filter(Boolean)
+    : FALLBACK_NAV_CATEGORIES);
+  const navItems = [['/collection', 'ALL PRODUCTS'], ...catNames.map(c => [categoryPath(c), c.toUpperCase()])];
+  const links = navItems.map(([to, label]) => `<a href="${esc(to)}" class="whitespace-nowrap py-3 inline-flex items-center gap-1 transition-colors duration-200 ${isActive(to, path) ? 'text-[#587a3b] font-semibold' : 'hover:text-[#587a3b]'}"${isActive(to, path) ? ' aria-current="page"' : ''}><span>${esc(label)}</span><svg class="w-3.5 h-3.5 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>`).join('');
+  return `<div class="sticky top-0 z-50 bg-white border-b border-gray-100 shadow-sm">
+<div class="relative bg-[#587a3b] text-white text-[11px] sm:text-xs py-2 px-8 text-center font-medium tracking-wider uppercase flex items-center justify-center gap-2"><span><strong>Cash on Delivery Across Pakistan</strong> &bull; 100% Pure &amp; Organic &bull; Fast Doorstep Delivery</span></div>
+<div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between py-1.5 gap-4">
+<a href="/" class="flex-shrink-0 flex items-center"><img src="${esc(logoUrl)}" alt="Natura Bliss Logo" width="80" height="80" class="w-14 sm:w-20 h-14 sm:h-20 object-contain"></a>
+<nav aria-label="Main Navigation" class="hidden lg:flex items-center justify-center gap-5 xl:gap-6 text-xs font-medium tracking-wide text-gray-700 flex-wrap">${links}</nav>
+<div class="flex items-center gap-4 sm:gap-5">
 <a href="/orders" class="relative cursor-pointer group" title="Orders">${svg('w-5 h-5 text-gray-800 group-hover:text-[#587a3b] transition-colors duration-200 cursor-pointer', 1.8, 'M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4')}</a>
-<div class="group relative"><a href="/login" class="cursor-pointer" title="Account">${svg('w-5 h-5 text-gray-800 group-hover:text-[#587a3b] transition-colors duration-200', 1.8, 'M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z')}</a></div>
+<div class="group relative"><a href="/login" class="cursor-pointer flex items-center gap-1.5" title="Account">${svg('w-5 h-5 text-gray-800 group-hover:text-[#587a3b] transition-colors duration-200', 1.8, 'M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z')}</a></div>
 <a href="/cart" class="relative group" title="Cart">${svg('w-5 h-5 text-gray-800 group-hover:text-[#587a3b] transition-colors duration-200 cursor-pointer', 1.8, 'M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z')}<p class="cart-badge absolute bottom-[-5px] right-[-5px] aspect-square w-4 rounded-full bg-[#587a3b] text-center text-[8px] leading-4 text-white font-bold">0</p></a>
-<div class="cursor-pointer sm:hidden" title="Menu">${svg('w-6 h-6 text-gray-800 hover:text-[#587a3b] transition-colors duration-200', 2, 'M4 6h16M4 12h16M4 18h16')}</div>
+<button type="button" class="cursor-pointer lg:hidden p-1 text-gray-800" aria-label="Menu" title="Menu">${svg('w-6 h-6', 2, 'M4 6h16M4 12h16M4 18h16')}</button>
+</div>
 </div>
 </div>
 </div>`;
@@ -66,23 +72,22 @@ export const heroBannerUrls = (b) => ({
 // rules in the page style do the same with CSS.
 export function staticHomeHero(banner) {
   const u = heroBannerUrls(banner);
-  return `<div class="hero-slider-container relative w-full overflow-hidden" aria-label="Featured banners" role="region" style="background-color:#FAF8F5">
-<div class="relative w-full select-none"><div class="relative w-full overflow-hidden nb-hero-box"><picture><source media="(min-width: 1024px)" srcset="${esc(u.desktop)}"><img src="${esc(u.mobile)}" alt="${esc(banner.altText || 'Natura Bliss Banner')}" width="750" height="1000" class="w-full nb-hero-img" fetchpriority="high"></picture></div></div>
+  return `<div class="hero-slider-container relative w-full overflow-hidden" aria-label="Featured banners" role="region" style="background-color:#F5F8F2">
+<div class="relative w-full select-none"><div class="relative w-full overflow-hidden nb-hero-box bg-gradient-to-r from-[#F5F8F2] to-[#E8EFE2]"><picture><source media="(min-width: 1024px)" srcset="${esc(u.desktop)}"><img src="${esc(u.mobile)}" alt="${esc(banner.altText || 'Natura Bliss Gluta Wash Banner')}" width="750" height="1000" class="w-full nb-hero-img" fetchpriority="high"></picture></div></div>
 </div>`;
 }
 
 const DEFAULT_CATEGORY_IMAGE = 'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?q=80&w=600&auto=format&fit=crop';
 
-export const staticTitle = (t1, t2) => `<div class="mb-3 inline-flex items-center gap-2"><p class="text-gray-500 ">${t1} <span class="font-medium text-gray-700">${t2}</span></p></div>`;
+export const staticTitle = (t1, t2) => `<div class="mb-2 inline-flex items-center gap-2"><h2 class="prata-regular text-2xl sm:text-3xl text-[#17220E] tracking-tight">${t1} <span class="text-[#587a3b]">${t2}</span></h2></div>`;
 
 export function staticCategories(categories) {
   const items = categories
     .map(c => ({ name: (c.name || c.title || '').trim(), image: (c.image || '').trim() || DEFAULT_CATEGORY_IMAGE }))
     .filter(c => c.name);
   if (!items.length) return '';
-  return `<section class="my-10 md:my-16 px-4 sm:px-6 lg:px-8 max-w-8xl mx-auto">
-<div class="py-2 text-center text-2xl md:text-3xl mb-6 sm:mb-10">${staticTitle('SHOP BY', 'CATEGORY')}</div>
-<div class="flex flex-wrap justify-center items-center gap-4 sm:gap-6 md:gap-8">${items.map(c => `<a href="${categoryPath(c.name)}" class="group flex flex-col items-center select-none w-[140px] sm:w-[170px] md:w-[190px] lg:w-[200px]"><div class="w-full aspect-[4/5] bg-[#F4F2EC] overflow-hidden relative rounded-sm shadow-sm transition-all duration-300 group-hover:shadow-md"><img src="${esc(getOptimizedImageUrl(c.image, { width: 280, quality: 'auto' }))}" alt="${esc(c.name)}" width="180" height="225" loading="lazy" decoding="async" class="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"></div><p class="mt-3.5 text-[11px] sm:text-xs md:text-[13px] font-medium tracking-widest text-neutral-800 uppercase text-center group-hover:text-[#587a3b] transition-colors">${esc(c.name.toUpperCase())}</p></a>`).join('')}</div>
+  return `<section class="my-8 md:my-10 px-4 sm:px-6 lg:px-8 max-w-[1440px] mx-auto">
+<div class="flex flex-nowrap lg:justify-center items-start gap-4 sm:gap-7 md:gap-9 overflow-x-auto scrollbar-none pb-2">${items.map(c => `<a href="${categoryPath(c.name)}" class="group flex flex-col items-center flex-shrink-0 select-none w-[96px] sm:w-[118px] md:w-[130px]"><div class="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 rounded-full bg-[#F5F8F2] border-2 border-[#E8EFE2] overflow-hidden relative shadow-sm p-1.5"><div class="w-full h-full rounded-full overflow-hidden"><img src="${esc(getOptimizedImageUrl(c.image, { width: 240, quality: 'auto' }))}" alt="${esc(c.name)}" width="128" height="128" loading="lazy" decoding="async" class="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-110"></div></div><p class="mt-3 text-[11px] sm:text-xs font-medium tracking-wider text-[#17220E] uppercase text-center group-hover:text-[#587a3b] transition-colors leading-tight">${esc(c.name.toUpperCase())}</p></a>`).join('')}</div>
 </section>`;
 }
 
@@ -144,22 +149,22 @@ export function staticProductTop(p, { categoryName, rating = 0, reviewCount = 0 
   const images = (p.image || []).filter(Boolean);
   const { actual, original, discountPercentage } = productPrices(p);
   const crumbs = [{ label: 'Collection', path: '/collection' }, ...(categoryName ? [{ label: categoryName, path: categoryPath(categoryName) }] : []), { label: p.name }];
-  return `<div class="container mx-auto px-4 border-t-2 pt-10">
+  return `<div class="w-full bg-white border-t border-gray-100"><div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-10">
 ${staticBreadcrumbs(crumbs)}
-<div class="flex flex-col gap-12 sm:flex-row sm:gap-12">
-<div class="flex flex-1 flex-col-reverse gap-3 sm:flex-row">
-<div class="flex w-full justify-between overflow-x-auto sm:w-[18%] sm:flex-col sm:justify-normal sm:overflow-y-auto">${images.map((src, i) => `<img src="${esc(getOptimizedImageUrl(src, { width: 160, quality: 'auto' }))}" alt="Product Thumbnail ${i + 1}" width="80" height="80" loading="lazy" decoding="async" class="w-[24%] shrink-0 cursor-pointer sm:mb-3 sm:w-full object-cover h-20 sm:h-24 rounded border transition-all ${i === 0 ? 'border-black' : 'border-gray-200 hover:border-gray-400'}">`).join('')}</div>
-<div class="relative w-full sm:w-4/5">${discountPercentage ? `<div class="absolute right-2 top-2 rounded-full bg-[#587a3b] px-2.5 py-1 text-xs font-medium text-white shadow">${discountPercentage}% OFF</div>` : ''}${images[0] ? `<img src="${esc(p.localImage || productMainImageUrl(images[0]))}" alt="${esc(p.name)}" width="600" height="600" class="h-auto w-full object-cover max-h-[480px] rounded-lg shadow-sm" fetchpriority="high">` : ''}</div>
+<div class="mt-4 flex flex-col gap-8 lg:flex-row lg:gap-12 items-start">
+<div class="w-full lg:w-1/2">
+<div class="relative w-full max-w-[500px] mx-auto aspect-square rounded-2xl bg-[#F5F8F2] border border-[#E8EFE2] flex items-center justify-center overflow-hidden">${discountPercentage ? `<div class="absolute left-3.5 top-3.5 z-10 rounded-full bg-[#587a3b] px-3 py-1 text-xs font-semibold text-white shadow-sm">Save ${discountPercentage}%</div>` : ''}${images[0] ? `<img src="${esc(p.localImage || productMainImageUrl(images[0]))}" alt="${esc(p.name)}" width="600" height="600" class="w-full h-full object-contain mix-blend-multiply" fetchpriority="high">` : ''}</div>
+${images.length > 1 ? `<div class="mt-3 w-full max-w-[500px] mx-auto flex gap-2.5 overflow-x-auto pb-1">${images.map((src, i) => `<div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-[#F5F8F2] flex-shrink-0 overflow-hidden ${i === 0 ? 'border-2 border-[#17220E] shadow-sm' : 'border border-[#E8EFE2]'}"><img src="${esc(getOptimizedImageUrl(src, { width: 160, quality: 'auto' }))}" alt="Product Thumbnail ${i + 1}" width="80" height="80" loading="lazy" decoding="async" class="w-full h-full object-contain mix-blend-multiply"></div>`).join('')}</div>` : ''}
 </div>
-<div class="flex-1">
-<h1 class="mt-2 text-2xl sm:text-3xl font-medium text-gray-900">${esc(p.name)}</h1>
-${reviewCount > 0 ? `<div class="mt-2 flex items-center gap-1">${stars(rating)}<p class="pl-2 text-sm font-semibold">${rating.toFixed(1)}</p><span class="text-sm text-gray-500">(${reviewCount} review${reviewCount === 1 ? '' : 's'})</span></div>` : ''}
-<div class="mt-5 flex items-center gap-4"><p class="text-3xl font-medium text-gray-900">Rs.  ${actual.toFixed(2)}</p>${original && original !== actual ? `<p class="text-base text-gray-400 line-through">Rs.  ${original.toFixed(2)}</p>` : ''}</div>
-<p class="mt-4 text-gray-600 leading-relaxed md:w-4/5">${esc(p.description)}</p>
+<div class="w-full lg:w-1/2">
+<div class="flex flex-wrap items-center justify-between gap-2"><h1 class="prata-regular text-2xl sm:text-3xl lg:text-4xl text-[#17220E] leading-tight">${esc(p.name)}</h1><span class="inline-flex items-center gap-1.5 rounded-full bg-[#F5F8F2] border border-[#D2DEC5] px-3 py-1 text-xs font-medium text-[#3b5327]">Cash on Delivery</span></div>
+<div class="mt-3 flex items-baseline gap-3"><p class="text-2xl sm:text-3xl font-bold text-[#17220E]">Rs. ${actual.toFixed(0)}</p>${original && original !== actual ? `<p class="text-base text-gray-400 line-through">Rs. ${original.toFixed(0)}</p>` : ''}</div>
+${reviewCount > 0 ? `<div class="mt-2.5 flex items-center gap-2"><div class="flex items-center gap-0.5">${stars(rating)}</div><span class="text-sm font-semibold text-[#17220E]">(${reviewCount})</span></div>` : ''}
+<p class="mt-4 text-sm text-gray-600 leading-relaxed">${esc(p.description)}</p>
 ${staticVariants(p)}
 </div>
 </div>
-</div>`;
+</div></div>`;
 }
 
 // ---------------------------------------------------------------------------------------------

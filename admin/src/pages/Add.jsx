@@ -512,49 +512,49 @@ const Add = () => {
   ]);
 
   return (
-    <div className="min-h-screen bg-gray-50 py-4 sm:py-8 px-3 sm:px-4">
-      <div className="max-w-6xl mx-auto">
-        <div className="mb-6 sm:mb-8 text-center">
-          <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900">
+    <div className="w-full">
+      <div className="w-full">
+        <div className="mb-6">
+          <h2 className="prata-regular text-2xl text-[#17220E]">
             {activeTab === 'products' ? "Add New Product" : "Create New Deal"}
           </h2>
-          <p className="text-gray-600 mt-1 sm:mt-2 text-sm sm:text-base">
+          <p className="text-gray-500 mt-1 text-xs sm:text-sm">
             {activeTab === 'products'
               ? "Fill in the details to add a new product to your store"
               : "Bundle products together with special discounts"}
           </p>
         </div>
 
-        <form onSubmit={onSubmitHandler} className="bg-white rounded-lg sm:rounded-xl shadow-md sm:shadow-lg p-4 sm:p-6 md:p-8 border border-gray-100">
+        <form onSubmit={onSubmitHandler} className="bg-white rounded-2xl shadow-xs p-5 sm:p-8 border border-[#E8EFE2]">
           {/* Tabs for Product/Deal */}
           <div className="mb-6 sm:mb-8">
-            <div className="border-b border-gray-200">
-              <nav className="-mb-px flex space-x-4 sm:space-x-8 overflow-x-auto">
+            <div className="border-b border-[#E8EFE2]">
+              <nav className="-mb-px flex space-x-6 overflow-x-auto">
                 <button
                   type="button"
                   onClick={() => setActiveTab('products')}
-                  className={`whitespace-nowrap py-3 sm:py-4 px-1 border-b-2 font-medium text-xs sm:text-sm transition-colors duration-200 min-w-max ${
+                  className={`whitespace-nowrap py-3 px-1 border-b-2 font-semibold text-xs sm:text-sm transition-colors duration-200 min-w-max cursor-pointer ${
                     activeTab === 'products'
-                      ? 'border-black text-black'
-                      : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+                      ? 'border-[#587a3b] text-[#17220E]'
+                      : 'border-transparent text-gray-500 hover:text-[#17220E]'
                   }`}
                 >
-                  <div className="flex items-center space-x-1 sm:space-x-2">
-                    <FontAwesomeIcon icon={faBox} className="text-sm sm:text-lg" />
+                  <div className="flex items-center space-x-2">
+                    <FontAwesomeIcon icon={faBox} className="text-sm" />
                     <span>Add Product</span>
                   </div>
                 </button>
                 <button
                   type="button"
                   onClick={() => setActiveTab('deals')}
-                  className={`whitespace-nowrap py-3 sm:py-4 px-1 border-b-2 font-medium text-xs sm:text-sm transition-colors duration-200 min-w-max ${
+                  className={`whitespace-nowrap py-3 px-1 border-b-2 font-semibold text-xs sm:text-sm transition-colors duration-200 min-w-max cursor-pointer ${
                     activeTab === 'deals'
-                      ? 'border-black text-black'
-                      : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+                      ? 'border-[#587a3b] text-[#17220E]'
+                      : 'border-transparent text-gray-500 hover:text-[#17220E]'
                   }`}
                 >
-                  <div className="flex items-center space-x-1 sm:space-x-2">
-                    <FontAwesomeIcon icon={faTags} className="text-sm sm:text-lg" />
+                  <div className="flex items-center space-x-2">
+                    <FontAwesomeIcon icon={faTags} className="text-sm" />
                     <span>Create Deal</span>
                   </div>
                 </button>
@@ -573,8 +573,8 @@ const Add = () => {
             <button
               type="submit"
               disabled={loading || !token}
-              className={`w-full sm:w-auto px-6 sm:px-10 py-2.5 sm:py-3 font-medium rounded-lg flex items-center justify-center transition-colors text-sm sm:text-base ${
-                loading || !token ? "bg-gray-400 cursor-not-allowed text-white" : "bg-black text-white hover:bg-gray-800"
+              className={`w-full sm:w-auto px-8 py-3 font-semibold rounded-xl flex items-center justify-center transition-colors text-sm uppercase tracking-wider cursor-pointer shadow-sm ${
+                loading || !token ? "bg-gray-400 cursor-not-allowed text-white" : "bg-[#587a3b] text-white hover:bg-[#486530]"
               }`}
             >
               {loading ? (
@@ -614,7 +614,7 @@ const ProductImagesSection = memo(({ images, handleImageChange }) => {
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
         {images.map((img, index) => (
           <label key={index} htmlFor={`image${index}`} className="relative group cursor-pointer">
-            <div className="w-full h-24 sm:h-28 md:h-32 border-2 border-dashed border-gray-300 rounded-lg flex items-center justify-center overflow-hidden hover:border-black transition-colors">
+            <div className="w-full h-24 sm:h-28 md:h-32 border-2 border-dashed border-gray-300 rounded-lg flex items-center justify-center overflow-hidden hover:border-[#587a3b] transition-colors">
               {img ? (
                 <img className="w-full h-full object-cover" src={URL.createObjectURL(img)} alt="Upload preview" />
               ) : (
@@ -640,7 +640,7 @@ const DealImagesSection = memo(({ dealImages, handleDealImageChange }) => {
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
         {dealImages.map((img, index) => (
           <label key={index} htmlFor={`dealImage${index + 1}`} className="relative group cursor-pointer">
-            <div className="w-full h-24 sm:h-28 md:h-32 border-2 border-dashed border-gray-300 rounded-lg flex items-center justify-center overflow-hidden hover:border-black transition-colors">
+            <div className="w-full h-24 sm:h-28 md:h-32 border-2 border-dashed border-gray-300 rounded-lg flex items-center justify-center overflow-hidden hover:border-[#587a3b] transition-colors">
               {img ? (
                 <img className="w-full h-full object-cover" src={URL.createObjectURL(img)} alt="Deal preview" />
               ) : (
@@ -724,7 +724,7 @@ const ProductSection = memo(({
           type="text"
           placeholder="Enter product name"
           required
-          className="w-full px-3 sm:px-4 py-2.5 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-black transition-colors text-sm sm:text-base"
+          className="w-full px-3 sm:px-4 py-2.5 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#587a3b] focus:border-[#587a3b] transition-colors text-sm sm:text-base"
         />
       </div>
       <div className="mb-4 sm:mb-6">
@@ -734,7 +734,7 @@ const ProductSection = memo(({
           onChange={(e) => setDescription(e.target.value)}
           placeholder="Describe your product in detail..."
           required
-          className="w-full px-3 sm:px-4 py-2.5 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-black transition-colors h-24 sm:h-32 resize-none text-sm sm:text-base"
+          className="w-full px-3 sm:px-4 py-2.5 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#587a3b] focus:border-[#587a3b] transition-colors h-24 sm:h-32 resize-none text-sm sm:text-base"
         />
       </div>
 
@@ -751,7 +751,7 @@ const ProductSection = memo(({
           onChange={(e) => setIngredients(e.target.value)}
           placeholder="Enter ingredients separated by commas (e.g. Aloe Vera, Rose Water, Vitamin E, Argan Oil)"
           rows="3"
-          className="w-full px-3 sm:px-4 py-2.5 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-black transition-colors text-sm sm:text-base"
+          className="w-full px-3 sm:px-4 py-2.5 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#587a3b] focus:border-[#587a3b] transition-colors text-sm sm:text-base"
         />
         <p className="text-xs text-gray-500 mt-1">
           Separate multiple ingredients with commas or line breaks.
@@ -768,7 +768,7 @@ const ProductSection = memo(({
           onChange={(e) => setHowToUse(e.target.value)}
           placeholder="Provide instructions and directions for using this product..."
           rows="3"
-          className="w-full px-3 sm:px-4 py-2.5 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-black transition-colors text-sm sm:text-base"
+          className="w-full px-3 sm:px-4 py-2.5 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#587a3b] focus:border-[#587a3b] transition-colors text-sm sm:text-base"
         />
       </div>
 
@@ -785,7 +785,7 @@ const ProductSection = memo(({
           onChange={(e) => setBenefits(e.target.value)}
           placeholder="Enter key benefits separated by commas (e.g. Deeply Hydrating, Nourishes Hair, 100% Organic)"
           rows="2"
-          className="w-full px-3 sm:px-4 py-2.5 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-black transition-colors text-sm sm:text-base"
+          className="w-full px-3 sm:px-4 py-2.5 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#587a3b] focus:border-[#587a3b] transition-colors text-sm sm:text-base"
         />
       </div>
 
@@ -804,7 +804,7 @@ const ProductSection = memo(({
                 setSubCategory("");
               }
             }}
-            className="w-full px-3 sm:px-4 py-2.5 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-black transition-colors text-sm sm:text-base"
+            className="w-full px-3 sm:px-4 py-2.5 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#587a3b] focus:border-[#587a3b] transition-colors text-sm sm:text-base"
           >
             <option value="">Select Category</option>
             {categories.map((cat) => (
@@ -819,7 +819,7 @@ const ProductSection = memo(({
           <select
             value={subCategory}
             onChange={(e) => setSubCategory(e.target.value)}
-            className="w-full px-3 sm:px-4 py-2.5 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-black transition-colors text-sm sm:text-base"
+            className="w-full px-3 sm:px-4 py-2.5 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#587a3b] focus:border-[#587a3b] transition-colors text-sm sm:text-base"
             disabled={!category}
           >
             <option value="">Select Subcategory</option>
@@ -833,7 +833,7 @@ const ProductSection = memo(({
       </div>
 
       {/* Product Variants (e.g. 250ml, 500ml, 750ml) */}
-      <div className="mb-6 p-4 bg-gray-50 border border-gray-200 rounded-lg">
+      <div className="mb-6 p-4 bg-gray-50 border border-[#E8EFE2] rounded-2xl">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-3">
           <div>
             <h4 className="text-sm font-bold text-gray-800 flex items-center">
@@ -847,7 +847,7 @@ const ProductSection = memo(({
           <button
             type="button"
             onClick={handleAddVariant}
-            className="px-3 py-1.5 bg-black text-white text-xs font-medium rounded hover:bg-gray-800 flex items-center transition-colors shadow-sm"
+            className="px-3 py-1.5 bg-[#587a3b] text-white text-xs font-medium rounded hover:bg-gray-800 flex items-center transition-colors shadow-sm"
           >
             <FontAwesomeIcon icon={faPlusCircle} className="mr-1.5" />
             Add Variant
@@ -865,7 +865,7 @@ const ProductSection = memo(({
                 {/* Variant Image */}
                 <div className="sm:col-span-2 flex flex-col items-center">
                   <label className="block text-[11px] font-medium text-gray-600 mb-1">Image</label>
-                  <label htmlFor={`variantImg_${idx}`} className="cursor-pointer relative group block w-12 h-12 rounded-lg border-2 border-dashed border-gray-300 hover:border-black overflow-hidden flex items-center justify-center bg-gray-50 transition-colors">
+                  <label htmlFor={`variantImg_${idx}`} className="cursor-pointer relative group block w-12 h-12 rounded-lg border-2 border-dashed border-gray-300 hover:border-[#587a3b] overflow-hidden flex items-center justify-center bg-gray-50 transition-colors">
                     {v.imagePreview || v.image ? (
                       <img src={v.imagePreview || v.image} alt={v.name || 'Variant'} className="w-full h-full object-cover" />
                     ) : (
@@ -896,7 +896,7 @@ const ProductSection = memo(({
                     placeholder="e.g. 250ml"
                     value={v.name}
                     onChange={(e) => handleVariantChange(idx, 'name', e.target.value)}
-                    className="w-full px-3 py-1.5 border border-gray-300 rounded text-sm focus:ring-1 focus:ring-black"
+                    className="w-full px-3 py-1.5 border border-gray-300 rounded text-sm focus:ring-1 focus:ring-[#587a3b]"
                     required
                   />
                 </div>
@@ -909,7 +909,7 @@ const ProductSection = memo(({
                     placeholder="Price"
                     value={v.price}
                     onChange={(e) => handleVariantChange(idx, 'price', e.target.value)}
-                    className="w-full px-3 py-1.5 border border-gray-300 rounded text-sm focus:ring-1 focus:ring-black"
+                    className="w-full px-3 py-1.5 border border-gray-300 rounded text-sm focus:ring-1 focus:ring-[#587a3b]"
                     required
                   />
                 </div>
@@ -922,7 +922,7 @@ const ProductSection = memo(({
                     placeholder="Discount"
                     value={v.discountprice}
                     onChange={(e) => handleVariantChange(idx, 'discountprice', e.target.value)}
-                    className="w-full px-3 py-1.5 border border-gray-300 rounded text-sm focus:ring-1 focus:ring-black"
+                    className="w-full px-3 py-1.5 border border-gray-300 rounded text-sm focus:ring-1 focus:ring-[#587a3b]"
                   />
                 </div>
 
@@ -934,7 +934,7 @@ const ProductSection = memo(({
                     placeholder="Stock"
                     value={v.quantity}
                     onChange={(e) => handleVariantChange(idx, 'quantity', e.target.value)}
-                    className="w-full px-3 py-1.5 border border-gray-300 rounded text-sm focus:ring-1 focus:ring-black"
+                    className="w-full px-3 py-1.5 border border-gray-300 rounded text-sm focus:ring-1 focus:ring-[#587a3b]"
                   />
                 </div>
 
@@ -971,34 +971,34 @@ const ProductSection = memo(({
             Product Pricing Summary
           </h4>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 md:gap-4 text-xs sm:text-sm">
-            <div className="text-center p-2 sm:p-3 bg-white rounded-lg">
+            <div className="text-center p-2 sm:p-3 bg-white rounded-2xl">
               <div className="text-gray-600">Original Price</div>
               <div className="text-base sm:text-lg font-bold text-gray-800">{Number(price).toFixed(2)}</div>
             </div>
             
             {hasDiscount ? (
               <>
-                <div className="text-center p-2 sm:p-3 bg-white rounded-lg">
+                <div className="text-center p-2 sm:p-3 bg-white rounded-2xl">
                   <div className="text-gray-600">Discount</div>
                   <div className="text-base sm:text-lg font-bold text-red-600">
                     {productDiscountPercentage.toFixed(1)}%
                   </div>
                   <div className="text-xs text-gray-500">Save {productSavings.toFixed(2)}</div>
                 </div>
-                <div className="text-center p-2 sm:p-3 bg-white rounded-lg">
+                <div className="text-center p-2 sm:p-3 bg-white rounded-2xl">
                   <div className="text-gray-600">Final Price</div>
                   <div className="text-base sm:text-lg font-bold text-green-600">{finalPrice.toFixed(2)}</div>
                 </div>
               </>
             ) : (
-              <div className="text-center p-2 sm:p-3 bg-white rounded-lg col-span-2">
+              <div className="text-center p-2 sm:p-3 bg-white rounded-2xl col-span-2">
                 <div className="text-gray-600">Current Price</div>
                 <div className="text-base sm:text-lg font-bold text-green-600">{finalPrice.toFixed(2)}</div>
               </div>
             )}
             
             {hasCost && (
-              <div className="text-center p-2 sm:p-3 bg-white rounded-lg">
+              <div className="text-center p-2 sm:p-3 bg-white rounded-2xl">
                 <div className="text-gray-600">Profit</div>
                 <div className={`text-base sm:text-lg font-bold ${productProfit >= 0 ? 'text-green-600' : 'text-red-600'}`}>
                   {productProfit.toFixed(2)}
@@ -1062,7 +1062,7 @@ const DealSection = memo(({
             type="text"
             placeholder="e.g., Summer Skincare Bundle"
             required
-            className="w-full px-3 sm:px-4 py-2.5 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-black transition-colors text-sm sm:text-base"
+            className="w-full px-3 sm:px-4 py-2.5 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#587a3b] focus:border-[#587a3b] transition-colors text-sm sm:text-base"
           />
         </div>
         <div>
@@ -1070,7 +1070,7 @@ const DealSection = memo(({
           <textarea
             value={dealDescription}
             onChange={(e) => setDealDescription(e.target.value)}
-            className="w-full px-3 sm:px-4 py-2.5 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-black transition-colors h-20 sm:h-24 resize-none text-sm sm:text-base"
+            className="w-full px-3 sm:px-4 py-2.5 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#587a3b] focus:border-[#587a3b] transition-colors h-20 sm:h-24 resize-none text-sm sm:text-base"
             placeholder="Describe this deal and its benefits..."
           />
         </div>
@@ -1082,7 +1082,7 @@ const DealSection = memo(({
         <select
           value={dealType}
           onChange={(e) => setDealType(e.target.value)}
-          className="w-full px-3 sm:px-4 py-2.5 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-black transition-colors text-sm sm:text-base"
+          className="w-full px-3 sm:px-4 py-2.5 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#587a3b] focus:border-[#587a3b] transition-colors text-sm sm:text-base"
         >
           <option value="">Select Deal Type</option>
           {dealTypes.map((type) => (
@@ -1103,7 +1103,7 @@ const DealSection = memo(({
               type="date" 
               value={dealStartDate}
               onChange={(e) => setDealStartDate(e.target.value)}
-              className="w-full pl-9 sm:pl-10 pr-3 sm:pr-4 py-2.5 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-black transition-colors text-sm sm:text-base" 
+              className="w-full pl-9 sm:pl-10 pr-3 sm:pr-4 py-2.5 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#587a3b] focus:border-[#587a3b] transition-colors text-sm sm:text-base" 
             />
           </div>
         </div>
@@ -1115,7 +1115,7 @@ const DealSection = memo(({
               type="date" 
               value={dealEndDate}
               onChange={(e) => setDealEndDate(e.target.value)}
-              className="w-full pl-9 sm:pl-10 pr-3 sm:pr-4 py-2.5 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-black transition-colors text-sm sm:text-base" 
+              className="w-full pl-9 sm:pl-10 pr-3 sm:pr-4 py-2.5 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#587a3b] focus:border-[#587a3b] transition-colors text-sm sm:text-base" 
             />
           </div>
         </div>
@@ -1132,7 +1132,7 @@ const DealSection = memo(({
         </div>
 
         {dealProducts.map((p, index) => (
-          <div key={index} className="bg-white rounded-lg border border-gray-200 p-3 sm:p-4 mb-3 sm:mb-4 space-y-3 sm:space-y-4">
+          <div key={index} className="bg-white rounded-2xl border border-gray-200 p-3 sm:p-4 mb-3 sm:mb-4 space-y-3 sm:space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-6 gap-2 sm:gap-3 items-end">
               <InputSmall label="Name" value={p.name} onChange={(v) => handleDealProductChange(index, "name", v)} />
               <InputSmall label="Cost" value={p.cost} onChange={(v) => handleDealProductChange(index, "cost", Number(v))} />
@@ -1154,7 +1154,7 @@ const DealSection = memo(({
         <button
           type="button"
           onClick={handleAddDealProduct}
-          className="flex items-center justify-center w-full py-2 sm:py-2.5 border-2 border-dashed border-gray-300 rounded-lg text-gray-600 hover:border-black hover:text-black transition-colors text-sm sm:text-base"
+          className="flex items-center justify-center w-full py-2 sm:py-2.5 border-2 border-dashed border-gray-300 rounded-lg text-gray-600 hover:border-[#587a3b] hover:text-black transition-colors text-sm sm:text-base"
         >
           <FontAwesomeIcon icon={faPlusCircle} className="mr-2" />
           Add Product to Deal
@@ -1202,7 +1202,7 @@ const DealSection = memo(({
                 onChange={(e) => setDealDiscountValue(e.target.value)}
                 placeholder={dealDiscountType === "percentage" ? "e.g., 20" : "e.g., 5"}
                 required
-                className="w-full pl-9 sm:pl-10 pr-3 sm:pr-4 py-2.5 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-black transition-colors text-sm sm:text-base"
+                className="w-full pl-9 sm:pl-10 pr-3 sm:pr-4 py-2.5 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#587a3b] focus:border-[#587a3b] transition-colors text-sm sm:text-base"
               />
             </div>
           </div>
@@ -1216,17 +1216,17 @@ const DealSection = memo(({
           Deal Summary
         </h4>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 md:gap-4 text-xs sm:text-sm">
-          <div className="text-center p-2 sm:p-3 bg-white rounded-lg">
+          <div className="text-center p-2 sm:p-3 bg-white rounded-2xl">
             <div className="text-gray-600">Total Value</div>
             <div className="text-base sm:text-lg font-bold text-gray-800">{dealTotal.toFixed(2)}</div>
           </div>
-          <div className="text-center p-2 sm:p-3 bg-white rounded-lg">
+          <div className="text-center p-2 sm:p-3 bg-white rounded-2xl">
             <div className="text-gray-600">Discount</div>
             <div className="text-base sm:text-lg font-bold text-red-600">
               {dealDiscountType === "percentage" ? `${dealDiscountValue}%` : `$${dealDiscountValue}`}
             </div>
           </div>
-          <div className="text-center p-2 sm:p-3 bg-white rounded-lg">
+          <div className="text-center p-2 sm:p-3 bg-white rounded-2xl">
             <div className="text-gray-600">Final Price</div>
             <div className="text-base sm:text-lg font-bold text-green-600">{finalPrice.toFixed(2)}</div>
           </div>
@@ -1248,7 +1248,7 @@ const InputField = memo(({ label, value, onChange, required = false }) => {
         min="0"
         step="0.01"
         required={required}
-        className="w-full px-3 sm:px-4 py-2.5 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-black transition-colors text-sm sm:text-base"
+        className="w-full px-3 sm:px-4 py-2.5 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#587a3b] focus:border-[#587a3b] transition-colors text-sm sm:text-base"
       />
     </div>
   );
@@ -1263,7 +1263,7 @@ const InputSmall = memo(({ label, value, onChange, readOnly = false }) => {
         value={value}
         onChange={(e) => onChange(e.target.value)}
         readOnly={readOnly}
-        className={`w-full px-2 py-1 border border-gray-300 rounded-md text-xs sm:text-sm focus:ring-2 focus:ring-black focus:border-black transition-colors ${
+        className={`w-full px-2 py-1 border border-gray-300 rounded-md text-xs sm:text-sm focus:ring-2 focus:ring-[#587a3b] focus:border-[#587a3b] transition-colors ${
           readOnly ? "bg-gray-100" : ""
         }`}
       />

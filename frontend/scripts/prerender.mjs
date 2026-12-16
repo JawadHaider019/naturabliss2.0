@@ -116,7 +116,7 @@ const salePrice = (p) => (p.discountprice && p.discountprice < p.price ? p.disco
 // Fetch data
 // ---------------------------------------------------------------------------------------------
 console.log(`[prerender] API: ${API}`);
-let products, blogs, categories, business, banners, comments;
+let products, blogs, categories, business, banners, promoBanners, comments;
 try {
   const [p, b, c, biz, bn, cm] = await Promise.all([
     getJson(`${API}/api/product/list?status=published`),
@@ -131,10 +131,13 @@ try {
   categories = Array.isArray(c) ? c : (c.categories || c.data || []);
   business = biz?.data || {};
   comments = Array.isArray(cm) ? cm : [];
-  // Same filtering/sorting as components/Hero.jsx
-  banners = (Array.isArray(bn?.data) ? bn.data : [])
+  // Same filtering/sorting as components/Hero.jsx. Banners saved before the placement field
+  // existed have no placement and count as hero, matching isHeroBanner() in Hero.jsx.
+  const allBanners = (Array.isArray(bn?.data) ? bn.data : [])
     .filter(x => x.desktopImageUrl && x.mobileImageUrl)
     .sort((x, y) => x.order - y.order);
+  banners = allBanners.filter(x => x.placement !== 'promo');
+  promoBanners = allBanners.filter(x => x.placement === 'promo');
 } catch (err) {
   fail(`could not fetch data from ${API}: ${err.message}`);
 }
@@ -344,7 +347,7 @@ const STYLE = `<style>
 .pr-foot{border-top:2px solid #e5e7eb;margin-top:48px;padding-top:24px;font-size:14px;color:#6b7280;display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 .pr-foot ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}.pr-foot a{text-decoration:none;color:#374151}.pr-foot h2{font-size:15px;margin:0 0 8px}.pr-crumbs{font-size:14px;color:#6b7280}
 .nb-hero-box{aspect-ratio:3/4}.nb-hero-img{height:auto;aspect-ratio:3/4;object-fit:cover;display:block}
-@media (min-width:1024px){.nb-hero-box{aspect-ratio:auto;height:90vh}.nb-hero-img{height:100%;aspect-ratio:auto}}
+@media (min-width:1024px){.nb-hero-box{aspect-ratio:auto;height:85vh}.nb-hero-img{height:100%;aspect-ratio:auto}}
 .pr-foot,.pr main>h2~*,.pr article>*:nth-child(n+6),.pr article .article-body>*{content-visibility:auto;contain-intrinsic-block-size:auto 500px}
 </style>`;
 
@@ -377,7 +380,7 @@ function footer() {
 const LOGO_URL = business.logos?.website?.url
   ? getOptimizedImageUrl(business.logos.website.url, { width: 160, quality: 'auto' })
   : '/logo-96.png';
-const shell = (main, hero = '', pagePath = '/', extra = '') => `${STYLE}<div class="px-4 sm:px-[1vw] md:px-[3vw] lg:px-[5vw] flex flex-col min-h-screen">${staticNavbar(pagePath, LOGO_URL)}<main id="main-content" role="main" class="flex-grow min-h-[100svh]">${hero}<div class="pr">${main}</div></main><div class="pr">${footer()}</div></div>${extra}`;
+const shell = (main, hero = '', pagePath = '/', extra = '') => `${STYLE}<div class="flex flex-col min-h-screen w-full">${staticNavbar(pagePath, LOGO_URL, categories)}<main id="main-content" role="main" class="flex-grow min-h-[100svh]">${hero}<div class="pr">${main}</div></main><div class="pr">${footer()}</div></div>${extra}`;
 
 // Blog covers in public/blogs have WebP variants (name-800.webp, name.webp) generated alongside
 // the JPEG. Use them when present; covers uploaded later without variants keep the JPEG.
@@ -398,6 +401,21 @@ const crumbsHtml = (items) => `<nav class="pr-crumbs" aria-label="Breadcrumb">${
 const productCard = (p) => `<li class="pr-card"><a href="/product/${esc(p.slug)}">
   ${p.image?.[0] ? `<img src="${esc(thumbUrl(p.image[0]))}" alt="${esc(`${BRAND} ${p.name}`)}" width="400" height="400" loading="lazy" />` : ''}
   <strong>${esc(p.name)}</strong></a><br>${pkr(salePrice(p))}</li>`;
+
+// Admin-managed promo banner (placement: "promo"), rendered for crawlers and AI bots. The point
+// is the product links: an image-only banner passes no anchor text and no link equity, while
+// these four give the homepage a keyword-relevant link into each featured product.
+const staticPromoBanner = (b) => {
+  const heading = (b.title || `${b.headingPrimary || ''} ${b.headingSecondary || ''}`).trim();
+  if (!heading && !(b.products || []).length) return '';
+  const cta = b.linkUrl
+    ? `<p><a href="${esc(b.linkUrl)}">${esc(b.ctaText || 'Shop Collection')}</a></p>`
+    : '';
+  const items = (b.products || []).filter(p => p && p.slug).map(productCard).join('');
+  return `<h2>${esc(heading || b.badge || 'Featured')}</h2>
+${b.subtitle ? `<p>${esc(b.subtitle)}</p>` : ''}${cta}
+${items ? `<ul class="pr-grid">${items}</ul>` : ''}`;
+};
 
 const blogCard = (b) => `<li class="pr-card"><a href="/blog/${esc(b.slug)}"><strong>${esc(b.title)}</strong></a>
   <p>${esc(clip(b.excerpt || b.metaDescription || b.content, 150))}</p></li>`;
@@ -470,10 +488,17 @@ add('index.html', {
     const u = heroBannerUrls(banners[0]);
     return { preload: [{ href: u.mobile, media: '(max-width: 1023px)' }, { href: u.desktop, media: '(min-width: 1024px)' }] };
   })() : {}),
-  data: { banners, categories: categories.map(c => ({ _id: c._id, name: c.name, image: c.image })) },
+  // promoBanners carry their products already populated by /api/banners/active, so the strip is
+  // in the HTML rather than appearing only after hydration.
+  data: {
+    banners,
+    promoBanners,
+    categories: categories.map(c => ({ _id: c._id, name: c.name, image: c.image })),
+  },
   body: `<h1>Pure Cold-Pressed Oils &amp; Herbal Skincare, Made in Talagang</h1>
 <p>${BRAND} makes cold-pressed oils, handmade soaps and herbal hair and skin care in small batches in Talagang, Punjab. No parabens, sulfates or mineral oil. Cash on delivery to every city in Pakistan.</p>
 <p><a href="/collection">Shop all products</a> · <a href="${esc(whatsapp)}" rel="noopener">Order on WhatsApp</a></p>
+${promoBanners.map(staticPromoBanner).join('')}
 <h2>Products</h2><ul class="pr-grid">${products.map(productCard).join('')}</ul>
 <h2>Hair &amp; skin guides</h2><ul class="pr-grid">${blogs.slice(0, 9).map(blogCard).join('')}</ul>`,
 }, { loc: '/', lastmod: latestAny });
@@ -866,7 +891,10 @@ for (const b of blogs) {
 
   add(`blog/${b.slug}.html`, {
     path: url,
-    title: b.metaTitle && b.metaTitle.includes(BRAND) ? b.metaTitle : `${b.metaTitle || b.title} | ${BRAND}`,
+    // A stored metaTitle is authored for the SERP and is length-budgeted to <=60 chars, so it is
+    // used verbatim: appending "| Natura Bliss" here pushed every post past the truncation point
+    // and spent ~16 chars on a brand with no search demand yet. Only the H1 fallback gets the suffix.
+    title: b.metaTitle || `${b.title} | ${BRAND}`,
     description: desc,
     image: abs(b.imageUrl) || undefined,
     ...(b.imageUrl ? (() => {

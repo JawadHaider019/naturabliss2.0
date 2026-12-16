@@ -756,9 +756,9 @@ const Deal = () => {
 
   if (loading) {
     return (
-      <div className="border-t-2 pt-10">
-        <div className="flex justify-center items-center h-64">
-          <div className="text-gray-500">Loading deal...</div>
+      <div className="w-full bg-white border-t border-gray-100">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex justify-center items-center h-64">
+          <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-[#587a3b]"></div>
         </div>
       </div>
     );
@@ -766,9 +766,9 @@ const Deal = () => {
 
   if (error) {
     return (
-      <div className="border-t-2 pt-10">
-        <div className="flex justify-center items-center h-64">
-          <div className="text-red-500">Error: {error}</div>
+      <div className="w-full bg-white border-t border-gray-100">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex justify-center items-center h-64">
+          <div className="text-red-500 font-medium">Error: {error}</div>
         </div>
       </div>
     );
@@ -776,8 +776,8 @@ const Deal = () => {
 
   if (!dealData) {
     return (
-      <div className="border-t-2 pt-10">
-        <div className="flex justify-center items-center h-64">
+      <div className="w-full bg-white border-t border-gray-100">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex justify-center items-center h-64">
           <div className="text-gray-500">Deal not found</div>
         </div>
       </div>
@@ -788,7 +788,7 @@ const Deal = () => {
   const flashSale = isFlashSale();
 
   return (
-    <div className="border-t-2 pt-10">
+    <div className="w-full bg-white border-t border-gray-100">
       <SEO
         title={`${dealData.dealName || 'Special Bundle Offer'} | Natura Bliss Deals`}
         description={`Save big on ${dealData.dealName || 'this bundle deal'} in Pakistan. 100% pure organic beauty bundle with nationwide Cash on Delivery.`}
@@ -816,436 +816,456 @@ const Deal = () => {
         }}
       />
 
-      {dealData && (
-        <Breadcrumbs
-          items={[
-            { label: 'Collection', path: '/collection' },
-            { label: dealData.dealName || 'Bundle Deal' }
-          ]}
-        />
-      )}
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-12">
+        {dealData && (
+          <Breadcrumbs
+            items={[
+              { label: 'Collection', path: '/collection' },
+              { label: dealData.dealName || 'Bundle Deal' }
+            ]}
+          />
+        )}
 
-      <div className="flex flex-col gap-12 sm:flex-row sm:gap-12">
-        <div className="flex flex-1 flex-col-reverse gap-3 sm:flex-row">
-          {/* Thumbnail Images */}
-          <div className="flex w-full justify-between overflow-x-auto sm:w-[18%] sm:flex-col sm:justify-normal sm:overflow-y-auto">
-            {dealData.dealImages && dealData.dealImages.map((item, index) => (
+        <div className="mt-4 flex flex-col gap-8 lg:flex-row lg:gap-12 items-start">
+          {/* LEFT COLUMN: Sticky Main Image + Horizontal Thumbnail Strip */}
+          <div className="w-full lg:w-1/2 lg:sticky lg:top-28">
+            <div className="relative rounded-2xl bg-[#F5F8F2] border border-[#E8EFE2] flex items-center justify-center overflow-hidden">
+              <div className={`absolute left-3.5 top-3.5 z-10 rounded-full px-3 py-1 text-xs font-semibold shadow-sm ${dealType.color}`}>
+                {dealType.label}
+              </div>
               <img
-                key={index}
-                src={item}
-                alt={`Deal Thumbnail ${index + 1}`}
-                className="w-[24%] shrink-0 cursor-pointer sm:mb-3 sm:w-full"
-                onClick={() => setImage(item)} 
+                src={image || '/images/fallback-image.jpg'}
+                alt={dealData.dealName || 'Main Deal'}
+                className="h-auto w-full max-h-[460px] object-contain"
+                onError={(e) => {
+                  e.target.src = '/images/fallback-image.jpg';
+                }}
               />
-            ))}
-          </div>
+            </div>
 
-          {/* Main Image */}
-          <div className="relative w-full sm:w-4/5">
-            <img
-              src={image || '/images/fallback-image.jpg'}
-              alt="Main Deal"
-              className="h-auto w-full"
-              onError={(e) => {
-                e.target.src = '/images/fallback-image.jpg';
-              }}
-            />
-          </div>
-        </div>
-
-        <div className="flex-1 relative">
-          <h1 className="mt-2 text-2xl font-medium">{dealData.dealName}</h1>
-          
-          {/* Deal Type Badge */}
-          <div className={`inline-block text-center px-3 py-1 text-xs font-bold ${dealType.color} mb-2`}>
-            {dealType.label}
-          </div>
-          
-          {/* Enhanced Countdown Timer for Flash Sales - MOVED RIGHT AFTER DEAL TYPE BADGE */}
-          {flashSale && dealData.dealEndDate && (
-            <CompactCountdownTimer endDate={new Date(dealData.dealEndDate)} />
-          )}
-          
-          <div className="mt-2 flex items-center gap-1">
-            {renderRating(averageRating)} 
-            <p className="pl-2">{averageRating.toFixed(1)}</p>
-            <span className="text-sm text-gray-500">({reviews.length} reviews)</span>
-          </div>
-
-          <div className="mt-5 flex items-center gap-4">
-            <p className="text-3xl font-medium">
-              {currency} {dealData.dealFinalPrice?.toFixed(2) || '0.00'}
-            </p>
-            
-            {dealData.dealTotal && dealData.dealTotal > dealData.dealFinalPrice && (
-              <p className="text-sm text-gray-500 line-through">
-                {currency} {dealData.dealTotal.toFixed(2)}
-              </p>
+            {dealData.dealImages && dealData.dealImages.length > 1 && (
+              <div className="mt-3 flex gap-2.5 overflow-x-auto pb-1">
+                {dealData.dealImages.map((item, index) => {
+                  const isActiveThumb = image === item;
+                  return (
+                    <button
+                      type="button"
+                      key={index}
+                      onClick={() => setImage(item)}
+                      className={`w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-[#F5F8F2] flex-shrink-0 overflow-hidden transition-all cursor-pointer ${
+                        isActiveThumb
+                          ? 'border-2 border-[#17220E] shadow-sm'
+                          : 'border border-[#E8EFE2] hover:border-[#587a3b]'
+                      }`}
+                    >
+                      <img
+                        src={item}
+                        alt={`Deal Thumbnail ${index + 1}`}
+                        className="w-full h-full object-contain"
+                      />
+                    </button>
+                  );
+                })}
+              </div>
             )}
           </div>
 
-          {dealData.dealTotal && dealData.dealTotal > dealData.dealFinalPrice && (
-            <p className="mt-2 text-green-600 font-medium">
-              You save: {currency} {(dealData.dealTotal - dealData.dealFinalPrice).toFixed(2)}
-            </p>
-          )}
+          {/* RIGHT COLUMN: Deal Info & Buy Box */}
+          <div className="w-full lg:w-1/2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h1 className="prata-regular text-2xl sm:text-3xl lg:text-4xl text-[#17220E] leading-tight">
+                {dealData.dealName}
+              </h1>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F5F8F2] border border-[#D2DEC5] px-3 py-1 text-xs font-medium text-[#3b5327]">
+                Cash on Delivery
+              </span>
+            </div>
 
-          <p className="mt-5 text-gray-500 md:w-4/5">{dealData.dealDescription}</p>
-          
-          {/* Deal Products List */}
-          {dealData.dealProducts && dealData.dealProducts.length > 0 && (
-            <div className="mt-6 bg-gradient-to-br from-gray-50 to-white p-4 border border-gray-200">
-              <div className="flex items-center gap-3 mb-4">
-                <div>
-                  <h3 className="font-bold text-gray-900">Bundle Contents</h3>
-                  <p className="text-sm text-gray-600">{dealData.dealProducts.length} premium products included</p>
-                </div>
+            {/* Enhanced Countdown Timer for Flash Sales */}
+            {flashSale && dealData.dealEndDate && (
+              <div className="mt-4 rounded-2xl bg-[#F5F8F2] border border-[#E8EFE2] p-3">
+                <CompactCountdownTimer endDate={new Date(dealData.dealEndDate)} />
               </div>
-              
-              <div className="space-y-3 max-h-56 overflow-y-auto pr-2">
-                {dealData.dealProducts.map((product, index) => (
-                  <div 
-                    key={index}
-                    className="flex items-center justify-between p-3 bg-white border border-gray-200"
-                  >
-                    <div className="flex items-center gap-3 flex-1">
-                      <div className="w-1 h-1 bg-black rounded-full "></div>
-                      <div className="flex-1 min-w-0">
-                        <p className="font-semibold text-gray-900 truncate">{product.name}</p>
-                        <p className="text-xs text-gray-500 mt-1">Quantity: {product.quantity}</p>
-                      </div>
-                    </div>
-                    
-                    <div className="flex items-center gap-4">
-                      <div className="text-right">
-                        <p className="text-xs text-gray-500">Unit</p>
-                        <p className="font-medium text-gray-700">Rs. {product.price}</p>
-                      </div>
-                      <div className="w-px h-6 bg-gray-300"></div>
-                      <div className="text-right">
-                        <p className="text-xs text-gray-500">Total</p>
-                        <p className="font-bold text-green-600">Rs. {product.price * product.quantity}</p>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
+            )}
+
+            <div className="mt-3 flex items-center gap-2">
+              <div className="flex items-center gap-0.5">{renderRating(averageRating)}</div>
+              <span className="text-sm font-semibold text-[#17220E]">{averageRating.toFixed(1)}</span>
+              <span className="text-sm text-gray-500">({reviews.length} reviews)</span>
             </div>
-          )}
 
-          {/* Deal Period */}
-          <div className="mt-4 text-md text-gray-600">
-            <p>
-              <span>End Date: </span>
-              <span className='text-red-500'>{dealData.dealEndDate && `  ${new Date(dealData.dealEndDate).toLocaleDateString()}`}</span>
-            </p>
-          </div>
+            <div className="mt-4 flex flex-wrap items-baseline gap-3">
+              <p className="text-2xl sm:text-3xl font-bold text-[#17220E]">
+                {currency} {dealData.dealFinalPrice?.toFixed(0) || '0'}
+              </p>
 
-          <div className="my-8 flex items-center gap-4">
-            <p>Quantity</p>
-            <div className="flex items-center gap-2">
-              <input
-                className="w-16 rounded border-2 border-gray-300 px-2 py-1 text-center text-sm"
-                type="number"
-                value={quantity}
-                min={1}
-                max={10} 
-                onChange={handleQuantityChange}
-              />
-            </div>
-          </div>
-          
-          <button
-            onClick={handleAddToCart}
-            className="btn"
-          >
-            ADD TO CART
-          </button>
-          
-          <hr className="mt-8 sm:w-4/5" />
-          <ul className="mt-5 flex flex-col gap-1 text-sm text-gray-700 leading-relaxed list-disc list-inside ">
-            <li>Don't miss out — nature's best is on sale for a limited time!</li>
-            <li>Handmade with organic herbs and oils, free from harsh chemicals.</li>
-            <li>Available now with cash on delivery across Pakistan.</li>
-          </ul>
-        </div>
-      </div>
-
-      {/* Rest of your existing code remains the same... */}
-      {/* Customer Reviews Section */}
-      <div className="mt-20">
-        <h2 className="text-2xl font-medium">Customer Reviews</h2>
-        <div className="mt-4 flex flex-col items-center gap-6 rounded-lg border p-4 sm:p-6 lg:flex-row">
-          {/* Left Side – Average Rating */}
-          <div className="flex flex-1 flex-col items-center w-full lg:w-auto">
-            <div className="mt-2 flex items-center gap-2">
-              <span className="text-2xl sm:text-3xl font-bold">{averageRating.toFixed(1)}</span>
-              <span className="text-sm text-gray-500">out of 5</span>
-            </div>
-            <div className="mt-2 flex gap-1 text-sm sm:text-base">{renderRating(averageRating)}</div>
-            <p className="mt-2 text-sm text-gray-500">Based on {reviews.length} reviews</p>
-          </div>
-
-          {/* Right Side – Star Rating Distribution & Filters */}
-          <div className="flex-1 w-full lg:w-auto">
-            <div className="mt-2 space-y-2">
-              {ratingBreakdown.map(({ star, count }) => (
-                <div
-                  key={star}
-                  className={`flex cursor-pointer items-center gap-2 p-1 rounded ${
-                    filterRating === star ? 'bg-yellow-50' : ''
-                  }`}
-                  onClick={() => filterReviewsByRating(star)}
-                >
-                  <div className="flex gap-1 text-xs sm:text-sm">{renderRating(star)}</div>
-                  <div className="h-2 flex-1 rounded-full bg-gray-200">
-                    <div
-                      className="h-2 rounded-full bg-yellow-400"
-                      style={{ width: `${reviews.length > 0 ? (count / reviews.length) * 100 : 0}%` }}
-                    ></div>
-                  </div>
-                  <span className="text-xs sm:text-sm text-gray-500">({count})</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Tabs for Description and Reviews */}
-      <div className="mt-20">
-        <div className="flex overflow-x-auto">
-          <button
-            className={`border px-4 py-3 text-sm whitespace-nowrap ${activeTab === 'description' ? 'bg-gray-100 font-medium' : ''}`}
-            onClick={() => setActiveTab('description')}
-          >
-            Description
-          </button>
-          <button
-            className={`border px-4 py-3 text-sm whitespace-nowrap ${activeTab === 'reviews' ? 'bg-gray-100 font-medium' : ''}`}
-            onClick={() => setActiveTab('reviews')}
-          >
-            Reviews ({reviews.length})
-          </button>
-        </div>
-
-{/* Description Tab Content */}
-{activeTab === 'description' && (
-  <div className="bg-gradient-to-br from-white to-gray-50  border border-gray-200 p-6 space-y-8">
-    {/* Description */}
-    <div className="flex gap-4">
-      
-      <div className="flex-1">
-        <h3 className="font-semibold text-xl text-gray-900 mb-2">Description</h3>
-        <p className="text-gray-700 leading-relaxed">{dealData.dealDescription}</p>
-      </div>
-    </div>
-    
-    {/* Products Included */}
-    {dealData.dealProducts && dealData.dealProducts.length > 0 && (
-      <div className="flex gap-4">
-        
-        <div className="flex-1">
-        <h3 className="font-semibold text-xl text-gray-900 mb-2">What's Included</h3>
-          <div className="space-y-2">
-            {dealData.dealProducts.map((product, index) => (
-              <div key={index} className="flex items-center justify-between p-3 bg-white border border-gray-200 hover:shadow-sm transition-all">
-                <div className="flex items-center gap-3">
-                  <div className="w-1 h-1 bg-gray-900 rounded-full"></div>
-                  <span className="font-medium text-gray-900">{product.name}</span>
-                </div>
-                <span className="bg-gray-100 text-gray-700 px-2 py-1 rounded text-sm font-semibold">
-                  ×{product.quantity}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    )}
-  </div>
-)}
-        {/* Reviews Tab Content */}
-        {activeTab === 'reviews' && (
-          <div className="border p-4 sm:p-6">
-            {/* Review Form */}
-            <div className="mb-8">
-              <h3 className="text-lg font-medium">Leave a Review</h3>
-              {!user || !user._id ? (
-                <div>
-                  <p className="mt-4 text-sm text-gray-500">Please login to leave a review.</p>
-                </div>
-              ) : (
+              {dealData.dealTotal && dealData.dealTotal > dealData.dealFinalPrice && (
                 <>
-                  <div className="mt-4">
-                    <p className="mb-2">Your Rating:</p>
-                    <div className="flex gap-1 text-lg sm:text-xl">
-                      {renderClickableStars(rating, setRating)}
+                  <p className="text-base text-gray-400 line-through">
+                    {currency} {dealData.dealTotal.toFixed(0)}
+                  </p>
+                  <span className="rounded-full bg-[#F5F8F2] border border-[#D2DEC5] px-2.5 py-0.5 text-xs font-semibold text-[#3b5327]">
+                    Save {currency} {(dealData.dealTotal - dealData.dealFinalPrice).toFixed(0)}
+                  </span>
+                </>
+              )}
+            </div>
+
+            <p className="mt-4 text-sm sm:text-base text-gray-600 leading-relaxed">
+              {dealData.dealDescription}
+            </p>
+
+            {/* Deal Products List */}
+            {dealData.dealProducts && dealData.dealProducts.length > 0 && (
+              <div className="mt-6 rounded-2xl bg-[#F5F8F2] p-4 sm:p-5 border border-[#E8EFE2]">
+                <div className="mb-3">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#3b5327]">Bundle Contents</h3>
+                  <p className="text-xs text-gray-600 mt-0.5">{dealData.dealProducts.length} pure organic products included</p>
+                </div>
+
+                <div className="space-y-2.5 max-h-56 overflow-y-auto pr-1">
+                  {dealData.dealProducts.map((product, index) => (
+                    <div
+                      key={index}
+                      className="flex items-center justify-between p-3 bg-white rounded-xl border border-[#E8EFE2]"
+                    >
+                      <div className="flex items-center gap-3 flex-1 min-w-0">
+                        <div className="w-2 h-2 bg-[#587a3b] rounded-full flex-shrink-0"></div>
+                        <div className="flex-1 min-w-0">
+                          <p className="font-semibold text-sm text-[#17220E] truncate">{product.name}</p>
+                          <p className="text-xs text-gray-500 mt-0.5">Qty: {product.quantity}</p>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-4 flex-shrink-0">
+                        <div className="text-right">
+                          <p className="text-[11px] text-gray-400">Unit</p>
+                          <p className="text-xs font-medium text-gray-700">Rs. {product.price}</p>
+                        </div>
+                        <div className="w-px h-6 bg-[#E8EFE2]"></div>
+                        <div className="text-right">
+                          <p className="text-[11px] text-gray-400">Total</p>
+                          <p className="text-xs font-bold text-[#3b5327]">Rs. {product.price * product.quantity}</p>
+                        </div>
+                      </div>
                     </div>
-                  </div>
-                  <textarea
-                    className="mt-4 w-full rounded border-2 border-gray-300 p-3 text-sm"
-                    rows="4"
-                    placeholder="Write your review..."
-                    value={comment}
-                    onChange={(e) => setComment(e.target.value)}
-                  ></textarea>
-                  <div className="mt-4">
-                    <input
-                      type="file"
-                      accept="image/*"
-                      multiple
-                      onChange={handleImageUpload}
-                      className="text-sm w-full sm:w-auto"
-                    />
-                  </div>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {reviewImages.map((imageData, index) => (
-                      <div key={index} className="relative">
-                        <img
-                          src={imageData.url}
-                          alt={`Review Image ${index + 1}`}
-                          className="size-16 sm:size-20 rounded object-cover"
-                        />
-                        <button
-                          onClick={() => removeReviewImage(index)}
-                          className="absolute -top-1 -right-1 sm:-top-2 sm:-right-2 bg-red-500 text-white rounded-full size-4 sm:size-5 text-xs flex items-center justify-center"
-                        >
-                          <FaTimes size={8} />
-                        </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Deal Period */}
+            {dealData.dealEndDate && (
+              <div className="mt-4 text-xs sm:text-sm text-gray-600">
+                <span>Offer ends: </span>
+                <span className="font-semibold text-[#3b5327]">{new Date(dealData.dealEndDate).toLocaleDateString()}</span>
+              </div>
+            )}
+
+            {/* Quantity & Add to Cart */}
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <div className="inline-flex items-center rounded-full border border-[#D2DEC5] bg-[#F5F8F2] h-12 px-2">
+                <button
+                  type="button"
+                  onClick={() => setQuantity((q) => Math.max(1, Number(q) - 1))}
+                  className="w-8 h-8 rounded-full flex items-center justify-center text-[#17220E] hover:bg-white transition-colors font-bold cursor-pointer"
+                  aria-label="Decrease quantity"
+                >
+                  −
+                </button>
+                <input
+                  className="w-10 bg-transparent text-center text-sm font-semibold text-[#17220E] focus:outline-none"
+                  type="number"
+                  value={quantity}
+                  min={1}
+                  max={10}
+                  onChange={handleQuantityChange}
+                />
+                <button
+                  type="button"
+                  onClick={() => setQuantity((q) => Math.min(10, Number(q) + 1))}
+                  className="w-8 h-8 rounded-full flex items-center justify-center text-[#17220E] hover:bg-white transition-colors font-bold cursor-pointer"
+                  aria-label="Increase quantity"
+                >
+                  +
+                </button>
+              </div>
+
+              <button
+                onClick={handleAddToCart}
+                className="flex-1 min-w-[200px] h-12 rounded-xl bg-[#587a3b] hover:bg-[#486530] text-white text-sm font-semibold uppercase tracking-wider shadow-sm transition-colors cursor-pointer"
+              >
+                ADD TO CART
+              </button>
+            </div>
+
+            <ul className="mt-6 pt-5 border-t border-gray-100 flex flex-col gap-2 text-xs sm:text-sm text-gray-600">
+              <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-[#587a3b]"></span>Don&apos;t miss out — nature&apos;s best bundle for a limited time.</li>
+              <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-[#587a3b]"></span>Handmade with organic herbs and oils, free from harsh chemicals.</li>
+              <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-[#587a3b]"></span>Available now with Cash on Delivery across Pakistan.</li>
+            </ul>
+          </div>
+        </div>
+
+        {/* Horizontal Tabs for Description and Reviews */}
+        <div className="mt-14">
+          <div className="flex gap-2 border-b border-[#E8EFE2] overflow-x-auto">
+            <button
+              className={`px-5 py-3 text-sm font-semibold whitespace-nowrap border-b-2 transition-colors cursor-pointer ${
+                activeTab === 'description'
+                  ? 'border-[#587a3b] text-[#17220E]'
+                  : 'border-transparent text-gray-500 hover:text-[#17220E]'
+              }`}
+              onClick={() => setActiveTab('description')}
+            >
+              Description
+            </button>
+            <button
+              className={`px-5 py-3 text-sm font-semibold whitespace-nowrap border-b-2 transition-colors cursor-pointer ${
+                activeTab === 'reviews'
+                  ? 'border-[#587a3b] text-[#17220E]'
+                  : 'border-transparent text-gray-500 hover:text-[#17220E]'
+              }`}
+              onClick={() => setActiveTab('reviews')}
+            >
+              Reviews ({reviews.length})
+            </button>
+          </div>
+
+          {activeTab === 'description' && (
+            <div className="mt-6 rounded-2xl bg-[#F5F8F2] border border-[#E8EFE2] p-6 sm:p-8 space-y-6">
+              <div>
+                <h3 className="prata-regular text-xl text-[#17220E] mb-2">Bundle Overview</h3>
+                <p className="text-sm sm:text-base text-gray-600 leading-relaxed">{dealData.dealDescription}</p>
+              </div>
+
+              {dealData.dealProducts && dealData.dealProducts.length > 0 && (
+                <div>
+                  <h3 className="prata-regular text-xl text-[#17220E] mb-3">What&apos;s Included</h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {dealData.dealProducts.map((product, index) => (
+                      <div key={index} className="flex items-center justify-between p-3.5 bg-white rounded-xl border border-[#E8EFE2]">
+                        <div className="flex items-center gap-3">
+                          <div className="w-2 h-2 bg-[#587a3b] rounded-full"></div>
+                          <span className="font-medium text-sm text-[#17220E]">{product.name}</span>
+                        </div>
+                        <span className="bg-[#F5F8F2] border border-[#E8EFE2] text-[#3b5327] px-2.5 py-0.5 rounded-full text-xs font-semibold">
+                          ×{product.quantity}
+                        </span>
                       </div>
                     ))}
                   </div>
-                  <button
-                    className={`btn mt-4 w-full sm:w-auto ${uploading ? 'opacity-50 cursor-not-allowed' : ''}`}
-                    onClick={handleSubmitReview}
-                    disabled={uploading}
-                  >
-                    {uploading ? 'Submitting...' : 'Submit Review'}
-                  </button>
-                </>
+                </div>
               )}
             </div>
+          )}
 
-            {/* Display Existing Reviews */}
-            <div className="mt-8">
-              <h3 className="text-lg font-medium">Customer Reviews</h3>
-              {loadingReviews ? (
-                <p className="mt-4 text-sm text-gray-500">Loading reviews...</p>
-              ) : reviews.length === 0 ? (
-                <p className="mt-4 text-sm text-gray-500">No reviews yet. Be the first to review!</p>
-              ) : (
-                <>
-                  {displayedReviews.map((review) => {
-                    const { hasLiked, hasDisliked } = getUserInteractionStatus(review);
-                    
-                    return (
-                      <div key={review.id} className="mt-4 border-b pb-4">
-                        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                          <div className="flex items-center gap-2">
-                            <div className="flex gap-1 text-sm">{renderRating(review.rating)}</div>
-                            <span className="font-medium text-sm">{maskEmail(review.author)}</span>
-                          </div>
-                          <p className="text-sm text-gray-500">{review.date}</p>
-                        </div>
-                        <p className="mt-2 text-sm">{review.comment}</p>
-                        <div className="mt-2 flex flex-wrap gap-2">
-                          {review.images.map((imageUrl, index) => (
-                            <img
-                              key={index}
-                              src={imageUrl}
-                              alt={`Review Image ${index + 1}`}
-                              className="size-16 sm:size-20 cursor-pointer object-cover"
-                              onClick={() => handleImageClick(imageUrl)}
-                            />
-                          ))}
-                        </div>
+          {activeTab === 'reviews' && (
+            <div className="mt-6 rounded-2xl bg-[#F5F8F2] border border-[#E8EFE2] p-5 sm:p-8">
+              {/* Rating Overview */}
+              <div className="flex flex-col lg:flex-row items-center gap-6 pb-8 border-b border-[#E8EFE2]">
+                <div className="flex flex-1 flex-col items-center">
+                  <div className="flex items-baseline gap-2">
+                    <span className="prata-regular text-4xl font-bold text-[#17220E]">{averageRating.toFixed(1)}</span>
+                    <span className="text-sm text-gray-500">out of 5</span>
+                  </div>
+                  <div className="mt-2 flex gap-1 text-base">{renderRating(averageRating)}</div>
+                  <p className="mt-1.5 text-xs text-gray-500">Based on {reviews.length} reviews</p>
+                </div>
 
-                        {/* Admin Reply Section */}
-                        {review.hasReply && review.reply && (
-                          <div className="mt-4 ml-0 sm:ml-4 border-l-0 sm:border-l-2 border-black sm:pl-4">
-                            <div className="mb-3 bg-blue-50 rounded-lg p-3 border border-blue-100">
-                              <div className="flex items-center gap-2 mb-1">
-                                <FaUserShield className="text-black" size={14} />
-                                <span className="font-medium text-sm text-black">{review.reply.author}</span>
-                                <span className="text-xs text-gray-500">{review.reply.date}</span>
-                              </div>
-                              <p className="text-sm text-gray-700">{review.reply.content}</p>
-                            </div>
-                          </div>
-                        )}
-
-                        <div className="mt-3 flex items-center gap-4 text-sm text-gray-500">
-                          <span className="hidden sm:inline">Was this helpful?</span>
-                          <span className="sm:hidden">Helpful?</span>
-                          <button 
-                            onClick={() => handleLikeReview(review.id)}
-                            className={`flex items-center gap-1 transition-colors ${
-                              hasLiked 
-                                ? 'text-green-600 font-semibold' 
-                                : 'hover:text-green-600'
-                            }`}
-                          >
-                            <FaThumbsUp size={12} className="sm:size-[14px]" /> 
-                            <span className="text-xs sm:text-sm">{review.likes}</span>
-                          </button>
-                          <button 
-                            onClick={() => handleDislikeReview(review.id)}
-                            className={`flex items-center gap-1 transition-colors ${
-                              hasDisliked 
-                                ? 'text-red-600 font-semibold' 
-                                : 'hover:text-red-600'
-                            }`}
-                          >
-                            <FaThumbsDown size={12} className="sm:size-[14px]" /> 
-                            <span className="text-xs sm:text-sm">{review.dislikes}</span>
-                          </button>
-                        </div>
-                      </div>
-                    );
-                  })}
-                  {filteredReviews.length > 10 && (
-                    <button
-                      className="btn mt-4 w-full sm:w-auto"
-                      onClick={toggleShowAllReviews}
+                <div className="flex-1 w-full space-y-2">
+                  {ratingBreakdown.map(({ star, count }) => (
+                    <div
+                      key={star}
+                      className={`flex cursor-pointer items-center gap-3 p-1.5 rounded-lg transition-colors ${
+                        filterRating === star ? 'bg-white border border-[#D2DEC5]' : 'hover:bg-white/60'
+                      }`}
+                      onClick={() => filterReviewsByRating(star)}
                     >
-                      {showAllReviews ? 'Show Less' : `Show All (${filteredReviews.length})`}
+                      <div className="flex gap-0.5 text-xs w-24">{renderRating(star)}</div>
+                      <div className="h-2 flex-1 rounded-full bg-white border border-[#E8EFE2] overflow-hidden">
+                        <div
+                          className="h-full rounded-full bg-[#587a3b]"
+                          style={{ width: `${reviews.length > 0 ? (count / reviews.length) * 100 : 0}%` }}
+                        ></div>
+                      </div>
+                      <span className="text-xs text-gray-600 w-8 text-right">({count})</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Leave a Review */}
+              <div className="mt-8 bg-white rounded-2xl border border-[#E8EFE2] p-5 sm:p-6">
+                <h3 className="prata-regular text-lg text-[#17220E]">Leave a Review</h3>
+                {!user || !user._id ? (
+                  <p className="mt-3 text-sm text-gray-500">Please login to leave a review.</p>
+                ) : (
+                  <>
+                    <div className="mt-4">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-gray-500 mb-2">Your Rating</p>
+                      <div className="flex gap-1.5 text-lg">{renderClickableStars(rating, setRating)}</div>
+                    </div>
+                    <textarea
+                      className="mt-4 w-full rounded-xl border border-[#E8EFE2] bg-[#F5F8F2]/50 p-3 text-sm focus:outline-none focus:border-[#587a3b]"
+                      rows="4"
+                      placeholder="Write your review..."
+                      value={comment}
+                      onChange={(e) => setComment(e.target.value)}
+                    ></textarea>
+                    <div className="mt-4">
+                      <input
+                        type="file"
+                        accept="image/*"
+                        multiple
+                        onChange={handleImageUpload}
+                        className="text-sm w-full sm:w-auto"
+                      />
+                    </div>
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {reviewImages.map((imageData, index) => (
+                        <div key={index} className="relative">
+                          <img
+                            src={imageData.url}
+                            alt={`Review Image ${index + 1}`}
+                            className="size-16 sm:size-20 rounded-xl object-cover border border-[#E8EFE2]"
+                          />
+                          <button
+                            onClick={() => removeReviewImage(index)}
+                            className="absolute -top-1.5 -right-1.5 bg-red-500 text-white rounded-full size-5 text-xs flex items-center justify-center cursor-pointer"
+                          >
+                            <FaTimes size={8} />
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                    <button
+                      className={`mt-4 px-6 py-2.5 rounded-xl bg-[#587a3b] hover:bg-[#486530] text-white text-sm font-semibold transition-colors cursor-pointer w-full sm:w-auto ${uploading ? 'opacity-50 cursor-not-allowed' : ''}`}
+                      onClick={handleSubmitReview}
+                      disabled={uploading}
+                    >
+                      {uploading ? 'Submitting...' : 'Submit Review'}
                     </button>
-                  )}
-                </>
-              )}
+                  </>
+                )}
+              </div>
+
+              {/* Display Existing Reviews */}
+              <div className="mt-8 space-y-4">
+                <h3 className="prata-regular text-lg text-[#17220E]">Customer Reviews</h3>
+                {loadingReviews ? (
+                  <p className="text-sm text-gray-500">Loading reviews...</p>
+                ) : reviews.length === 0 ? (
+                  <p className="text-sm text-gray-500">No reviews yet. Be the first to review!</p>
+                ) : (
+                  <>
+                    {displayedReviews.map((review) => {
+                      const { hasLiked, hasDisliked } = getUserInteractionStatus(review);
+
+                      return (
+                        <div key={review.id} className="bg-white rounded-2xl border border-[#E8EFE2] p-4 sm:p-5">
+                          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                            <div className="flex items-center gap-2">
+                              <div className="flex gap-0.5 text-sm">{renderRating(review.rating)}</div>
+                              <span className="font-semibold text-sm text-[#17220E]">{maskEmail(review.author)}</span>
+                            </div>
+                            <p className="text-xs text-gray-400">{review.date}</p>
+                          </div>
+                          <p className="mt-2.5 text-sm text-gray-700 leading-relaxed">{review.comment}</p>
+                          {review.images && review.images.length > 0 && (
+                            <div className="mt-3 flex flex-wrap gap-2">
+                              {review.images.map((imageUrl, index) => (
+                                <img
+                                  key={index}
+                                  src={imageUrl}
+                                  alt={`Review Image ${index + 1}`}
+                                  className="size-16 sm:size-20 cursor-pointer object-cover rounded-xl border border-[#E8EFE2]"
+                                  onClick={() => handleImageClick(imageUrl)}
+                                />
+                              ))}
+                            </div>
+                          )}
+
+                          {review.hasReply && review.reply && (
+                            <div className="mt-4 sm:ml-4 border-l-2 border-[#587a3b] pl-4">
+                              <div className="bg-[#F5F8F2] rounded-xl p-3 border border-[#E8EFE2]">
+                                <div className="flex items-center gap-2 mb-1">
+                                  <FaUserShield className="text-[#3b5327]" size={14} />
+                                  <span className="font-semibold text-xs text-[#17220E]">{review.reply.author}</span>
+                                  <span className="text-xs text-gray-400">{review.reply.date}</span>
+                                </div>
+                                <p className="text-xs sm:text-sm text-gray-700">{review.reply.content}</p>
+                              </div>
+                            </div>
+                          )}
+
+                          <div className="mt-3 flex items-center gap-4 text-xs text-gray-500">
+                            <span>Helpful?</span>
+                            <button
+                              onClick={() => handleLikeReview(review.id)}
+                              className={`flex items-center gap-1 transition-colors cursor-pointer ${
+                                hasLiked ? 'text-[#587a3b] font-semibold' : 'hover:text-[#587a3b]'
+                              }`}
+                            >
+                              <FaThumbsUp size={12} />
+                              <span>{review.likes}</span>
+                            </button>
+                            <button
+                              onClick={() => handleDislikeReview(review.id)}
+                              className={`flex items-center gap-1 transition-colors cursor-pointer ${
+                                hasDisliked ? 'text-red-600 font-semibold' : 'hover:text-red-600'
+                              }`}
+                            >
+                              <FaThumbsDown size={12} />
+                              <span>{review.dislikes}</span>
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
+                    {filteredReviews.length > 10 && (
+                      <button
+                        className="mt-4 px-6 py-2.5 rounded-xl border border-[#587a3b] text-[#3b5327] text-sm font-semibold hover:bg-[#587a3b] hover:text-white transition-colors cursor-pointer"
+                        onClick={toggleShowAllReviews}
+                      >
+                        {showAllReviews ? 'Show Less' : `Show All (${filteredReviews.length})`}
+                      </button>
+                    )}
+                  </>
+                )}
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Modal for Enlarged Image */}
+        {selectedImage && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4" onClick={closeModal}>
+            <div className="relative" onClick={(e) => e.stopPropagation()}>
+              <img
+                src={selectedImage}
+                alt="Enlarged Review"
+                className="max-h-[85vh] max-w-[90vw] object-contain rounded-xl"
+              />
+              <button
+                className="absolute right-2 top-2 rounded-full bg-white p-2 text-[#17220E] hover:bg-gray-100 transition-colors flex items-center justify-center shadow cursor-pointer"
+                onClick={closeModal}
+              >
+                <FaTimes size={14} />
+              </button>
             </div>
           </div>
         )}
+
+        {/* Show Related Products if category exists */}
+        {dealData.category && <RelatedProduct category={dealData.category} />}
+
+        {/* Show Related Deals at the end */}
+        <RelatedDeals
+          category={dealData.category}
+          currentDealId={dealId}
+        />
       </div>
-
-      {/* Modal for Enlarged Image */}
-      {selectedImage && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-75">
-          <div className="relative mx-4">
-            <img
-              src={selectedImage}
-              alt="Enlarged Review"
-              className="max-h-[80vh] max-w-[90vw] rounded"
-            />
-            <button
-              className="absolute right-2 top-2 rounded-full bg-white px-2 py-1 text-black hover:bg-gray-200 transition-colors flex items-center justify-center"
-              onClick={closeModal}
-            >
-              <FaTimes size={14} />
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* Show Related Products if category exists */}
-      {dealData.category && <RelatedProduct category={dealData.category} />}
-      
-      {/* Show Related Deals at the end */}
-      <RelatedDeals 
-        category={dealData.category} 
-        currentDealId={dealId} 
-      />
     </div>
   );
 };

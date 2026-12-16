@@ -112,7 +112,7 @@ const Footer = () => {
                 alt={`${businessInfo.company?.name || 'Natura Bliss'} Logo`}
                 width="80"
                 height="80"
-                className="w-20 h-20 mb-4 object-contain"
+                className="w-20 h-20 mb-4 object-contain brightness-0 invert"
                 onError={(e) => {
                     e.target.src = assets.logo
                 }}
@@ -121,60 +121,81 @@ const Footer = () => {
     }
 
     return (
-        <footer className="mt-10 border-t border-gray-200">
-            <div className="max-w-7xl mx-auto px-6 py-16">
+        <footer className="mt-12 bg-[#2F4220] text-[#F5F8F2]">
+            {/* Vince-style Top Contact Info Strip */}
+            <div className="border-b border-[#486530]">
+                <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-xs sm:text-sm">
+                    <div className="flex items-start gap-3">
+                        <FontAwesomeIcon icon={faPhone} className="text-[#B2C79E] w-4 mt-1 flex-shrink-0" />
+                        <div>
+                            <p className="font-semibold text-white uppercase tracking-wider text-[11px]">Call / WhatsApp</p>
+                            <p className="text-[#D2DEC5] mt-0.5">{businessInfo.contact?.customerSupport?.phone || "+92 324 1572294"}</p>
+                        </div>
+                    </div>
+                    <div className="flex items-start gap-3">
+                        <FontAwesomeIcon icon={faEnvelope} className="text-[#B2C79E] w-4 mt-1 flex-shrink-0" />
+                        <div>
+                            <p className="font-semibold text-white uppercase tracking-wider text-[11px]">Get in Touch</p>
+                            <p className="text-[#D2DEC5] mt-0.5">{businessInfo.contact?.customerSupport?.email || "naturabliss@gmail.com"}</p>
+                        </div>
+                    </div>
+                    <div className="flex items-start gap-3">
+                        <FontAwesomeIcon icon={faMapMarkerAlt} className="text-[#B2C79E] w-4 mt-1 flex-shrink-0" />
+                        <div>
+                            <p className="font-semibold text-white uppercase tracking-wider text-[11px]">Workshop</p>
+                            <p className="text-[#D2DEC5] mt-0.5">{businessInfo.location?.displayAddress || "Chakwal, Punjab, Pakistan"}</p>
+                        </div>
+                    </div>
+                    <div className="flex items-start gap-3">
+                        <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#8FAe72] mt-1.5 flex-shrink-0"></span>
+                        <div>
+                            <p className="font-semibold text-white uppercase tracking-wider text-[11px]">Nationwide COD</p>
+                            <p className="text-[#D2DEC5] mt-0.5">2–4 Business Days Across Pakistan</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
                 {/* 4 Column Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
 
                     {/* Column 1: Brand */}
                     <div>
                         <LogoDisplay />
-                        <p className="text-gray-600 text-sm leading-relaxed">
+                        <p className="text-[#D2DEC5] text-sm leading-relaxed">
                             {businessInfo.company?.description || "Handmade organic skincare crafted from pure, natural ingredients — gentle on your skin and kind to the planet."}
                         </p>
                     </div>
 
                     {/* Column 2: Company Links */}
                     <div>
-                        <h3 className="font-semibold text-gray-900 mb-4">COMPANY</h3>
-                        <ul className="space-y-2 text-gray-600">
-                            <li><Link to="/about" className="hover:text-[#587a3b] transition-colors">ABOUT</Link></li>
-                            <li><Link to="/collection" className="hover:text-[#587a3b] transition-colors">PRODUCTS</Link></li>
-                            {COLLECTIONS.map(c => (
-                                <li key={c.slug}>
-                                    <Link to={`/collection/${c.slug}`} className="hover:text-[#587a3b] transition-colors">
-                                        {c.name.toUpperCase()}
-                                    </Link>
-                                </li>
-                            ))}
-                            <li><Link to="/blog" className="hover:text-[#587a3b] transition-colors">BLOGS</Link></li>
-                            <li><Link to="/contact" className="hover:text-[#587a3b] transition-colors">CONTACT</Link></li>
+                        <h3 className="prata-regular text-white tracking-wider text-base mb-4">Company</h3>
+                        <ul className="space-y-2.5 text-sm text-[#D2DEC5]">
+                            <li><Link to="/about" className="hover:text-white transition-colors">About Us</Link></li>
+                            <li><Link to="/collection" className="hover:text-white transition-colors">All Products</Link></li>
+                            <li><Link to="/blog" className="hover:text-white transition-colors">Research &amp; Blog</Link></li>
+                            <li><Link to="/contact" className="hover:text-white transition-colors">Contact Us</Link></li>
                         </ul>
                     </div>
 
-                    {/* Column 3: Contact */}
+                    {/* Column 3: Collections */}
                     <div>
-                        <h3 className="font-semibold text-gray-900 mb-4">CONTACT</h3>
-                        <div className="space-y-3 text-gray-600 text-sm">
-                            <div className="flex items-center space-x-2">
-                                <FontAwesomeIcon icon={faPhone} className="text-[#587a3b] w-4" />
-                                <span>{businessInfo.contact?.customerSupport?.phone || "+92 324 1572294"}</span>
-                            </div>
-                            <div className="flex items-center space-x-2">
-                                <FontAwesomeIcon icon={faEnvelope} className="text-[#587a3b] w-4" />
-                                <span>{businessInfo.contact?.customerSupport?.email || "naturabliss@gmail.com"}</span>
-                            </div>
-                            <div className="flex items-start space-x-2">
-                                <FontAwesomeIcon icon={faMapMarkerAlt} className="text-[#587a3b] w-4 mt-1" />
-                                <span>{businessInfo.location?.displayAddress || "Natura Bliss Workshop, Chakwal, Punjab, Pakistan (Postal Code: 48090)"}</span>
-                            </div>
-
-                        </div>
+                        <h3 className="prata-regular text-white tracking-wider text-base mb-4">Collections</h3>
+                        <ul className="space-y-2.5 text-sm text-[#D2DEC5]">
+                            {COLLECTIONS.map(c => (
+                                <li key={c.slug}>
+                                    <Link to={`/collection/${c.slug}`} className="hover:text-white transition-colors">
+                                        {c.name}
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
                     </div>
 
                     {/* Column 4: Social Media */}
                     <div>
-                        <h3 className="font-semibold text-gray-900 mb-4">FOLLOW US</h3>
+                        <h3 className="prata-regular text-white tracking-wider text-base mb-4">Follow Us</h3>
                         <div className="flex space-x-3">
                             {socialPlatforms.map((platform) => {
                                 const socialUrl = businessInfo.socialMedia?.[platform.key]
@@ -186,7 +207,7 @@ const Footer = () => {
                                         href={isActive ? socialUrl : "#"}
                                         target={isActive ? "_blank" : "_self"}
                                         rel={isActive ? "noopener noreferrer" : ""}
-                                        className={`w-10 h-10 rounded-full ${isActive ? platform.color : "bg-gray-400 cursor-not-allowed"} text-white flex items-center justify-center transition-all hover:scale-110`}
+                                        className={`w-10 h-10 rounded-full ${isActive ? "bg-[#587a3b] hover:bg-[#6e964b]" : "bg-[#3b5327] opacity-60 cursor-not-allowed"} text-white flex items-center justify-center transition-all hover:scale-110`}
                                         aria-label={platform.label}
                                         title={isActive ? `Follow us on ${platform.label}` : `${platform.label} link not set`}
                                         onClick={!isActive ? (e) => e.preventDefault() : undefined}
@@ -197,8 +218,7 @@ const Footer = () => {
                             })}
                         </div>
 
-                        {/* Social Media Status */}
-                        <div className="mt-4 text-xs text-gray-500">
+                        <div className="mt-4 text-xs text-[#B2C79E]">
                             <p>
                                 {Object.values(businessInfo.socialMedia || {}).filter(url => url).length > 0
                                     ? "Follow us for updates and promotions"
@@ -211,32 +231,31 @@ const Footer = () => {
                 </div>
 
                 {/* Pakistan Express Delivery & Local Neighborhood Coverage Bar */}
-                <div className="border-t border-gray-200 py-6 text-xs text-gray-500">
+                <div className="border-t border-[#486530] py-5 text-xs text-[#D2DEC5]">
                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
                         <div className="flex items-center gap-2">
-                            <span className="inline-block w-2 h-2 rounded-full bg-[#587a3b] flex-shrink-0"></span>
-                            <span className="font-semibold text-gray-800 tracking-wide uppercase text-[11px]">Nationwide Express Delivery & COD Coverage:</span>
+                            <span className="inline-block w-2 h-2 rounded-full bg-[#8FAe72] flex-shrink-0"></span>
+                            <span className="font-semibold text-white tracking-wide uppercase text-[11px]">Nationwide Express Delivery &amp; COD Coverage:</span>
                         </div>
-                        <div className="text-gray-600 leading-relaxed text-xs">
-                            <strong className="text-gray-800">Karachi</strong> (DHA, Clifton, Gulshan, PECHS) &bull;{' '}
-                            <strong className="text-gray-800">Lahore</strong> (Gulberg, DHA, Johar Town, Bahria) &bull;{' '}
-                            <strong className="text-gray-800">Islamabad & Rawalpindi</strong> (F/G/E Sectors, Bahria, DHA) &bull;{' '}
-                            <strong className="text-gray-800">Faisalabad</strong> &bull;{' '}
-                            <strong className="text-gray-800">Multan</strong> &bull;{' '}
-                            <strong className="text-gray-800">Peshawar</strong> &bull;{' '}
-                            <strong className="text-gray-800">Quetta</strong> &bull;{' '}
-                            <strong className="text-gray-800">Chakwal</strong> (Origin Workshop)
+                        <div className="leading-relaxed text-xs">
+                            <strong className="text-white">Karachi</strong> &bull;{' '}
+                            <strong className="text-white">Lahore</strong> &bull;{' '}
+                            <strong className="text-white">Islamabad &amp; Rawalpindi</strong> &bull;{' '}
+                            <strong className="text-white">Faisalabad</strong> &bull;{' '}
+                            <strong className="text-white">Multan</strong> &bull;{' '}
+                            <strong className="text-white">Peshawar</strong> &bull;{' '}
+                            <strong className="text-white">Quetta</strong> &bull;{' '}
+                            <strong className="text-white">Chakwal</strong> (Origin Workshop)
                         </div>
                     </div>
                 </div>
 
                 {/* Bottom Footer */}
-                <div className="border-t border-gray-200 pt-8">
+                <div className="border-t border-[#486530] pt-6">
                     <div className="flex flex-col md:flex-row justify-between items-center space-y-2 md:space-y-0">
-                        <p className="text-gray-600 text-sm">
+                        <p className="text-[#D2DEC5] text-sm">
                             {copyrightText}
                         </p>
-
                     </div>
                 </div>
             </div>

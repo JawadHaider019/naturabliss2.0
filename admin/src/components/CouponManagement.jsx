@@ -182,22 +182,22 @@ const CouponManagement = () => {
   );
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 space-y-6">
+    <div className="bg-white rounded-2xl shadow-xs border border-[#E8EFE2] p-5 sm:p-6 space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-gray-100 pb-5">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-[#E8EFE2] pb-5">
         <div>
-          <h2 className="text-xl font-bold text-gray-800 flex items-center gap-2">
-            <FontAwesomeIcon icon={faTicketAlt} className="text-[#587a3b]" />
-            Promo Codes & Discounts
+          <h2 className="prata-regular text-2xl text-[#17220E] flex items-center gap-2.5">
+            <FontAwesomeIcon icon={faTicketAlt} className="text-[#587a3b] text-xl" />
+            Promo Codes &amp; Discounts
           </h2>
-          <p className="text-sm text-gray-500 mt-1">
+          <p className="text-xs sm:text-sm text-gray-500 mt-1">
             Create and manage discount codes for customers to use during checkout.
           </p>
         </div>
 
         <button
           onClick={() => setShowAddModal(true)}
-          className="flex items-center gap-2 bg-[#587a3b] text-white px-4 py-2.5 rounded-lg text-sm font-medium hover:bg-[#486530] transition-colors shadow-sm"
+          className="flex items-center gap-2 bg-[#587a3b] text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold hover:bg-[#486530] transition-colors shadow-xs cursor-pointer"
         >
           <FontAwesomeIcon icon={faPlus} />
           Create Promo Code
@@ -232,7 +232,7 @@ const CouponManagement = () => {
           <p>Loading promo codes...</p>
         </div>
       ) : filteredCoupons.length === 0 ? (
-        <div className="text-center py-12 bg-gray-50 rounded-xl border border-dashed border-gray-200">
+        <div className="text-center py-12 bg-[#F5F8F2]/60 rounded-2xl border border-dashed border-gray-200">
           <FontAwesomeIcon icon={faTicketAlt} className="text-gray-300 text-4xl mb-3" />
           <p className="text-gray-600 font-medium">No promo codes found</p>
           <p className="text-gray-400 text-xs mt-1">
@@ -242,7 +242,7 @@ const CouponManagement = () => {
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="bg-gray-50 text-gray-600 text-xs uppercase tracking-wider border-b border-gray-200">
+            <thead className="bg-[#F5F8F2] text-[#3b5327] text-xs uppercase tracking-wider border-b border-[#E8EFE2]">
               <tr>
                 <th className="py-3.5 px-4 font-semibold">Code & Description</th>
                 <th className="py-3.5 px-4 font-semibold">Discount</th>

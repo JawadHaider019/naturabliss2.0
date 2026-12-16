@@ -1,22 +1,39 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Prata&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-*{
-    font-family: Outfit;
+* {
+  font-family: 'Outfit', sans-serif;
 }
-select,input,textarea{
-    border:1px solid black;
-    outline-color: black;
-   
+
+.prata-regular {
+  font-family: 'Prata', serif;
+  font-weight: 400;
 }
-.active{
-    background-color: black;
-    border-color: black;
+
+/* Custom Olive Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
 }
-.text-holo {
-  -webkit-text-stroke: 1px rgb(255, 255, 255);
-  color: transparent;
+
+::-webkit-scrollbar-thumb {
+  background: #c7d6b8;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #587a3b;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Toastify Olive Theme */
+.Toastify__toast--success {
+  background-color: #587a3b !important;
+  color: #ffffff !important;
 }

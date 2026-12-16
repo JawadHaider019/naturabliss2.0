@@ -1,5 +1,5 @@
-import desktopBanner from './Desktop Banner.webp';
-import mobileBanner from './Mobile Banner.webp';
+import desktopBanner from './Desktop Banner.png';
+import mobileBanner from './Mobile Banner.png';
 import whyus from './whyus.webp';
 import Newsletter from './Newsletter.webp';
 import logo from './logo.png';

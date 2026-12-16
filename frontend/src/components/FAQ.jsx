@@ -37,39 +37,47 @@ const FAQ = () => {
   };
 
   return (
-    <section className="py-16 border-t border-gray-200 bg-white" aria-labelledby="faq-heading">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6">
-        <div className="text-center mb-12">
-          <div className="text-center text-3xl">
-            <Title text1={'FREQUENTLY ASKED'} text2={'QUESTIONS'} />
-          </div>
-          <p id="faq-heading" className="text-gray-600 max-w-xl mx-auto mt-2 text-sm sm:text-base">
+    <section className="relative py-14 sm:py-16 border-t border-gray-100 bg-white overflow-hidden" aria-labelledby="faq-heading">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] sm:w-[760px] h-[280px] rounded-full bg-[#587a3b]/10 blur-3xl"
+      />
+      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-10 sm:mb-12">
+          <Title text1={'FREQUENTLY ASKED'} text2={'QUESTIONS'} />
+          <p id="faq-heading" className="text-gray-600 max-w-xl mx-auto text-xs sm:text-sm">
             Everything you need to know about our 100% pure organic oils, skincare, and nationwide Pakistan delivery.
           </p>
         </div>
 
-        <div className="space-y-4">
+        <div className="space-y-3.5">
           {FAQ_ITEMS.map((item, index) => {
             const isOpen = openIndex === index;
             return (
               <div
                 key={index}
-                className="border border-gray-200 rounded-none overflow-hidden transition-all duration-300 hover:border-[#587a3b]/40"
+                className={`border rounded-2xl overflow-hidden transition-all duration-200 bg-white ${
+                  isOpen
+                    ? 'border-[#587a3b]/40 shadow-[0_6px_24px_rgba(88,122,59,0.08)]'
+                    : 'border-[#E8EFE2] hover:border-[#B2C79E]'
+                }`}
               >
                 <button
                   type="button"
                   onClick={() => toggleAccordion(index)}
-                  className="w-full text-left px-5 py-4 bg-gray-50/70 hover:bg-gray-100/80 flex justify-between items-center transition-colors duration-200 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#587a3b]"
+                  className={`w-full text-left px-5 py-4 flex justify-between items-center transition-colors duration-200 focus:outline-none cursor-pointer ${
+                    isOpen ? 'bg-[#F5F8F2]' : 'bg-white hover:bg-[#F5F8F2]/60'
+                  }`}
                   aria-expanded={isOpen}
                   aria-controls={`faq-answer-${index}`}
                   id={`faq-question-${index}`}
                 >
-                  <span className={`font-semibold text-sm sm:text-base pr-4 transition-colors duration-200 ${isOpen ? 'text-[#587a3b]' : 'text-gray-900'}`}>
+                  <span className={`font-semibold text-sm sm:text-base pr-4 transition-colors duration-200 ${isOpen ? 'text-[#3b5327]' : 'text-[#17220E]'}`}>
                     {item.question}
                   </span>
-                  <div className="w-6 h-6 flex items-center justify-center flex-shrink-0">
+                  <div className={`w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 transition-colors ${isOpen ? 'bg-[#587a3b] text-white' : 'bg-[#F5F8F2] text-[#587a3b]'}`}>
                     <FaChevronDown
-                      className={`text-[#587a3b] text-xs transition-transform duration-300 ease-in-out ${
+                      className={`text-[11px] transition-transform duration-300 ease-in-out ${
                         isOpen ? 'transform rotate-180' : ''
                       }`}
                     />
@@ -89,7 +97,7 @@ const FAQ = () => {
                   }}
                 >
                   <div className="overflow-hidden">
-                    <div className="px-5 py-4 bg-white text-gray-600 text-sm sm:text-base leading-relaxed border-t border-gray-100">
+                    <div className="px-5 py-4 bg-white text-gray-600 text-sm leading-relaxed border-t border-[#E8EFE2]">
                       {item.answer}
                     </div>
                   </div>
@@ -100,14 +108,14 @@ const FAQ = () => {
         </div>
 
         {/* Support Help Banner */}
-        <div className="mt-10 p-4 bg-olive-50/40 border border-[#587a3b]/20 text-center">
-          <p className="text-sm text-gray-700">
+        <div className="mt-8 p-5 rounded-2xl bg-[#F5F8F2] border border-[#E8EFE2] text-center">
+          <p className="text-xs sm:text-sm text-[#17220E]">
             Have more questions? Chat with our customer support team in Pakistan on{' '}
             <a
               href="https://wa.me/923241572294"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#587a3b] font-semibold underline hover:text-[#46622f] transition-colors"
+              className="text-[#587a3b] font-semibold underline underline-offset-4 hover:text-[#3b5327] transition-colors"
             >
               WhatsApp (+92-324-1572294)
             </a>
