@@ -1,6 +1,5 @@
-import { useState } from 'react';
+import FaqAccordion from './FaqAccordion';
 import Title from './Title';
-import { FaChevronDown } from 'react-icons/fa';
 
 const FAQ_ITEMS = [
   {
@@ -30,12 +29,6 @@ const FAQ_ITEMS = [
 ];
 
 const FAQ = () => {
-  const [openIndex, setOpenIndex] = useState(0);
-
-  const toggleAccordion = (index) => {
-    setOpenIndex(prev => (prev === index ? -1 : index));
-  };
-
   return (
     <section className="relative py-14 sm:py-16 border-t border-gray-100 bg-white overflow-hidden" aria-labelledby="faq-heading">
       <div
@@ -50,62 +43,7 @@ const FAQ = () => {
           </p>
         </div>
 
-        <div className="space-y-3.5">
-          {FAQ_ITEMS.map((item, index) => {
-            const isOpen = openIndex === index;
-            return (
-              <div
-                key={index}
-                className={`border rounded-2xl overflow-hidden transition-all duration-200 bg-white ${
-                  isOpen
-                    ? 'border-[#587a3b]/40 shadow-[0_6px_24px_rgba(88,122,59,0.08)]'
-                    : 'border-[#E8EFE2] hover:border-[#B2C79E]'
-                }`}
-              >
-                <button
-                  type="button"
-                  onClick={() => toggleAccordion(index)}
-                  className={`w-full text-left px-5 py-4 flex justify-between items-center transition-colors duration-200 focus:outline-none cursor-pointer ${
-                    isOpen ? 'bg-[#F5F8F2]' : 'bg-white hover:bg-[#F5F8F2]/60'
-                  }`}
-                  aria-expanded={isOpen}
-                  aria-controls={`faq-answer-${index}`}
-                  id={`faq-question-${index}`}
-                >
-                  <span className={`font-semibold text-sm sm:text-base pr-4 transition-colors duration-200 ${isOpen ? 'text-[#3b5327]' : 'text-[#17220E]'}`}>
-                    {item.question}
-                  </span>
-                  <div className={`w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 transition-colors ${isOpen ? 'bg-[#587a3b] text-white' : 'bg-[#F5F8F2] text-[#587a3b]'}`}>
-                    <FaChevronDown
-                      className={`text-[11px] transition-transform duration-300 ease-in-out ${
-                        isOpen ? 'transform rotate-180' : ''
-                      }`}
-                    />
-                  </div>
-                </button>
-
-                {/* Smooth CSS Grid Accordion Collapse/Expand Animation */}
-                <div
-                  id={`faq-answer-${index}`}
-                  role="region"
-                  aria-labelledby={`faq-question-${index}`}
-                  style={{
-                    display: 'grid',
-                    gridTemplateRows: isOpen ? '1fr' : '0fr',
-                    transition: 'grid-template-rows 300ms cubic-bezier(0.4, 0, 0.2, 1), opacity 250ms ease-in-out',
-                    opacity: isOpen ? 1 : 0
-                  }}
-                >
-                  <div className="overflow-hidden">
-                    <div className="px-5 py-4 bg-white text-gray-600 text-sm leading-relaxed border-t border-[#E8EFE2]">
-                      {item.answer}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
+        <FaqAccordion items={FAQ_ITEMS} idPrefix="faq" />
 
         {/* Support Help Banner */}
         <div className="mt-8 p-5 rounded-2xl bg-[#F5F8F2] border border-[#E8EFE2] text-center">

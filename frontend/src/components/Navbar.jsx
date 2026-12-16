@@ -33,7 +33,7 @@ const FALLBACK_CATEGORIES = [
   },
   {
     name: "Cold Pressed Oils",
-    subcategories: [{ name: "Pure Oils" }, { name: "Cooking Oils" }]
+    subcategories: [{ name: "Pure Oils" }, { name: "Cooking Oils" }, { name: "Skin Oils" }]
   },
   {
     name: "Honey & Ghee",

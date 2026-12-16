@@ -6,6 +6,7 @@ import Title from '../components/Title';
 import ProductItem from "../components/ProductItem";
 import SEO from "../components/SEO";
 import Breadcrumbs from "../components/Breadcrumbs";
+import FaqAccordion from "../components/FaqAccordion";
 import { COLLECTIONS, collectionBySlug, fillTokens } from "../utils/collections";
 
 const Collection = () => {
@@ -234,52 +235,21 @@ const Collection = () => {
     }
   }, [searchParams, categoryIdMap, subcategoryIdMap]);
 
-  // Get available subcategories based on selected categories
-  const getAvailableSubcategories = useCallback(() => {
-    if (selectedCategories.length === 0) {
-      const allSubcategories = new Set();
-      backendCategories.forEach(cat => {
-        if (cat.subcategories) {
-          cat.subcategories.forEach(sub => {
-            allSubcategories.add(sub.name);
-          });
-        }
-      });
-      return Array.from(allSubcategories);
-    } else {
-      const availableSubcategories = new Set();
-      backendCategories.forEach(cat => {
-        if (selectedCategories.includes(cat.name) && cat.subcategories) {
-          cat.subcategories.forEach(sub => {
-            availableSubcategories.add(sub.name);
-          });
-        }
-      });
-      return Array.from(availableSubcategories);
-    }
-  }, [selectedCategories, backendCategories]);
+  // The products this page is actually about: a concern-led collection's own list when there is
+  // one, narrowed by whatever category the visitor ticked. Everything the sidebar offers as a
+  // subcategory filter is derived from this, so /collection/hair-fall-oils never offers "Neem
+  // Soap" or "Keratin Shampoo" as a way to filter a list of oils.
+  const scopedProducts = useMemo(() => {
+    let scoped = products;
 
-  // Apply filters and sorting
-  useEffect(() => {
-    let productsCopy = [...products];
-
-    // Concern-led collection page: restrict to its listed products, in the order listed
     if (collection?.productSlugs) {
-      productsCopy = collection.productSlugs
-        .map(slug => productsCopy.find(p => p.slug === slug))
+      scoped = collection.productSlugs
+        .map(slug => scoped.find(p => p.slug === slug))
         .filter(Boolean);
     }
 
-    // Search filter
-    if (showSearch && search) {
-      productsCopy = productsCopy.filter(item =>
-        item.name.toLowerCase().includes(search.toLowerCase())
-      );
-    }
-
-    // Category filter
     if (selectedCategories.length > 0) {
-      productsCopy = productsCopy.filter(item => {
+      scoped = scoped.filter(item => {
         const itemCategoryId = String(typeof item.category === 'object' ? item.category?._id : item.category || '');
         const itemCategoryName = String(getCategoryName(itemCategoryId) || (typeof item.category === 'object' ? item.category?.name : '') || item.category || '');
 
@@ -296,6 +266,48 @@ const Collection = () => {
           );
         });
       });
+    }
+
+    return scoped;
+  }, [products, collection, selectedCategories, getCategoryName, getCategoryId]);
+
+  // Subcategories actually represented by the products in scope, in the order the admin's
+  // category tree lists them.
+  const getAvailableSubcategories = useCallback(() => {
+    const present = new Set();
+    scopedProducts.forEach(product => {
+      const subId = String(typeof product.subcategory === 'object' ? product.subcategory?._id : product.subcategory || '');
+      const subName =
+        getSubcategoryName(subId) ||
+        (typeof product.subcategory === 'object' ? product.subcategory?.name : '') ||
+        product.subcategory;
+      if (subName) present.add(String(subName));
+    });
+
+    const ordered = [];
+    backendCategories.forEach(cat => {
+      (cat.subcategories || []).forEach(sub => {
+        if (present.has(sub.name) && !ordered.includes(sub.name)) ordered.push(sub.name);
+      });
+    });
+    // Anything the products name that the category tree doesn't know about still gets offered,
+    // rather than silently dropping a filter the grid would respond to.
+    present.forEach(name => {
+      if (!ordered.includes(name)) ordered.push(name);
+    });
+
+    return ordered;
+  }, [scopedProducts, backendCategories, getSubcategoryName]);
+
+  // Apply filters and sorting
+  useEffect(() => {
+    let productsCopy = [...scopedProducts];
+
+    // Search filter
+    if (showSearch && search) {
+      productsCopy = productsCopy.filter(item =>
+        item.name.toLowerCase().includes(search.toLowerCase())
+      );
     }
 
     // Sub-category filter
@@ -348,15 +360,12 @@ const Collection = () => {
 
     setFilterProducts(productsCopy);
   }, [
-    products,
+    scopedProducts,
     collection,
     search,
     showSearch,
-    selectedCategories,
     selectedSubCategories,
     sortType,
-    getCategoryName,
-    getCategoryId,
     getSubcategoryName,
     getSubcategoryId
   ]);
@@ -371,25 +380,16 @@ const Collection = () => {
     }).length;
   }, [products, getCategoryId, getCategoryName]);
 
-  // Get product counts for subcategories
+  // Get product counts for subcategories. Counted over the page's own products, so the number
+  // beside a filter matches what ticking it would actually leave in the grid.
   const getSubcategoryProductCount = useCallback((subcategoryName) => {
     const subcategoryId = getSubcategoryId(subcategoryName);
-    return products.filter(product => {
-      const parentCategorySelected = selectedCategories.length === 0 ||
-        selectedCategories.some(cat => {
-          const categoryId = getCategoryId(cat);
-          const productCategoryId = product.category;
-          const productCategoryName = getCategoryName(productCategoryId);
-          return productCategoryId === categoryId || productCategoryName === cat;
-        });
-
+    return scopedProducts.filter(product => {
       const productSubcategoryId = product.subcategory;
       const productSubcategoryName = getSubcategoryName(productSubcategoryId);
-
-      return parentCategorySelected &&
-        (productSubcategoryId === subcategoryId || productSubcategoryName === subcategoryName);
+      return productSubcategoryId === subcategoryId || productSubcategoryName === subcategoryName;
     }).length;
-  }, [products, selectedCategories, getSubcategoryId, getCategoryId, getCategoryName, getSubcategoryName]);
+  }, [scopedProducts, getSubcategoryId, getSubcategoryName]);
 
   // Check if any filters are active
   const hasActiveFilters = selectedCategories.length > 0 || selectedSubCategories.length > 0 || sortType !== 'default';
@@ -516,7 +516,12 @@ const Collection = () => {
         />
       )}
       {/* Filters Sidebar */}
-      <aside className="w-full lg:w-64 flex-shrink-0">
+      {/* The filter panel stays pinned while the grid scrolls past it on desktop. self-start stops
+          the flex row from stretching the aside to full height, which would make sticky a no-op;
+          top-28 clears the sticky header (same 7rem the article headings use for scroll-mt), and the
+          max-height lets the panel scroll on its own if it ever outgrows a short viewport. Left
+          static below lg, where it is a collapsible drawer above the grid rather than a column. */}
+      <aside className="w-full lg:w-64 flex-shrink-0 lg:sticky lg:top-28 lg:self-start lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto">
         <button
           type="button"
           onClick={() => setShowFilter(!showFilter)}
@@ -583,7 +588,7 @@ const Collection = () => {
                         <span className={productCount === 0 ? 'text-gray-400' : ''}>
                           {sub}
                         </span>
-                        <span className="text-gray-500 text-xs">({productCount})</span>
+                        <span className={`rounded-full border border-[#E8EFE2] bg-white px-2 py-0.5 text-[11px] font-medium ${productCount === 0 ? 'text-gray-400' : 'text-[#587a3b]'}`}>{productCount}</span>
                       </span>
                     </label>
                   );
@@ -618,7 +623,7 @@ const Collection = () => {
         {collection && (
           <header className="mb-8">
             <h1 className="prata-regular text-2xl sm:text-3xl lg:text-4xl text-[#17220E] mb-3">{collection.h1}</h1>
-            <p className="text-gray-600 leading-relaxed max-w-3xl text-sm sm:text-base">{pageCopy.intro}</p>
+            <p className="text-gray-600 leading-relaxed text-sm sm:text-base">{pageCopy.intro}</p>
             <div className="mt-4 rounded-xl bg-[#F5F8F2] border border-[#E8EFE2] px-4 py-2.5 text-xs sm:text-sm font-medium text-[#3b5327]">
               Cold-pressed without heat or hexane · No parabens, sulfates or mineral oil · Small batches
               from Talagang, Punjab · Cash on delivery nationwide · 7-day replacement on damaged parcels
@@ -748,15 +753,11 @@ const Collection = () => {
               </p>
             )}
 
+            {/* Same accordion the homepage uses, so the two pages read as one site. The answers
+                stay in the DOM while collapsed, so the FAQPage schema above still matches what a
+                crawler can read on the page. */}
             <h2 className="prata-regular mb-4 mt-10 text-xl sm:text-2xl text-[#17220E]">Frequently asked questions</h2>
-            <dl className="max-w-3xl space-y-4">
-              {pageCopy.faqs.map((f, i) => (
-                <div key={i} className="rounded-xl border border-[#E8EFE2] bg-white p-4">
-                  <dt className="mb-1 font-semibold text-[#17220E]">{f.q}</dt>
-                  <dd className="text-sm leading-relaxed text-gray-600">{f.a}</dd>
-                </div>
-              ))}
-            </dl>
+            <FaqAccordion items={pageCopy.faqs} idPrefix="collection-faq" />
 
             <h2 className="prata-regular mb-3 mt-10 text-xl text-[#17220E]">Other ranges</h2>
             <ul className="flex flex-wrap gap-2 text-sm">
