@@ -5,9 +5,15 @@ import LazySection from "../components/LazySection"
 import ScrollToTop from "../components/ScrollToTop"
 import WhatsApp from "../components/WhatsApp"
 import SEO from "../components/SEO"
+import {
+  ProductCarouselSkeleton,
+  PromoBannerSkeleton,
+  FaqSkeleton,
+  TestimonialSkeleton,
+  PolicySkeleton,
+} from "../components/SectionSkeleton"
 
 // Below-the-fold sections: separate chunks, rendered only when scrolled near
-const DealCollection = lazy(() => import("../components/DealCollection"))
 const LatestCollection = lazy(() => import("../components/LatestCollection"))
 const BestSeller = lazy(() => import("../components/BestSeller"))
 const PromoBanners = lazy(() => import("../components/PromoBanners"))
@@ -26,20 +32,19 @@ const Home = () => {
       />
       <Hero />
       <ShopByCategory />
-      <LazySection minHeight={520}><DealCollection /></LazySection>
-      <LazySection minHeight={620}><LatestCollection /></LazySection>
-      <LazySection minHeight={620}><BestSeller /></LazySection>
+      <LazySection minHeight={480} fallback={<ProductCarouselSkeleton />}><LatestCollection /></LazySection>
+      <LazySection minHeight={480} fallback={<ProductCarouselSkeleton />}><BestSeller /></LazySection>
       {/*
         Category banners, managed in the admin (Banners → placement "Category banner"): image,
         copy, CTA and up to 4 chosen products each. Deactivating them all hides this section.
       */}
-      <LazySection minHeight={720}>
+      <LazySection minHeight={520} fallback={<PromoBannerSkeleton />}>
         <PromoBanners />
       </LazySection>
       {/* <LazySection minHeight={480}><WhyChooseUs /></LazySection> */}
-      <LazySection minHeight={520}><FAQ /></LazySection>
-      <LazySection minHeight={420}><Testimonial /></LazySection>
-      <LazySection minHeight={240}><OurPolicy /></LazySection>
+      <LazySection minHeight={420} fallback={<FaqSkeleton />}><FAQ /></LazySection>
+      <LazySection minHeight={380} fallback={<TestimonialSkeleton />}><Testimonial /></LazySection>
+      <LazySection minHeight={220} fallback={<PolicySkeleton />}><OurPolicy /></LazySection>
       <WhatsApp />
       <ScrollToTop />
     </div>

@@ -7,7 +7,7 @@ import { Suspense, useEffect, useRef, useState } from 'react'
  * seconds of main-thread time on phones. Sections below the fold now mount on approach; the
  * placeholder keeps roughly the right height so the page doesn't jump when they appear.
  */
-const LazySection = ({ children, minHeight = 400, rootMargin = '200px 0px' }) => {
+const LazySection = ({ children, minHeight = 400, rootMargin = '200px 0px', fallback = null }) => {
   const ref = useRef(null)
   const [visible, setVisible] = useState(false)
 
@@ -28,7 +28,7 @@ const LazySection = ({ children, minHeight = 400, rootMargin = '200px 0px' }) =>
     return () => io.disconnect()
   }, [visible, rootMargin])
 
-  const placeholder = <div style={{ minHeight }} aria-hidden="true" />
+  const placeholder = fallback || <div style={{ minHeight }} aria-hidden="true" />
 
   return (
     <div ref={ref}>

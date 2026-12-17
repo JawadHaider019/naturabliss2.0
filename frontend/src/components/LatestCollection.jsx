@@ -8,9 +8,10 @@ import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { sanitizeSlickAria } from "../utils/slickAriaFix";
+import { ProductCarouselSkeleton } from "./SectionSkeleton";
 
 const LatestCollection = () => {
-  const { products } = useContext(ShopContext);
+  const { products, isLoading } = useContext(ShopContext);
   const [latestProducts, setLatestProducts] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -201,17 +202,8 @@ const LatestCollection = () => {
     };
   }, [latestProducts.length]);
 
-  if (loading) {
-    return (
-      <div className="my-16 md:my-24">
-        <div className="py-2 text-center text-2xl md:text-3xl">
-          <Title text1={'LATEST'} text2={'COLLECTIONS'} />
-        </div>
-        <div className="text-center text-gray-500 py-8">
-          Loading latest collections...
-        </div>
-      </div>
-    );
+  if (loading || (isLoading && latestProducts.length === 0)) {
+    return <ProductCarouselSkeleton />;
   }
 
   if (error) {

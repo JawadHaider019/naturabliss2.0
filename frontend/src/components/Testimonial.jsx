@@ -6,6 +6,7 @@ import { sanitizeSlickAria } from '../utils/slickAriaFix';
 import { FaStar, FaQuoteLeft, FaTiktok, FaInstagram, FaFacebook, FaWhatsapp, FaGlobe } from 'react-icons/fa';
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 import Title from '../components/Title';
+import { TestimonialSkeleton } from './SectionSkeleton';
 
 const API_BASE_URL = `${import.meta.env.VITE_BACKEND_URL}/api`;
 
@@ -105,16 +106,7 @@ const Testimonial = () => {
     };
 
     if (loading) {
-        return (
-            <div className="relative my-14 px-4 sm:px-10 lg:px-20 max-w-6xl mx-auto">
-                <div className="py-2 text-center text-2xl md:text-3xl mb-8">
-                    <Title text1={'CUSTOMER'} text2={'TESTIMONIALS'} />
-                </div>
-                <div className="flex justify-center items-center py-16">
-                    <div className="animate-spin rounded-full h-10 w-10 border-2 border-black border-t-transparent"></div>
-                </div>
-            </div>
-        );
+        return <TestimonialSkeleton />;
     }
 
     if (error || testimonials.length === 0) {
