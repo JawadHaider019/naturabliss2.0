@@ -18,16 +18,16 @@ export function sanitizeSlickAria() {
   if (typeof document === 'undefined') return;
 
   try {
-    // 1. Process all cloned and aria-hidden slides
-    const hiddenOrClonedSlides = document.querySelectorAll(
-      '.slick-slide.slick-cloned, .slick-slide[aria-hidden="true"]'
+    // 1. Process all inactive/hidden slides (never disable active visible slides, even if cloned)
+    const hiddenSlides = document.querySelectorAll(
+      '.slick-slide:not(.slick-active):not([aria-hidden="false"])'
     );
 
-    hiddenOrClonedSlides.forEach((slide) => {
+    hiddenSlides.forEach((slide) => {
       // Mark slide as inert and hidden
-      slide.setAttribute('inert', '');
-      slide.setAttribute('aria-hidden', 'true');
-      slide.setAttribute('tabindex', '-1');
+      if (!slide.hasAttribute('inert')) slide.setAttribute('inert', '');
+      if (slide.getAttribute('aria-hidden') !== 'true') slide.setAttribute('aria-hidden', 'true');
+      if (slide.getAttribute('tabindex') !== '-1') slide.setAttribute('tabindex', '-1');
 
       // Unfocus and disable all interactive descendants
       const focusableElements = slide.querySelectorAll(
@@ -35,22 +35,24 @@ export function sanitizeSlickAria() {
       );
 
       focusableElements.forEach((el) => {
-        el.setAttribute('tabindex', '-1');
-        el.setAttribute('aria-hidden', 'true');
-        if (el.tagName === 'BUTTON' || el.tagName === 'INPUT') {
+        if (el.getAttribute('tabindex') !== '-1') el.setAttribute('tabindex', '-1');
+        if (el.getAttribute('aria-hidden') !== 'true') el.setAttribute('aria-hidden', 'true');
+        if ((el.tagName === 'BUTTON' || el.tagName === 'INPUT') && el.getAttribute('disabled') !== 'true') {
           el.setAttribute('disabled', 'true');
         }
       });
     });
 
-    // 2. Restore active, visible non-cloned slides
+    // 2. Restore active, visible slides (including cloned slides when visible in infinite loop)
     const activeSlides = document.querySelectorAll(
-      '.slick-slide.slick-active:not(.slick-cloned), .slick-slide[aria-hidden="false"]:not(.slick-cloned)'
+      '.slick-slide.slick-active, .slick-slide[aria-hidden="false"]'
     );
 
     activeSlides.forEach((slide) => {
       slide.removeAttribute('inert');
-      slide.removeAttribute('aria-hidden');
+      if (slide.getAttribute('aria-hidden') === 'true') {
+        slide.setAttribute('aria-hidden', 'false');
+      }
 
       const elementsToRestore = slide.querySelectorAll(
         'button, a, input, select, textarea'

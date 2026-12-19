@@ -47,7 +47,6 @@ const ProductItem = ({ id, slug, image, name, price, discount, rating, status = 
 
     // Navigate to product page
     navigate(`/product/${slug || id}`);
-    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const handleDecrement = (e) => {

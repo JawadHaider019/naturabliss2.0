@@ -142,12 +142,12 @@ a.active hr {
 }
 
 /* Agentic Accessibility & WCAG Compliance: Carousel Cloned and Hidden Slide Safeguards */
-.slick-slide[aria-hidden="true"],
-.slick-slide.slick-cloned {
+.slick-slide[aria-hidden="true"]:not(.slick-active),
+.slick-slide.slick-cloned:not(.slick-active) {
   pointer-events: none !important;
 }
 
-.slick-slide[aria-hidden="true"] *,
-.slick-slide.slick-cloned * {
+.slick-slide[aria-hidden="true"]:not(.slick-active) *,
+.slick-slide.slick-cloned:not(.slick-active) * {
   pointer-events: none !important;
 }
