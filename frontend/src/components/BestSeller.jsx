@@ -112,7 +112,9 @@ const BestSeller = () => {
     pauseOnHover: true,
     swipe: true,
     swipeToSlide: true,
-    touchThreshold: 10,
+    // Default (5). At 10, slick needs only half the drag distance to call it a swipe, so a
+    // thumb tap that drifts a couple of pixels gets swallowed instead of opening the card.
+    touchThreshold: 5,
     arrows: false,
     variableWidth: false,
     centerMode: false,

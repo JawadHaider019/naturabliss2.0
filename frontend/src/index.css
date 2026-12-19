@@ -141,13 +141,23 @@ a.active hr {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
 }
 
-/* Agentic Accessibility & WCAG Compliance: Carousel Cloned and Hidden Slide Safeguards */
-.slick-slide[aria-hidden="true"]:not(.slick-active),
-.slick-slide.slick-cloned:not(.slick-active) {
-  pointer-events: none !important;
-}
-
-.slick-slide[aria-hidden="true"]:not(.slick-active) *,
-.slick-slide.slick-cloned:not(.slick-active) * {
-  pointer-events: none !important;
+/* Carousel off-screen slide safeguard.
+ *
+ * Keeps slides the viewer cannot see from swallowing taps meant for the slide next to them.
+ * Scoped deliberately:
+ *
+ * - One selector, not four. react-slick renders aria-hidden as !slick-active (lib/track.js), so
+ *   [aria-hidden="true"]:not(.slick-active) already matches every inactive slide and the old
+ *   .slick-cloned:not(.slick-active) arm matched nothing extra.
+ * - No descendant `*` rule and no !important. pointer-events: none on the slide already stops
+ *   hit-testing in its subtree, so the blanket arm changed nothing on its own — but together
+ *   with !important it made the block unconditional, so a descendant that genuinely needs to
+ *   stay tappable could not opt back in with pointer-events: auto. That is what turned a
+ *   momentary stale aria-hidden into a product card that cannot be opened.
+ *
+ * Keyboard reachability is a separate concern, handled by the [inert] and tabindex passes in
+ * utils/slickAriaFix.js — this rule is about pointer input only.
+ */
+.slick-slide[aria-hidden="true"]:not(.slick-active) {
+  pointer-events: none;
 }

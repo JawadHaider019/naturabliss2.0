@@ -1,13 +1,12 @@
 import { useContext, useState } from "react";
 import { ShopContext } from "../context/ShopContext";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { FaStar, FaStarHalf, FaRegStar, FaShoppingCart } from 'react-icons/fa';
 import { getOptimizedImageUrl } from "../utils/imageOptimizer";
 
 const ProductItem = ({ id, slug, image, name, price, discount, rating, status = 'published', className = '', onClick }) => {
   const { currency, addToCart } = useContext(ShopContext);
   const [qty, setQty] = useState(1);
-  const navigate = useNavigate();
 
   // Don't render if product is not published
   if (status !== 'published') {
@@ -20,6 +19,12 @@ const ProductItem = ({ id, slug, image, name, price, discount, rating, status = 
   const actualPrice = hasDiscount ? numDiscount : numPrice;
   const discountPercentage = hasDiscount ? Math.round(((numPrice - numDiscount) / numPrice) * 100) : 0;
 
+  const productUrl = `/product/${slug || id}`;
+
+  // Navigation is the <Link>'s job rather than this handler's, so a tap lands even where a
+  // synthetic click on a wrapper div would not: react-slick marks non-active slides inert and
+  // pointer-events:none, and a tap that drifts a few pixels gets read as a swipe. A real anchor
+  // also makes product pages crawlable and lets people open a card in a new tab.
   const handleClick = (e) => {
     if (onClick) {
       onClick(e);
@@ -44,9 +49,6 @@ const ProductItem = ({ id, slug, image, name, price, discount, rating, status = 
         id: id
       });
     }
-
-    // Navigate to product page
-    navigate(`/product/${slug || id}`);
   };
 
   const handleDecrement = (e) => {
@@ -91,11 +93,22 @@ const ProductItem = ({ id, slug, image, name, price, discount, rating, status = 
   };
 
   return (
-    <div onClick={handleClick} className={`group cursor-pointer text-gray-700 flex flex-col h-full w-full bg-white border border-gray-200 rounded-xl overflow-hidden hover:border-[#B2C79E] hover:shadow-md transition-all duration-200 ${className}`}>
+    <div className={`group relative cursor-pointer text-gray-700 flex flex-col h-full w-full bg-white border border-gray-200 rounded-xl overflow-hidden hover:border-[#B2C79E] hover:shadow-md transition-all duration-200 ${className}`}>
+      {/*
+        The whole card is one tap target: this anchor stretches over it, and the quantity/cart
+        row below sits above the anchor so its buttons stay reachable.
+      */}
+      <Link
+        to={productUrl}
+        onClick={handleClick}
+        aria-label={name}
+        className="absolute inset-0 z-10"
+      />
+
       {/* Fixed aspect ratio container with soft olive-50 backdrop */}
       <div className="relative overflow-hidden w-full aspect-square bg-[#F5F8F2] flex items-center justify-center">
         {hasDiscount && discountPercentage > 0 && (
-          <div className="absolute right-2.5 top-2.5 z-10 bg-[#587a3b] px-2.5 py-0.5 rounded-full text-[11px] font-semibold text-white shadow-sm">
+          <div className="pointer-events-none absolute right-2.5 top-2.5 z-10 bg-[#587a3b] px-2.5 py-0.5 rounded-full text-[11px] font-semibold text-white shadow-sm">
             Save {discountPercentage}%
           </div>
         )}
@@ -145,11 +158,8 @@ const ProductItem = ({ id, slug, image, name, price, discount, rating, status = 
         </div>
 
         {/* Vince-style Inline Quantity Counter + ADD TO CART button */}
-        <div className="mt-auto flex items-center gap-1 sm:gap-1.5">
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="flex items-center justify-between bg-[#F5F8F2] border border-[#E8EFE2] rounded-lg h-8 sm:h-9 px-0.5 sm:px-1 flex-shrink-0"
-          >
+        <div className="relative z-20 mt-auto flex items-center gap-1 sm:gap-1.5">
+          <div className="flex items-center justify-between bg-[#F5F8F2] border border-[#E8EFE2] rounded-lg h-8 sm:h-9 px-0.5 sm:px-1 flex-shrink-0">
             <button
               type="button"
               onClick={handleDecrement}
