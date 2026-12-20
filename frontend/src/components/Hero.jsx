@@ -222,7 +222,8 @@ const Hero = () => {
             alt={banner?.altText || "Natura Bliss Banner"}
             width={screenSize === 'mobile' ? 750 : 1400}
             height={screenSize === 'mobile' ? 1000 : 750}
-            className={`w-full ${screenSize === 'mobile' ? 'h-auto aspect-[3/4] object-cover block' : 'h-full object-cover'}`}
+            draggable={false}
+            className={`w-full pointer-events-none select-none ${screenSize === 'mobile' ? 'h-auto aspect-[3/4] object-cover block' : 'h-full object-cover'}`}
             loading={index === 0 ? "eager" : "lazy"}
             fetchpriority={index === 0 ? "high" : "low"}
             decoding={index === 0 ? "sync" : "async"}
@@ -253,6 +254,7 @@ const Hero = () => {
       <style>{`
         .hero-slider-container {
           background-color: #F5F8F2 !important;
+          touch-action: pan-y !important;
         }
         .hero-slider-container .slick-dots li.slick-active button .nb-hero-pill {
           width: 2.5rem !important;

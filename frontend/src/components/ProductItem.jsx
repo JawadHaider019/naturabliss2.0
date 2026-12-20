@@ -113,13 +113,14 @@ const ProductItem = ({ id, slug, image, name, price, discount, rating, status = 
           </div>
         )}
         <img
-          className="w-full h-full object-contain mix-blend-multiply transition-transform duration-300 ease-in-out group-hover:scale-105"
+          className="w-full h-full object-contain mix-blend-multiply transition-transform duration-300 ease-in-out group-hover:scale-105 pointer-events-none select-none"
           src={getOptimizedImageUrl(image, { width: 350, quality: 'auto' })}
           alt={name}
           width="300"
           height="300"
           loading="lazy"
           decoding="async"
+          draggable={false}
           onError={(e) => {
             e.target.onerror = null;
             e.target.src = "/images/fallback-image.jpg";
