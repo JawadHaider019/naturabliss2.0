@@ -57,9 +57,10 @@ export default function BlogPost() {
     // Fetch blog details
     useEffect(() => {
         const fetchBlogPost = async () => {
+            const pre = getPreloadedData()?.blog;
+            const hasPreloaded = Boolean(pre && pre.slug === slug);
             try {
-                const pre = getPreloadedData()?.blog;
-                if (!(pre && pre.slug === slug)) setLoading(true);
+                if (!hasPreloaded) setLoading(true);
                 setError(null);
 
                 const response = await fetch(`${backendUrl}/api/blogs/${slug}`);
@@ -79,7 +80,10 @@ export default function BlogPost() {
                     throw new Error(result.message || 'Failed to load article.');
                 }
             } catch (err) {
-                setError(err.message);
+                // Keep the prerendered article on screen if the background API refresh fails
+                if (!hasPreloaded) {
+                    setError(err.message);
+                }
             } finally {
                 setLoading(false);
             }
