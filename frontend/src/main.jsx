@@ -18,7 +18,7 @@ if (!document.querySelector(`link[href="${FONTS_URL}"]`)) {
 // Product and blog-post pages render their own JSON-LD once React loads; drop the build-time copy
 // there so the rendered DOM doesn't contain two Product/BlogPosting entities.
 const dropPrerenderSchema = () => {
-  if (/^\/(product|collection\/product|blog)\/[^/]+/.test(window.location.pathname)) {
+  if (/^\/(product|collection\/product|blog)\/[^/]+|^\/collection(\/[^/]+)?$/.test(window.location.pathname)) {
     document.querySelectorAll('script[data-prerender]').forEach(el => el.remove())
   }
 }

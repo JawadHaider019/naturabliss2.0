@@ -40,11 +40,25 @@ const CLINICAL_GUIDES_MAP = [
     description: 'What published research comparing rosemary oil with 2% minoxidil found, plus safe carrier oil dilution ratios for Pakistani hair.'
   },
   {
-    keywords: ['neem', 'charcoal'],
+    keywords: ['charcoal'],
+    slug: 'lahore-smog-skin-damage-charcoal-detox-blackheads-pakistan',
+    title: 'Lahore Smog Skin Damage & Charcoal Detox for Blackheads',
+    tag: 'Pore Detox Guide',
+    description: 'How activated bamboo charcoal lifts PM2.5 smog particulates and blackheads, paired with sweet almond oil barrier repair.'
+  },
+  {
+    keywords: ['neem'],
     slug: 'neem-soap-benefits-cystic-acne-pakistan-monsoon',
     title: 'Neem Soap for Acne and Monsoon Breakouts in Pakistan',
     tag: 'Acne Care',
     description: 'Explore antimicrobial botanical actives, sebum balancing, and non-comedogenic acne healing for Pakistani climate conditions.'
+  },
+  {
+    keywords: ['gluta shine'],
+    slug: 'sun-tan-removal-two-tone-skin-pakistan-gluta-shine-rice-soap',
+    title: 'Sun Tan & Two-Tone Commuter Skin Removal in Pakistan',
+    tag: 'Sun Tan Care',
+    description: 'A gentle Gluta Shine and handcrafted rice soap routine for reversing commuter sun tan without harsh bleaching.'
   },
   {
     keywords: ['rice'],
@@ -54,6 +68,13 @@ const CLINICAL_GUIDES_MAP = [
     description: 'How fermented rice water, ferulic acid and phytic acid are traditionally used to even out dark spots and dullness.'
   },
   {
+    keywords: ['kre-bio'],
+    slug: 'split-ends-heat-damage-straightener-pakistan-coconut-kre-bio-guide',
+    title: 'Split Ends (Do-Munhe Baal) & Heat Damage Repair Guide',
+    tag: 'Damage Repair',
+    description: 'Virgin coconut oil cortex protection and Kre-Bio keratin conditioner routine for flat-iron and heat-styled hair.'
+  },
+  {
     keywords: ['shampoo', 'coconut'],
     slug: 'hard-water-hair-fall-solution-pakistan-karachi-lahore',
     title: 'Hard Water Hair Fall in Karachi and Lahore: What Helps',
@@ -61,11 +82,11 @@ const CLINICAL_GUIDES_MAP = [
     description: 'Why high-TDS tanker and bore water causes breakage, and a practical washing routine for Karachi and Lahore.'
   },
   {
-    keywords: ['kre-bio', 'sesame'],
-    slug: 'fixing-rebonded-bleached-frizzy-hair-pakistan-keratin-biotin',
-    title: 'Fixing Rebonded, Bleached & Frizzy Hair with Keratin, Biotin & Natural Oils',
-    tag: 'Keratin Repair',
-    description: 'How to rebuild rebonded, bleached and frizzy hair with oils, keratin and biotin, and what to expect week by week.'
+    keywords: ['sesame'],
+    slug: 'cracked-heels-phatee-aeryan-winter-dry-hands-sesame-oil-pakistan',
+    title: 'Cracked Heels (Phatee Aeryan) & Winter Hand Repair',
+    tag: 'Winter Repair',
+    description: 'Traditional cold-pressed Sesame Oil (Til ka Tail) and pure Desi Ghee therapy for dry heels and winter hands.'
   },
   {
     keywords: ['almond'],
@@ -82,21 +103,42 @@ const CLINICAL_GUIDES_MAP = [
     description: 'Explore prostaglandin D2 modulation, natural eyelash follicle stimulation, and overnight density application techniques.'
   },
   {
-    keywords: ['pumpkin', 'onion', '804', 'serum', 'blackseed'],
+    keywords: ['804', 'serum', 'desi ghee', 'ghee'],
+    slug: 'postpartum-hair-fall-delivery-telogen-effluvium-pakistan-804-serum',
+    title: 'Postpartum Hair Fall (Telogen Effluvium) Guide in Pakistan',
+    tag: 'Postpartum Hair',
+    description: 'Gentle 804 Serum and traditional care regimen supporting fragile roots after childbirth.'
+  },
+  {
+    keywords: ['kalonji', 'blackseed'],
+    slug: 'male-baldness-receding-hairline-patchy-beard-blackseed-rosemary-pakistan',
+    title: 'Male Baldness & Patchy Beard Regrowth in Pakistan',
+    tag: 'Men Hair & Beard',
+    description: 'Cold-pressed Kalonji (Blackseed) and Rosemary oil routine targeting receding hairlines and patchy beard areas.'
+  },
+  {
+    keywords: ['pumpkin', 'onion'],
     slug: 'pcos-hormonal-hair-thinning-pakistan-natural-dht-blocker',
     title: 'PCOS and Hormonal Hair Thinning in Pakistan: Natural Options',
     tag: 'Hormonal Hair Care',
     description: 'How pumpkin seed oil and kalonji are traditionally used for hormonal thinning, and when to see a doctor instead.'
   },
   {
-    keywords: ['gluta fair', 'gluta shine', 'gluta wash', 'no frac'],
+    keywords: ['no frac', 'olive'],
+    slug: 'compromised-skin-barrier-winter-dryness-pakistan-no-frac-olive-oil',
+    title: 'Compromised Skin Barrier & Winter Dryness Recovery',
+    tag: 'Barrier Repair',
+    description: 'Biomimetic No Frac Night Cream and extra virgin olive oil routine for stinging, parched winter skin.'
+  },
+  {
+    keywords: ['gluta fair', 'gluta wash'],
     slug: 'melasma-chhaiyan-treatment-pakistan-without-steroids',
     title: 'Melasma (Chhaiyan) in Pakistan: Evening Out Skin Without Steroids',
     tag: 'Melasma Care',
     description: 'A gentle routine for stubborn facial pigmentation that avoids steroids, mercury and harsh bleaching agents.'
   },
   {
-    keywords: ['lotion', 'gluta care', 'olive'],
+    keywords: ['lotion', 'gluta care'],
     slug: 'dark-knuckles-hands-feet-whitening-pakistan-safe-routine',
     title: 'Dark Knuckles, Hands and Feet: A Safe Brightening Routine',
     tag: 'Brightening Guide',
@@ -965,7 +1007,7 @@ const Product = () => {
       {/* Dynamic SEO & Structured Data */}
       {productData && (
         <SEO
-          title={`${productData.name} Price in Pakistan (100% Pure Organic) | Natura Bliss`}
+          title={`${productData.name} Price in Pakistan | Natura Bliss`}
           description={`Buy ${productData.name} online in Pakistan at Rs. ${(productData.discountprice && productData.discountprice < productData.price) ? productData.discountprice : productData.price}. No parabens, sulfates or mineral oil. Nationwide cash on delivery.`}
           canonical={`https://naturabliss.pk/product/${productData.slug || slug}`}
           ogType="product"
@@ -1033,27 +1075,31 @@ const Product = () => {
             },
             // Rating/review markup only from real reviews. Invented ratings or reviews violate
             // Google's review-snippet policy and can lead to a manual action.
-            ...(reviews.length > 0 ? {
-              "aggregateRating": {
-                "@type": "AggregateRating",
-                "ratingValue": (reviews.reduce((acc, r) => acc + (r.rating || 5), 0) / reviews.length).toFixed(1),
-                "reviewCount": reviews.length
-              },
-              "review": reviews.slice(0, 5).filter(r => r.comment).map(r => ({
-                "@type": "Review",
-                "author": {
-                  "@type": "Person",
-                  "name": r.name || r.userName || "Verified Customer"
+            ...((() => {
+              const publicReviews = reviews.filter(r => !/jawad haider/i.test(String(r.author || r.name || '')));
+              if (publicReviews.length === 0) return {};
+              return {
+                "aggregateRating": {
+                  "@type": "AggregateRating",
+                  "ratingValue": (publicReviews.reduce((acc, r) => acc + (r.rating || 5), 0) / publicReviews.length).toFixed(1),
+                  "reviewCount": publicReviews.length
                 },
-                ...((r.date || r.createdAt) ? { "datePublished": new Date(r.date || r.createdAt).toISOString().split('T')[0] } : {}),
-                "reviewRating": {
-                  "@type": "Rating",
-                  "ratingValue": (r.rating || 5).toString(),
-                  "bestRating": "5"
-                },
-                "reviewBody": r.comment
-              }))
-            } : {})
+                "review": publicReviews.slice(0, 5).filter(r => r.comment).map(r => ({
+                  "@type": "Review",
+                  "author": {
+                    "@type": "Person",
+                    "name": r.author || r.name || r.userName || "Verified Customer"
+                  },
+                  ...((r.date || r.createdAt) ? { "datePublished": new Date(r.date || r.createdAt).toISOString().split('T')[0] } : {}),
+                  "reviewRating": {
+                    "@type": "Rating",
+                    "ratingValue": (r.rating || 5).toString(),
+                    "bestRating": "5"
+                  },
+                  "reviewBody": r.comment
+                }))
+              };
+            })())
           }}
         />
       )}

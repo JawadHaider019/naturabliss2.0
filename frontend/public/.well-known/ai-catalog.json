@@ -11,7 +11,7 @@
     {
       "identifier": "urn:air:naturabliss.pk:catalog:products",
       "displayName": "Natura Bliss Product Catalog",
-      "type": "application/json",
+      "type": "text/html",
       "url": "https://naturabliss.pk/collection",
       "description": "Comprehensive catalog of 100% pure extra-virgin cold-pressed oils, botanical herbal haircare, artisan handmade soaps, and natural brightening skincare in Pakistan.",
       "tags": [
@@ -56,6 +56,26 @@
         "What are Natura Bliss delivery times and return policies in Pakistan?",
         "Are Natura Bliss oils unrefined and cold-pressed without heat or chemicals?"
       ],
+      "version": "1.0.0"
+    },
+    {
+      "identifier": "urn:air:naturabliss.pk:content:llmsfulltxt",
+      "displayName": "Natura Bliss Full LLMs Documentation",
+      "type": "text/markdown",
+      "url": "https://naturabliss.pk/llms-full.txt",
+      "description": "Extended product, ingredient, and commercial policy documentation for AI agents.",
+      "tags": ["documentation", "llmstxt", "products", "pakistan"],
+      "capabilities": ["BrandInformation", "PolicyLookup", "ProductContext"],
+      "version": "1.0.0"
+    },
+    {
+      "identifier": "urn:air:naturabliss.pk:content:blog",
+      "displayName": "Natura Bliss Hair & Skin Care Guides",
+      "type": "text/html",
+      "url": "https://naturabliss.pk/blog",
+      "description": "Evidence-grounded guides on hair fall, melasma, acne, and cold-pressed oils in Pakistan.",
+      "tags": ["blog", "skincare", "haircare", "pakistan"],
+      "capabilities": ["EducationalGuides", "IngredientCitations"],
       "version": "1.0.0"
     }
   ]

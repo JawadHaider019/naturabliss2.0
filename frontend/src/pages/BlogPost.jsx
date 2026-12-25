@@ -255,11 +255,17 @@ export default function BlogPost() {
                         image: [cover],
                         datePublished: blog.publishDate || blog.createdAt,
                         dateModified: blog.updatedAt || blog.publishDate,
-                        author: {
-                            '@type': 'Person',
-                            name: author,
-                            jobTitle: authorRole
-                        },
+                        author: (author && !/natura bliss|admin/i.test(author))
+                            ? {
+                                '@type': 'Person',
+                                name: author,
+                                ...(authorRole ? { jobTitle: authorRole } : {})
+                            }
+                            : {
+                                '@type': 'Organization',
+                                '@id': 'https://naturabliss.pk/#organization',
+                                name: 'Natura Bliss'
+                            },
                         publisher: {
                             '@type': 'Organization',
                             name: 'Natura Bliss Pakistan',

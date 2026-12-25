@@ -41,7 +41,7 @@ const SEO = ({
     // 2. Primary Meta Description & Robots
     const finalDesc = description || DEFAULT_DESC;
     setMeta('description', finalDesc);
-    const hasSearchQuery = !!location.search;
+    const hasSearchQuery = new URLSearchParams(location.search).has('search');
     setMeta('robots', (noindex || hasSearchQuery) ? 'noindex, follow' : 'index, follow, max-image-preview:large');
 
     // 3. Canonical Link
@@ -93,7 +93,7 @@ const SEO = ({
         dynamicScript.remove();
       }
     };
-  }, [title, description, canonical, ogType, ogImage, schema, noindex, location.pathname]);
+  }, [title, description, canonical, ogType, ogImage, schema, noindex, location.pathname, location.search]);
 
   return null;
 };
