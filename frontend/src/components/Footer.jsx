@@ -256,6 +256,28 @@ const Footer = () => {
                         <p className="text-[#D2DEC5] text-sm">
                             {copyrightText}
                         </p>
+                        <p className="text-[#D2DEC5] text-xs sm:text-sm">
+                            Developed by{' '}
+                            <a
+                                href="https://jawumitech.com"
+                                target="_blank"
+                                rel="noopener"
+                                className="text-white font-medium underline underline-offset-4 hover:text-[#B2C79E] transition-colors"
+                            >
+                                Jawumitech
+                            </a>
+                        </p>
+                        <p className="text-[#D2DEC5] text-sm">
+                            Developed by{' '}
+                            <a
+                                href="https://jawumitech.com"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-white font-semibold hover:underline"
+                            >
+                                Jawumitech
+                            </a>
+                        </p>
                     </div>
                 </div>
             </div>
