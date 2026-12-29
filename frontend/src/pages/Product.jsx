@@ -1030,6 +1030,9 @@ const Product = () => {
               "price": (productData.discountprice && productData.discountprice < productData.price)
                 ? productData.discountprice.toString()
                 : productData.price.toString(),
+              "validFrom": (productData.date && !isNaN(new Date(productData.date)))
+                ? new Date(productData.date).toISOString().split('T')[0]
+                : new Date().toISOString().split('T')[0],
               "priceValidUntil": new Date(new Date().setFullYear(new Date().getFullYear() + 1)).toISOString().split('T')[0],
               "availability": (stock !== undefined && stock <= 0) ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
               "itemCondition": "https://schema.org/NewCondition",

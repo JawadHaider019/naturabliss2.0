@@ -653,23 +653,25 @@ for (const p of products) {
   // names on one URL made Google drop the trail.
   const crumbs = [['Home', '/'], ['Shop', '/collection'], ...(cat ? [[cat, categoryPath(cat)]] : []), [p.name, url]];
 
-  const variantOffers = (p.variants || []).filter(v => v.price > 0).map(v => ({
-    '@type': 'Offer',
-    name: v.name,
-    price: String(v.discountprice && v.discountprice < v.price ? v.discountprice : v.price),
-    priceCurrency: 'PKR',
-    availability: v.quantity > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
-    url: `${SITE}${url}`,
-    ...(v.sku ? { sku: v.sku } : {}),
-  }));
+  const offerValidFrom = (p.date && !isNaN(new Date(p.date)))
+    ? new Date(p.date).toISOString().split('T')[0]
+    : new Date().toISOString().split('T')[0];
+  const offerValidUntil = new Date(new Date().setFullYear(new Date().getFullYear() + 1)).toISOString().split('T')[0];
 
   const offerShared = {
     priceCurrency: 'PKR',
     url: `${SITE}${url}`,
+    validFrom: offerValidFrom,
+    priceValidUntil: offerValidUntil,
     itemCondition: 'https://schema.org/NewCondition',
     seller: { '@id': `${SITE}/#organization` },
     shippingDetails: {
       '@type': 'OfferShippingDetails',
+      shippingRate: {
+        '@type': 'MonetaryAmount',
+        value: '200',
+        currency: 'PKR',
+      },
       shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'PK' },
       deliveryTime: {
         '@type': 'ShippingDeliveryTime',
@@ -682,8 +684,19 @@ for (const p of products) {
       applicableCountry: 'PK',
       returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
       merchantReturnDays: 7,
+      returnMethod: 'https://schema.org/ReturnByMail',
+      returnFees: 'https://schema.org/FreeReturn',
     },
   };
+
+  const variantOffers = (p.variants || []).filter(v => v.price > 0).map(v => ({
+    '@type': 'Offer',
+    name: v.name,
+    price: String(v.discountprice && v.discountprice < v.price ? v.discountprice : v.price),
+    availability: v.quantity > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+    ...offerShared,
+    ...(v.sku ? { sku: v.sku } : {}),
+  }));
 
   const offers = variantOffers.length > 1
     ? {
