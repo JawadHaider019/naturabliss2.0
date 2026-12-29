@@ -3,6 +3,8 @@ import { ShopContext } from "../context/ShopContext";
 import Title from '../components/Title';
 import axios from "axios";
 import { assets } from "../assets/assets";
+import SEO from "../components/SEO";
+import { useNavigate } from "react-router-dom";
 import { toast } from 'react-toastify';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
@@ -431,6 +433,7 @@ const loadGuestOrdersFromStorage = () => {
 // Main Orders component
 const Orders = () => {
   const { backendUrl, token, currency } = useContext(ShopContext);
+  const navigate = useNavigate();
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [isGuestMode, setIsGuestMode] = useState(false);
@@ -622,6 +625,7 @@ const Orders = () => {
 
   return (
     <div className="w-full bg-white border-t border-gray-100">
+      <SEO title="My Orders | Natura Bliss" noindex />
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
       <div className="text-3xl mb-8 flex flex-wrap justify-between items-center gap-4">
         <Title text1={"MY"} text2={"ORDERS"} />
@@ -667,7 +671,7 @@ const Orders = () => {
             {!token && (
               <div className="mt-5">
                 <button
-                  onClick={() => window.location.href = '/place-order'}
+                  onClick={() => navigate('/place-order')}
                   className="px-6 py-3 bg-[#587a3b] text-white text-sm font-semibold rounded-xl hover:bg-[#486530] transition-colors shadow-sm cursor-pointer"
                 >
                   Place Your First Order

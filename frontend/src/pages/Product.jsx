@@ -178,15 +178,12 @@ const Product = () => {
   const [isAddingToCart, setIsAddingToCart] = useState(false);
   const [selectedVariant, setSelectedVariant] = useState(null);
 
-  const matchedClinicalGuide = useMemo(() => {
-    if (!productData) return null;
+  const matchedClinicalGuides = useMemo(() => {
+    if (!productData) return [];
     const nameStr = `${productData.name || ''} ${productData.slug || ''}`.toLowerCase();
-    for (const guide of CLINICAL_GUIDES_MAP) {
-      if (guide.keywords.some((k) => nameStr.includes(k))) {
-        return guide;
-      }
-    }
-    return null;
+    return CLINICAL_GUIDES_MAP.filter((guide) =>
+      guide.keywords.some((k) => nameStr.includes(k))
+    ).slice(0, 3);
   }, [productData]);
 
   // Categories & Variants State
@@ -1581,28 +1578,32 @@ const Product = () => {
               })}
             </div>
 
-            {/* Related guide (contextual internal link) */}
-            {matchedClinicalGuide && (
-              <div className="mt-6 rounded-2xl border border-[#E8EFE2] bg-[#F5F8F2] p-4 text-xs sm:text-sm text-gray-800">
-                <div className="flex items-center justify-between gap-2 mb-1.5">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#587a3b] bg-white px-2.5 py-0.5 rounded-full border border-[#E8EFE2]">
-                    {matchedClinicalGuide.tag}
-                  </span>
-                  <span className="text-[11px] text-gray-500 font-medium">Related guide</span>
-                </div>
-                <h4 className="font-semibold text-[#17220E] mt-1 text-xs sm:text-sm leading-snug">
-                  {matchedClinicalGuide.title}
-                </h4>
-                <p className="text-xs text-gray-600 mt-1 leading-relaxed">
-                  {matchedClinicalGuide.description}
-                </p>
-                <Link
-                  to={`/blog/${matchedClinicalGuide.slug}`}
-                  className="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-[#587a3b] hover:text-[#3b5327] underline underline-offset-4"
-                >
-                  <span>Read the full guide</span>
-                  <span>&rarr;</span>
-                </Link>
+            {/* Related guides (contextual internal links) */}
+            {matchedClinicalGuides.length > 0 && (
+              <div className="mt-6 space-y-3">
+                {matchedClinicalGuides.map((guide) => (
+                  <div key={guide.slug} className="rounded-2xl border border-[#E8EFE2] bg-[#F5F8F2] p-4 text-xs sm:text-sm text-gray-800">
+                    <div className="flex items-center justify-between gap-2 mb-1.5">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#587a3b] bg-white px-2.5 py-0.5 rounded-full border border-[#E8EFE2]">
+                        {guide.tag}
+                      </span>
+                      <span className="text-[11px] text-gray-500 font-medium">Related guide</span>
+                    </div>
+                    <h4 className="font-semibold text-[#17220E] mt-1 text-xs sm:text-sm leading-snug">
+                      {guide.title}
+                    </h4>
+                    <p className="text-xs text-gray-600 mt-1 leading-relaxed">
+                      {guide.description}
+                    </p>
+                    <Link
+                      to={`/blog/${guide.slug}`}
+                      className="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-[#587a3b] hover:text-[#3b5327] underline underline-offset-4"
+                    >
+                      <span>Read the full guide</span>
+                      <span>&rarr;</span>
+                    </Link>
+                  </div>
+                ))}
               </div>
             )}
           </div>

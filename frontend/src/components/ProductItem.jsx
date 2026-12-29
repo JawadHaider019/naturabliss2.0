@@ -1,6 +1,7 @@
 import { useContext, useState } from "react";
 import { ShopContext } from "../context/ShopContext";
 import { Link } from "react-router-dom";
+import { assets } from "../assets/assets";
 import { FaStar, FaStarHalf, FaRegStar, FaShoppingCart } from 'react-icons/fa';
 import { getOptimizedImageUrl } from "../utils/imageOptimizer";
 
@@ -123,7 +124,7 @@ const ProductItem = ({ id, slug, image, name, price, discount, rating, status = 
           draggable={false}
           onError={(e) => {
             e.target.onerror = null;
-            e.target.src = "/images/fallback-image.jpg";
+            e.target.src = assets.logo;
           }}
         />
       </div>

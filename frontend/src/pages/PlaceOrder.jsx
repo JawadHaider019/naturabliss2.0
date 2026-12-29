@@ -7,6 +7,7 @@ import { useNavigate } from "react-router-dom";
 import axios from 'axios';
 import { toast } from 'react-toastify';
 import { assets } from "../assets/assets";
+import SEO from "../components/SEO";
 
 const PlaceOrder = () => {
   const [loading, setLoading] = useState(false);
@@ -1201,6 +1202,7 @@ const PlaceOrder = () => {
 
   return (
     <div className="w-full bg-white border-t border-gray-100">
+      <SEO title="Checkout | Natura Bliss" noindex />
     <form onSubmit={onSubmitHandler} className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex min-h-[80vh] flex-col justify-between gap-8 py-8 sm:flex-row sm:py-12">
       <div className="flex w-full flex-col gap-5 sm:max-w-[520px] rounded-2xl border border-[#E8EFE2] bg-white p-6 sm:p-8 h-fit">
         <div className="mb-1 text-xl sm:text-2xl">

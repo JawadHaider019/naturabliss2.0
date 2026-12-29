@@ -3,6 +3,7 @@ import { useState, useContext, useEffect } from "react"
 import { ShopContext } from "../context/ShopContext"
 import { toast } from "react-toastify"
 import { useNavigate } from "react-router-dom"
+import SEO from "../components/SEO"
 
 const Login = () => {
   const [mode, setMode] = useState('login')
@@ -272,6 +273,7 @@ const Login = () => {
 
   return (
     <div className="w-full bg-white border-t border-gray-100 py-14 sm:py-20 px-4">
+      <SEO title="Login | Natura Bliss" noindex />
       <form onSubmit={handleSubmit} className="m-auto flex w-full max-w-md flex-col items-center gap-4 rounded-2xl border border-[#E8EFE2] bg-[#F5F8F2]/60 p-7 sm:p-9 text-[#17220E]">
         <div className="mb-2 text-center">
           <span className="inline-block rounded-full bg-white border border-[#D2DEC5] px-3 py-0.5 text-[11px] font-semibold uppercase tracking-widest text-[#3b5327] mb-3">

@@ -31,6 +31,14 @@ const Home = () => {
         canonical="https://naturabliss.pk/"
       />
       <Hero />
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-1 text-center">
+        <h1 className="prata-regular text-2xl sm:text-3xl md:text-4xl text-[#17220E] tracking-tight">
+          Pure Cold-Pressed Oils &amp; Herbal Skincare in Pakistan
+        </h1>
+        <p className="mt-2 text-xs sm:text-sm text-gray-600 max-w-2xl mx-auto">
+          Small-batch oils, handmade soaps &amp; sulfate-free care from Talagang, Punjab. No parabens, sulfates or mineral oil &bull; Cash on Delivery nationwide.
+        </p>
+      </section>
       <ShopByCategory />
       <LazySection minHeight={480} fallback={<ProductCarouselSkeleton />}><LatestCollection /></LazySection>
       <LazySection minHeight={480} fallback={<ProductCarouselSkeleton />}><BestSeller /></LazySection>

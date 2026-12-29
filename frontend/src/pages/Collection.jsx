@@ -8,6 +8,7 @@ import SEO from "../components/SEO";
 import Breadcrumbs from "../components/Breadcrumbs";
 import FaqAccordion from "../components/FaqAccordion";
 import { COLLECTIONS, collectionBySlug, fillTokens } from "../utils/collections";
+import { markAppReady } from "../utils/appReady";
 
 const Collection = () => {
   const [searchParams] = useSearchParams();
@@ -391,6 +392,11 @@ const Collection = () => {
     }).length;
   }, [scopedProducts, getSubcategoryId, getSubcategoryName]);
 
+  // Signal ready for static-first swap as soon as collection data finishes loading
+  useEffect(() => {
+    if (!loading) markAppReady();
+  }, [loading]);
+
   // Check if any filters are active
   const hasActiveFilters = selectedCategories.length > 0 || selectedSubCategories.length > 0 || sortType !== 'default';
 
@@ -508,10 +514,37 @@ const Collection = () => {
           canonical="https://naturabliss.pk/collection"
           schema={{
             "@context": "https://schema.org",
-            "@type": "CollectionPage",
-            "name": "Natura Bliss Product Collection",
-            "url": "https://naturabliss.pk/collection",
-            "description": "Authentic organic skincare, cold-pressed oils, and herbal haircare with nationwide delivery in Pakistan."
+            "@graph": [
+              {
+                "@type": "CollectionPage",
+                "@id": "https://naturabliss.pk/collection#collection",
+                "name": "Natura Bliss Product Collection",
+                "url": "https://naturabliss.pk/collection",
+                "description": "Authentic organic skincare, cold-pressed oils, and herbal haircare with nationwide delivery in Pakistan.",
+                "mainEntity": {
+                  "@type": "ItemList",
+                  "numberOfItems": filterProducts.length,
+                  "itemListElement": filterProducts.map((p, i) => ({
+                    "@type": "ListItem",
+                    "position": i + 1,
+                    "url": `https://naturabliss.pk/product/${p.slug}`,
+                    "name": p.name
+                  }))
+                }
+              },
+              {
+                "@type": "OfferCatalog",
+                "@id": "https://naturabliss.pk/collection#catalog",
+                "name": "Natura Bliss product ranges",
+                "url": "https://naturabliss.pk/collection",
+                "itemListElement": COLLECTIONS.map((c, i) => ({
+                  "@type": "OfferCatalog",
+                  "position": i + 1,
+                  "name": c.h1,
+                  "url": `https://naturabliss.pk/collection/${c.slug}`
+                }))
+              }
+            ]
           }}
         />
       )}
@@ -719,7 +752,7 @@ const Collection = () => {
                 key={item._id}
                 id={item._id}
                 slug={item.slug}
-                image={item.image && item.image.length > 0 ? item.image[0] : assets.fallback_image}
+                image={item.image && item.image.length > 0 ? item.image[0] : assets.logo}
                 name={item.name}
                 price={item.price}
                 discount={item.discountprice}

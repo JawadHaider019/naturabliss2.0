@@ -49,7 +49,7 @@ const RelatedProduct = ({ category }) => {
               key={item._id}
               id={item._id}
               slug={item.slug}
-              image={item.image && item.image.length > 0 ? item.image[0] : assets.fallback_image}
+              image={item.image && item.image.length > 0 ? item.image[0] : assets.logo}
               name={item.name}
               price={item.price}
               discount={item.discountprice}

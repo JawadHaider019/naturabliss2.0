@@ -227,7 +227,7 @@ export default function Blog() {
                         Holistic Beauty &amp; Botanical Wisdom
                     </span>
                     <div className="text-3xl sm:text-4xl">
-                        <Title text1={"SKINCARE"} text2={"JOURNAL"} />
+                        <Title text1={"SKINCARE"} text2={"JOURNAL"} as="h1" />
                     </div>
                     <p className="mt-2 text-sm sm:text-base text-gray-600 max-w-2xl mx-auto leading-relaxed">
                         Expert guides, botanical formulation science, and holistic beauty rituals for radiant skin and hair.

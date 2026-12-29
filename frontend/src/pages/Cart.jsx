@@ -3,7 +3,8 @@ import { ShopContext } from "../context/ShopContext";
 import Title from '../components/Title';
 import { assets } from "../assets/assets";
 import CartTotal from "../components/CartTotal";
-import { useNavigate } from "react-router-dom"; 
+import { useNavigate } from "react-router-dom";
+import SEO from "../components/SEO"; 
 import { FaInfoCircle, FaTrash, FaMinus, FaPlus, FaChevronDown, FaChevronUp, FaExclamationTriangle } from "react-icons/fa";
 import { toast } from 'react-toastify';
 
@@ -465,35 +466,31 @@ const trackTikTokInitiateCheckout = (totalItems) => {
       updateQuantity(itemId, quantity);
     }
 
+    // Track AddToCart / RemoveFromCart (TikTok only here; Facebook fired above once)
+    if (quantity > currentQuantity && itemData) {
+      const qtyAdded = quantity - currentQuantity;
+      const itemToTrack = {
+        id: itemData._id,
+        name: itemData.name || itemData.dealName,
+        unitPrice: itemData.discountprice > 0 ? itemData.discountprice : itemData.price,
+        price: itemData.price || itemData.dealFinalPrice || 0,
+        dealFinalPrice: itemData.dealFinalPrice
+      };
 
-    // Track AddToCart
-if (quantity > currentQuantity && itemData) {
-  const qtyAdded = quantity - currentQuantity;
-  const itemToTrack = {
-    id: itemData._id,
-    name: itemData.name || itemData.dealName,
-    unitPrice: itemData.discountprice > 0 ? itemData.discountprice : itemData.price,
-    price: itemData.price || itemData.dealFinalPrice || 0,
-    dealFinalPrice: itemData.dealFinalPrice
-  };
+      trackTikTokAddToCart(itemToTrack, qtyAdded, itemType); // ✅ TikTok
+    }
 
-  trackFacebookAddToCart(itemToTrack, qtyAdded, itemType);
-  trackTikTokAddToCart(itemToTrack, qtyAdded, itemType); // ✅ TikTok
-}
+    if (quantity === 0 && currentQuantity > 0 && itemData) {
+      const itemToTrack = {
+        id: itemData._id,
+        name: itemData.name || itemData.dealName,
+        unitPrice: itemData.discountprice > 0 ? itemData.discountprice : itemData.price,
+        price: itemData.price || itemData.dealFinalPrice || 0,
+        dealFinalPrice: itemData.dealFinalPrice
+      };
 
-// Track RemoveFromCart
-if (quantity === 0 && currentQuantity > 0 && itemData) {
-  const itemToTrack = {
-    id: itemData._id,
-    name: itemData.name || itemData.dealName,
-    unitPrice: itemData.discountprice > 0 ? itemData.discountprice : itemData.price,
-    price: itemData.price || itemData.dealFinalPrice || 0,
-    dealFinalPrice: itemData.dealFinalPrice
-  };
-
-  trackFacebookRemoveFromCart(itemToTrack, itemType);
-  trackTikTokRemoveFromCart(itemToTrack, itemType); // ✅ TikTok
-}
+      trackTikTokRemoveFromCart(itemToTrack, itemType); // ✅ TikTok
+    }
 
   };
 
@@ -977,6 +974,7 @@ trackTikTokInitiateCheckout(totalItems);
 
   return (
     <div className="w-full bg-white border-t border-gray-100">
+      <SEO title="Shopping Cart | Natura Bliss" noindex />
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
       <div className="mb-6 md:mb-8 text-3xl text-center">
         <Title text1={'YOUR'} text2={'CART'} />

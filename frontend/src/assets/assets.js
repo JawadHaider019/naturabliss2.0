@@ -44,5 +44,7 @@ export const assets = {
   fav,
   desktopBanner,
   mobileBanner,
-  banner1: desktopBanner
+  banner1: desktopBanner,
+  placeholder_image: logo,
+  fallback_image: logo
 };

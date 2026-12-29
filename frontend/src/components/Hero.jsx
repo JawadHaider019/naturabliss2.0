@@ -3,7 +3,7 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { sanitizeSlickAria } from '../utils/slickAriaFix';
 import { assets } from '../assets/assets';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useState, useEffect, useRef } from 'react';
 import axios from 'axios';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
@@ -201,40 +201,65 @@ const Hero = () => {
     const targetUrl = banner?.linkUrl || '/collection';
     const isClickable = Boolean(targetUrl);
 
+    const isExternal = /^https?:\/\//i.test(targetUrl);
+    const slideContent = (
+      <div
+        className="relative w-full overflow-hidden bg-gradient-to-r from-[#F5F8F2] to-[#E8EFE2]"
+        style={{
+          height: screenSize === 'mobile' ? 'auto' : '85vh',
+          aspectRatio: screenSize === 'mobile' ? '3 / 4' : 'auto'
+        }}
+      >
+        <img
+          src={imageUrl || fallbackImage}
+          alt={banner?.altText || "Natura Bliss Banner"}
+          width={screenSize === 'mobile' ? 750 : 1400}
+          height={screenSize === 'mobile' ? 1000 : 750}
+          draggable={false}
+          className={`w-full pointer-events-none select-none ${screenSize === 'mobile' ? 'h-auto aspect-[3/4] object-cover block' : 'h-full object-cover'}`}
+          loading={index === 0 ? "eager" : "lazy"}
+          fetchpriority={index === 0 ? "high" : "low"}
+          decoding={index === 0 ? "sync" : "async"}
+          onLoad={index === 0 ? markAppReady : undefined}
+          onError={(e) => {
+            if (index === 0) markAppReady();
+            e.currentTarget.onerror = null;
+            e.currentTarget.src = fallbackImage;
+          }}
+        />
+      </div>
+    );
+
     return (
       <div
         className="relative w-full select-none group"
         role="group"
         aria-roledescription="slide"
         aria-label={`${index + 1} of ${banners.length}`}
-        onClick={() => isClickable && handleBannerClick({ ...banner, linkUrl: targetUrl })}
-        style={{ cursor: isClickable ? 'pointer' : 'default' }}
       >
-        <div
-          className="relative w-full overflow-hidden bg-gradient-to-r from-[#F5F8F2] to-[#E8EFE2]"
-          style={{
-            height: screenSize === 'mobile' ? 'auto' : '85vh',
-            aspectRatio: screenSize === 'mobile' ? '3 / 4' : 'auto'
-          }}
-        >
-          <img
-            src={imageUrl || fallbackImage}
-            alt={banner?.altText || "Natura Bliss Banner"}
-            width={screenSize === 'mobile' ? 750 : 1400}
-            height={screenSize === 'mobile' ? 1000 : 750}
-            draggable={false}
-            className={`w-full pointer-events-none select-none ${screenSize === 'mobile' ? 'h-auto aspect-[3/4] object-cover block' : 'h-full object-cover'}`}
-            loading={index === 0 ? "eager" : "lazy"}
-            fetchpriority={index === 0 ? "high" : "low"}
-            decoding={index === 0 ? "sync" : "async"}
-            onLoad={index === 0 ? markAppReady : undefined}
-            onError={(e) => {
-              if (index === 0) markAppReady();
-              e.currentTarget.onerror = null;
-              e.currentTarget.src = fallbackImage;
-            }}
-          />
-        </div>
+        {isClickable ? (
+          isExternal || banner?.openInNewTab ? (
+            <a
+              href={targetUrl}
+              target={banner?.openInNewTab ? '_blank' : undefined}
+              rel={banner?.openInNewTab ? 'noopener noreferrer' : undefined}
+              aria-label={banner?.altText || 'View featured collection'}
+              className="block w-full"
+            >
+              {slideContent}
+            </a>
+          ) : (
+            <Link
+              to={targetUrl}
+              aria-label={banner?.altText || 'View featured collection'}
+              className="block w-full"
+            >
+              {slideContent}
+            </Link>
+          )
+        ) : (
+          slideContent
+        )}
       </div>
     );
   };
